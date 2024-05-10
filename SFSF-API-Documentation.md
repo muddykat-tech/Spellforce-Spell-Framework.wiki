@@ -1,6 +1,6 @@
 ## Table of Contents
 
-1. [sfsf.h](#sfsfh)
+1. [sfsf.h](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/sfsf.h)
     - [initializeModule](#initializemodule)
     - [registerSpellTypeHandler](#registerspelltypehandler)
     - [registerEffectHandler](#registereffecthandler)
