@@ -27,12 +27,6 @@ Developers can include the `sfsf.h` header file in their projects to gain access
 
 The `initializeModule` function initializes the Spellforce Spell Framework module and prepares it for use.
 
-#### Function Signature
-
-```c
-void initializeModule(SpellforceSpellFramework* framework);
-```
-
 #### Parameters
 
 - `framework`: A pointer to an instance of the `SpellforceSpellFramework` structure, which contains various function pointers and APIs required for interacting with the Spellforce game engine.
@@ -67,19 +61,36 @@ extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework* frame
 
 The `initializeModule` function initializes the Spellforce Spell Framework module and prepares it for use. It sets up global variables and function pointers required for interacting with the Spellforce game engine. In the provided example usage, the function sets up global variables for accessing the Spellforce Spell Framework APIs (`spellAPI`, `toolboxAPI`, `figureAPI`) and registers custom spell type and effect handlers using the `registerSpellTypeHandler` and `registerEffectHandler` functions.
 
-This function is typically called when the Spellforce Spell Framework is first loaded into memory, such as during initialization or startup of a mod or plugin. It is essential to call this function before using any other functionality provided by the Spellforce Spell Framework.
+This function is typically called when the Spellforce Spell Framework is first loaded into memory, such as during initialization or startup of a mod. It is essential to call this function before using any other functionality provided by the Spellforce Spell Framework.
+
+***
+### registerSpellTypeHandler Function
+
+The `registerSpellTypeHandler` function is used to register custom handlers for specific spell types within the Spellforce game engine. This function allows developers to define custom logic for handling the of spells.
+
+#### Parameters
+
+- `spell_index`: The ID of the spell type for which the handler is being registered. This parameter corresponds to the spell index within the `active_spell_list` array.
+- `handler`: A pointer to the custom handler function that will be invoked when casting spells of the specified type.
+
+#### Example Usage
+
+```c
+// Custom handler function for a spell type
+void custom_spelltype_handler(SF_CGdSpell * _this, uint16_t spell_index) {
+    // Custom logic for handling the casting and execution of spells
+    // ...
+}
+
+// Register custom handler for spell type with ID 0xf2, an unused id.
+sfsf->registerSpellTypeHandler(0xf2, &custom_spelltype_handler);
+```
 
 ***
 
 ### initializeSpellData Function
 
 The `initializeSpellData` function initializes the data for a spell, making it active and ready for use within the Spellforce game engine.
-
-#### Function Signature
-
-```c
-void initializeSpellData(SF_CGdSpell* spell, uint16_t spell_index, SpellDataKey key);
-```
 
 #### Parameters
 
