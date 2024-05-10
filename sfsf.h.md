@@ -61,7 +61,7 @@ extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework* frame
 
 The `initializeModule` function initializes the Spellforce Spell Framework module and prepares it for use. It sets up global variables and function pointers required for interacting with the Spellforce game engine. In the provided example usage, the function sets up global variables for accessing the Spellforce Spell Framework APIs (`spellAPI`, `toolboxAPI`, `figureAPI`) and registers custom spell type and effect handlers using the `registerSpellTypeHandler` and `registerEffectHandler` functions.
 
-This function is typically called when the Spellforce Spell Framework is first loaded into memory, such as during initialization or startup of a mod. It is essential to call this function before using any other functionality provided by the Spellforce Spell Framework.
+This function is typically called when the Spellforce Spell Framework is first loaded into memory, such as during initialization or startup of a mod. It is essential to define this function before using any other functionality provided by the Spellforce Spell Framework.
 
 ***
 ### registerSpellTypeHandler Function
