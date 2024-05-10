@@ -1,4 +1,4 @@
-## API Documentation Table of Contents
+## Table of Contents
 
 1. [sfsf.h](#sfsfh)
     - [initializeModule](#initializemodule)
