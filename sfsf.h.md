@@ -69,6 +69,8 @@ The `initializeModule` function initializes the Spellforce Spell Framework modul
 
 This function is typically called when the Spellforce Spell Framework is first loaded into memory, such as during initialization or startup of a mod or plugin. It is essential to call this function before using any other functionality provided by the Spellforce Spell Framework.
 
+***
+
 ### initializeSpellData Function
 
 The `initializeSpellData` function initializes the data for a spell, making it active and ready for use within the Spellforce game engine.
