@@ -69,3 +69,41 @@ The `initializeModule` function initializes the Spellforce Spell Framework modul
 
 This function is typically called when the Spellforce Spell Framework is first loaded into memory, such as during initialization or startup of a mod or plugin. It is essential to call this function before using any other functionality provided by the Spellforce Spell Framework.
 
+### initializeSpellData Function
+
+The `initializeSpellData` function initializes the data for a spell, making it active and ready for use within the Spellforce game engine.
+
+#### Function Signature
+
+```c
+void initializeSpellData(SF_CGdSpell* spell, uint16_t spell_index, SpellDataKey key);
+```
+
+#### Parameters
+
+- `spell`: A pointer to an instance of the `SF_CGdSpell` structure representing the spell to be initialized.
+- `spell_index`: The ID of the spell type being cast.
+- `key`: The key indicating the type of spell data to initialize. This parameter determines which aspect of the spell is being initialized, for a spelltype to be valid, you MUST have at least initialized the SPELL_TICK_COUNT.
+
+#### Example Usage
+
+```c
+// Spell index is the ID for the TYPE of spell being cast
+// Spell Job is the ID for the LOGIC (effect) handler that the spell uses when being cast.
+void __thiscall custom_spelltype_handler(SF_CGdSpell * _this, uint16_t spell_index) {
+    _this->active_spell_list[spell_index].spell_job = 0xf2; 
+
+    // Required for the spell to be initialized as active
+    spellAPI->initializeSpellData(_this, spell_index, SPELL_TICK_COUNT);
+
+    sfsf->logInfo("Spell Handled");
+}
+```
+
+#### Description
+
+The `initializeSpellData` function is used to initialize a spelltype, making it active and ready for use within the Spellforce game engine. This function is typically called within a custom spell type handler to prepare the spell for execution.
+
+In the provided example usage, the function is called within the `custom_spelltype_handler` function to initialize the data for a custom spell type. The `spell_index` parameter specifies the ID of the spell type being cast, while the `key` parameter indicates the type of spell data to initialize.
+
+This function is essential for ensuring that a spell is properly initialized and ready for execution within the game engine. Failure to call this function will result in the spell not functioning correctly or not being recognized within the game environment.
