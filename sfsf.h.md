@@ -7,9 +7,9 @@ The `sfsf.h` header file defines the interface for the Spellforce Spell Framewor
 1. **initializeModule**: This function initializes the SFSF module and prepares it for use.
 2. **registerSpellTypeHandler**: Allows developers to register custom handlers for spell types.
 3. **registerEffectHandler**: Enables registration of custom handlers for spell effects.
-4. **apiSpellFunctions**: API functions related to spells, including spell casting and manipulation.
-5. **apiToolboxFunctions**: Toolbox functions for interacting with game entities and environments.
-6. **apiFigureFunctions**: Functions for managing and manipulating game figures.
+4. **apiSpellFunctions**: API functions related core spell functionalities, required for initializing spell data and more.
+5. **apiToolboxFunctions**: Toolbox functions for dealing damage, setting and checking flags and more.
+6. **apiFigureFunctions**: Functions for managing and manipulating game figures statistics and behavior.
 7. **logWarning**: Function for logging warning messages.
 8. **logError**: Function for logging error messages.
 
@@ -54,9 +54,9 @@ extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework* frame
     toolboxAPI = sfsf->apiToolboxFunctions;
     figureAPI = sfsf->apiFigureFunctions;
 
-    // Example usage: Register custom spell type and effect handlers
+    // Example usage: Register custom spell type and effect handlers for existing spell
     // This will OVERWRITE existing entries, so you can fix or modify vanilla spell types and effects
-    // 0xe and 0xeb are the Icestrike or Iceburst Spell
+    // 0xe and 0xeb are the Icestrike or Iceburst Spell, the custom spell effect is a unique address however.
     sfsf->registerSpellTypeHandler(0xe, &custom_spelltype_handler);
     sfsf->registerSpellTypeHandler(0xeb, &custom_spelltype_handler);
     sfsf->registerEffectHandler(0xf2, &custom_spelleffect_handler);
