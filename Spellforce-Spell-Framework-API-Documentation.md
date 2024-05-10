@@ -1,0 +1,15 @@
+## API Documentation Table of Contents
+
+1. [sfsf.h](#sfsfh)
+    - [initializeModule](#initializemodule)
+    - [registerSpellTypeHandler](#registerspelltypehandler)
+    - [registerEffectHandler](#registereffecthandler)
+    - [apiSpellFunctions](#apispellfunctions)
+    - [apiToolboxFunctions](#apitoolboxfunctions)
+    - [apiFigureFunctions](#apifigurefunctions)
+    - [logWarning](#logwarning)
+    - [logError](#logerror)
+2. [sf_data_utilities.h](#sf_data_utilitiesh)
+    - [FigureFunctions](#figurefunctions)
+    - [ToolboxFunctions](#toolboxfunctions)
+    - [SpellFunctions](#spellfunctions)
