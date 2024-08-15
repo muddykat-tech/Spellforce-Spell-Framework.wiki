@@ -1,4 +1,4 @@
-
+# The following documentation is out of date and applies to version 3.1.0-alpha
 # Overview
 
 The `sfsf.h` header file defines the interface for the Spellforce Spell Framework (SFSF). This framework provides developers with a set of functions and structures to interact with the Spellforce game engine and create custom spell types and spell logic.
