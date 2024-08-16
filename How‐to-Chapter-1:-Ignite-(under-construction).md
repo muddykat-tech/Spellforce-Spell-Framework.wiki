@@ -9,12 +9,12 @@ Let's start by creating our first custom spell: "Ignite." It will work virtually
 1. Choose an identifier for Spell Type which wouldn't interfere with existing Spell Types
 2. Choose an identifier for Spell Job which wouldn't interfere with existing Spell Jobs
 
-Modify _GameData.cff_:
+[Modify GameData.cff](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/How%E2%80%90to-Chapter-1:-Ignite-(under-construction)#adding-spell-to-gamedatacff)
 
 3. Create a Spell Type with chosen ID
 4. Create at least one Spell of the given Spell Type
 
-Coding part:
+[Coding part:](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/How%E2%80%90to-Chapter-1:-Ignite-(under-construction)#coding-part)
 1. Include API and make initial declarations
 2. Create functions to make mod loadable by the Spell Framework
 3. Create handler of Spell Type (inside of that should link Spell Job to Spell Index, initialize counters like ticks passed)
