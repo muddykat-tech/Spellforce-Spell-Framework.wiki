@@ -200,7 +200,7 @@ We start with visual effect processing. We declare structure relative_data to po
                 relative_data.entity_type = 1;
                 relative_data.entity_index = target_index;
 ```
-Aux_data is necessary only for AoE spells. It determines an area which will be filled with visual effect. Since our spell targets a single enemy, we set the rectangle sides to 0.
+Aux_data is necessary only for AoE spells. It determines an area which will be filled with visual effect. Since our spell targets a single enemy, we set the corners to be both {0, 0} via some low-level coding trick.
 ```
                 SF_Rectangle aux_data;
                 aux_data.partA = 0;
