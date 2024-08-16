@@ -77,7 +77,7 @@ Spell Type handler is called when a spell of a certain spell type was cast. It's
 ```
 Spell Effect handler applies logic of the custom spell type to game world. It contains main bulk of our spell. Spell Effect handler is repeatedly called as long as the spell remains active.
 ```
-    registrationAPI->linkEffectHandler(ignite_spell, 0xf2, &ignite_spelleffect_handler); // 0xf2 = 242 = custom spell type according to GameData.cff
+    registrationAPI->linkEffectHandler(ignite_spell, 0xf2, &ignite_spelleffect_handler); // 0xf2 is spell job, 1-a5 numbers are reserved, can use any number starting at a6
 ```
 Spell End handler is called when the spell ends. Actually, this spell handler isn’t obligatory for our spell. Its functions can be imitated within the spell effect handler in scenarios when the spell effect should affect the target no more. 
 ```
@@ -139,7 +139,7 @@ Then, we store spell source (a spellcaster) and spell target (a hostile creature
     uint16_t target_index = spell->target.entity_index;
     uint16_t source_index = spell->source.entity_index;
 ```
-We fill effect information structure with effect’s spell ID and effect’s spell job respectively. It’s important to note, that spell ID isn’t the same as spell job. The former contains individual parameters of the spell. The latter contains the spell general logic. E. g. “ignite lvl 1”, “ignite lvl 2”, “ignite lvl 3” will have unique IDs and different parameters, but they all will be related to the same spell job – 242. 
+We fill effect information structure with effect’s spell ID and effect’s spell job respectively. It’s important to note, that spell ID isn’t the same as spell job. The former contains individual parameters of the spell. The latter contains the spell general logic. E. g. “ignite lvl 1”, “ignite lvl 2”, “ignite lvl 3” will have unique IDs and different parameters, but they all will be related to the same spell type – 242. 
 ```
     SF_SpellEffectInfo effect_info;
     effect_info.spell_id = spell->spell_id;
@@ -168,7 +168,7 @@ Let’s update the amount of ticks passed and write this data directly to the sp
     uint16_t ticks_passed = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1) - 1;
 ```
 
-We've got a lot of technical conditions which can prevent spell cast, so if we don't meet at least one of them, spell fails. The target must be alive, must be targetable, must be hostile, must not be our own unit.  Let’s check every condition and save the results into separate variable. 
+We've got a lot of technical conditions which can prevent spell cast, so if we don't meet at least one of them, spell fails. The target must be alive, must be targetable, must be hostile, must be owned by any side on the map.  Let’s check every condition and save the results into separate variable. 
 
 ```
     uint16_t isAlive = figureAPI->isAlive(_this->SF_CGdFigure, target_index);
