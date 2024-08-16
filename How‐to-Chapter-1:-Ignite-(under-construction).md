@@ -16,8 +16,10 @@ Spells in Spellforce consist of at least three components, which share a nuanced
 In order to add new spells into game, they also should be added to game files. Game files can be edited with Game Editor (see Chapter 0 for more details). Game data is stored in /data folder of game root folder in file called GameData.cff. It's better to make backup of GameData.cff, before starting to work with that. Open Game Editor and select GameData.cff (File->Open->Select gamedata, Loadmode: Full).  To implement testing spell, you should create new Spell Type first and assign number 242 to it. Spell Types are stored in 2054, Spell Type Data section. Then, you should create a new spell and assign number 242 to its Spell Type. All possible spells are listed in 2002, Spell Data section. Spell Job doesn't require being added to game data.
 
 
-# Code 
-There is a single file called “sfsf.h” necessary to include API into our mod. It’s located in API/ folder of the SFSF source code. It includes all other headers which provide access to different categories of game objects. However, please remember that you should include all other files (standard C++ libraries, etc.) yourself. For mods created in OS Windows the start of code will look like this:
+# Coding part
+## Initialization
+
+To integrate the API into your mod, you must provide the complete source code within the mod environment. You can link the API using a single header file named "sfsf.h," which is found in the API/ folder of the SFSF source code. This header includes all other necessary headers that grant access to different categories of game objects. However, please remember that you should include all other files (standard C++ libraries, etc.) yourself. For mods created in OS Windows the start of code will look like this:
 
 ```
 #include <windows.h>
@@ -120,6 +122,8 @@ extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *frame
     registrationAPI->linkEndHandler(ignite_spell, &ignite_spellend_handler);
 }
 ```
+## Registering spell handlers.
+
 We should declare function for Spell Type handler. The Spell Framework will call this function, when the custom spell is casted. Unlike Spell Effect handler which is called repeatedly as long as the spell is active, this handler is called only once for a single instance of the spell. 
 ```
 void __thiscall ignite_spelltype_handler(SF_CGdSpell *_this, uint16_t spell_index)
