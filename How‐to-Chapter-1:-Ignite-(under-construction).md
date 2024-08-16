@@ -2,14 +2,14 @@ Welcome to Chapter 1 of the Spellforce Spell Framework (SFSF). In this chapter, 
 
 Let's start by creating our first custom spell: "Ignite." It will work virtually the same as the Fireburst. This spell will be will affect a single target. It will initially deal a significant amount of damage, followed by a small amount of damage over time for a few additional seconds. 
 
-# Crib sheet
+# Cheat sheet
 (brief step-by-step instruction)
 
 Before the start:
-1. Choose a free identifier for Spell Type
-2. Choose a free identifier for Spell Job
+1. Choose an identifier for Spell Type which wouldn't interfere with existing Spell Types
+2. Choose an identifier for Spell Job which wouldn't interfere with existing Spell Jobs
 
-Modify GameData.cff:
+Modify _GameData.cff_:
 
 3. Create a Spell Type with chosen ID
 4. Create at least one Spell of the given Spell Type
@@ -17,7 +17,9 @@ Modify GameData.cff:
 Coding part:
 1. Include API and make initial declarations
 2. Create functions to make mod loadable by the Spell Framework
-3. Create Spell Type handler
+3. Create handler of Spell Type (inside of that should link Spell Job to Spell Index, initialize counters like ticks passed)
+4. Create handler of Spell Effect (spell game logic, should have setEffectDone function to make sure the spell will be ended correctly)
+5. Compile mod
 
 
 
