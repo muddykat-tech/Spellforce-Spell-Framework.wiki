@@ -66,7 +66,7 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
 }
 ```
 ### Registering the module
-The next function which we add is RegisterMod. This function is automatically called by the Spell Framework when loading the mod. With this function we initialize our mod name, version, authors and description. Please, note that this and the following function must be declared as exportable into another program. The code will look like this:
+The next function which we add is RegisterMod. This function is automatically called by the Spell Framework when loading the mod. With this function we initialize our mod name, version, authors and description. Please, note that this and the following function must be declared as dll export. The code will look like this:
 ```
 extern "C" __declspec(dllexport) SFMod *RegisterMod(SpellforceSpellFramework *framework)
 {
@@ -74,7 +74,7 @@ extern "C" __declspec(dllexport) SFMod *RegisterMod(SpellforceSpellFramework *fr
 }
 ```
 ### Initializing the module
-When the registration is done, the Spell Framework calls the next function named InitModule (also should be declared as dll exportable). Within this function we pull pointers to the Spell Framework alongside with its functions, and store obtained data to pointers which we declared in the beginning. 
+When the registration is done, the Spell Framework calls the next function named InitModule (also should be declared as dll export). Within this function we pull pointers to the Spell Framework alongside with its functions, and store obtained data to pointers which we declared in the beginning. 
 ```
 extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *framework)
 {
@@ -98,7 +98,7 @@ Spell Type handler is called when a spell of a certain spell type was cast. It's
 ```
 Spell Effect handler applies logic of the custom spell type to game world. It contains main bulk of our spell. Spell Effect handler is repeatedly called as long as the spell remains active.
 ```
-    registrationAPI->linkEffectHandler(ignite_spell, 0xf2, &ignite_spelleffect_handler); // 0xf2 is spell job, 1-a5 numbers are reserved, can use any number starting at a6
+    registrationAPI->linkEffectHandler(ignite_spell, 0xa6, &ignite_spelleffect_handler); // 0xa6 is spell job, 1-a5 numbers are reserved, can use any number starting at a6
 ```
 Spell End handler is called when the spell ends. Actually, this spell handler isn’t obligatory for our spell. Its functions can be imitated within the spell effect handler in scenarios when the spell effect should affect the target no more. 
 ```
