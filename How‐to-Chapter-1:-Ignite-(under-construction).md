@@ -235,11 +235,17 @@ The spell was resisted. We apply visual effect which corresponds to spell being 
                 spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellTargetResisted,
                                           &unused, &relative_data, _this->OpaqueClass->current_step, 10, &aux_data);
 ```
-We stop the spell with setEffectDone. It triggers Spell End handler, which clears the rest of data related to terminated spell. Then we stop the function, because we don't need anything anymore.
+We stop the spell with setEffectDone. It triggers Spell End handler, which clears the rest of data related to terminated spell. This part is highly optional, since SFSF provides the same handler by default for each spell. But we would need it in following chapter, so let's have it now.
 ```
                 spellAPI->setEffectDone(_this, spell_index, 0);
              }
+```
+Because the spell was resisted, we stop the function.
+```
             return;
+```
+Since we've done all the logic for initial tick we can leave handler for now.
+```
         }
         else
 ```
@@ -283,7 +289,7 @@ The spell has worked for specified amount of ticks plus one tick for applying in
 }
 ```
 
-Those are key functions necessary for custom spell to work. The mod is ready to compiled. The compiled mod should be put in /sfsf folder within root folder of the game, and it will be ready for testing. The spell will deal some damage at start, and then damage enemy over the time for some duration. The exact numbers depend on what you set with Game Data Editor for the spell.
+Those are key functions necessary for custom spell to work. The mod is ready to be compiled. The compiled mod should be put in "/sfsf" folder within game root folder, and it will be ready for testing. The spell will deal some damage at start, and then damage enemy over the time for some duration. The exact numbers depend on what you set with Game Data Editor for the spell.
 
 Full source code for this example could be downloaded from [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/persistent_damage/persistent_damage.cpp).
 
