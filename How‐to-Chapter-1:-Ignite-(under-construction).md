@@ -1,9 +1,11 @@
 Welcome to Chapter 1 of the Spellforce Spell Framework (SFSF). In this chapter, you will learn the basics of how to use this framework for creating your own custom spells. In simple terms, the SFSF is a dynamic link library (DLL) that provides an API necessary for interacting with game data through external programs on the run. The mods created using the SFSF are being libraries of their own. They’re automatically recognized and loaded when the game starts, provided the SFSF is installed. To create a new spell, you will need to compile your own DLL mod using the API headers coming with the SFSF (this process is explained in more detail in Chapter 0).
 
 Let's start by creating our first custom spell: "Ignite." This spell will be will affect a single target. It will initially deal a significant amount of damage, followed by a small amount of damage over time for a few additional seconds. There is a single file called “sfsf.h” necessary to include API into our mod. It’s located in API/ folder of the SFSF source code. It includes all other headers which provide access to different categories of game objects. However, please remember that you should include all other files (standard C++ libraries, etc.) yourself. For mods created in OS Windows the start of code will look like this:
+
 `#include <windows.h>`
 `#include <stdio.h>`
-`#include "../api/sfsf.h"`
+`#include "../api/sfsf.h`
+
 Now we need to declare a pointer for the Spell Framework structure, as well as pointers for the function groups that we will use to access different elements within the game data.
 SpellforceSpellFramework *sfsf;
 SpellFunctions *spellAPI;
