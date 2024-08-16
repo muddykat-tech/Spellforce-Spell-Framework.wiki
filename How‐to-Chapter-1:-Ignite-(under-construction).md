@@ -8,9 +8,12 @@ Let's start by creating our first custom spell: "Ignite." It will work virtually
 Before the start:
 1. Choose a free identifier for Spell Type
 2. Choose a free identifier for Spell Job
+
 Modify GameData.cff:
+
 3. Create a Spell Type with chosen ID
 4. Create at least one Spell of the given Spell Type
+
 Coding part:
 1. Include API and make initial declarations
 2. Create functions to make mod loadable by the Spell Framework
