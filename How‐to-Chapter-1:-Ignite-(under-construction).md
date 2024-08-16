@@ -121,6 +121,7 @@ extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *frame
     registrationAPI->linkEndHandler(ignite_spell, &ignite_spellend_handler);
 }
 ```
+## Implementing spell logic
 ### Spell Type Handler
 
 We should declare function for Spell Type handler. The Spell Framework will call this function, when the custom spell is casted. Unlike Spell Effect handler which is called repeatedly as long as the spell is active, this handler is called only once for a single instance of the spell. 
