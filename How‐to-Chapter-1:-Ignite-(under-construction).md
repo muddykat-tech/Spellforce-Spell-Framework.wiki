@@ -66,7 +66,7 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
 }
 ```
 ### Registering the module
-The next function which we add is RegisterMod. This function is automatically called by the Spell Framework when loading the mod. With this function we initialize our mod name, version, authors and description. Please, note that this and the following function must be declared as exported from another DLL. The code will look like this:
+The next function which we add is RegisterMod. This function is automatically called by the Spell Framework when loading the mod. With this function we initialize our mod name, version, authors and description. Please, note that this and the following function must be declared as exportable into another program. The code will look like this:
 ```
 extern "C" __declspec(dllexport) SFMod *RegisterMod(SpellforceSpellFramework *framework)
 {
@@ -74,7 +74,7 @@ extern "C" __declspec(dllexport) SFMod *RegisterMod(SpellforceSpellFramework *fr
 }
 ```
 ### Initializing the module
-When the registration is done, the Spell Framework calls the next function named InitModule (also exported from the SFSF dll). Within this function we pull pointers to the Spell Framework alongside with its functions, and store obtained data to pointers which we declared in the beginning. 
+When the registration is done, the Spell Framework calls the next function named InitModule (also should be declared as dll exportable). Within this function we pull pointers to the Spell Framework alongside with its functions, and store obtained data to pointers which we declared in the beginning. 
 ```
 extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *framework)
 {
