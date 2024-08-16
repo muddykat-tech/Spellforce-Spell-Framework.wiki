@@ -146,6 +146,7 @@ We fill effect information structure with effect’s spell ID and effect’s spe
     effect_info.job_id = spell->spell_job;
 ```
 We declare a structure for spell effect data. Spell effect data contains spell parameters: initial damage, secondary damage, amount of ticks which the spell will last, time which a single tick occupies. This data is pulled from GameData.cff. We access it with spell_id which we get via spell pointer. 
+![image](https://github.com/user-attachments/assets/c6dbadbb-c6a8-48e1-afa5-2bb7cbb10e99)
 ```
     SF_CGdResourceSpell spell_data;
    spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
