@@ -1,9 +1,11 @@
+Welcome to Chapter 1 of the Spellforce Spell Framework (SFSF). In this chapter, you will learn the basics of how to use this framework for creating your own custom spells. In simple terms, the SFSF is a dynamic link library (DLL) that provides an API necessary for interacting with game data through external programs on the run. The SFSF mods are being libraries of their own. They’re automatically recognized and loaded when the game starts, provided the SFSF is installed. To create a new spell, you will need to compile DLL of your own using the API headers coming with the SFSF source code (this process is explained in more detail in Chapter 0).
+
 # Crib sheet
 
 
 # Before the start: 
 
-Welcome to Chapter 1 of the Spellforce Spell Framework (SFSF). In this chapter, you will learn the basics of how to use this framework for creating your own custom spells. In simple terms, the SFSF is a dynamic link library (DLL) that provides an API necessary for interacting with game data through external programs on the run. The SFSF mods are being libraries of their own. They’re automatically recognized and loaded when the game starts, provided the SFSF is installed. To create a new spell, you will need to compile DLL of your own using the API headers coming with the SFSF source code (this process is explained in more detail in Chapter 0).
+It's important to mention, that in order to add new spells into game, they should be added to game files. Game files can be edited with Game Editor (see Chapter 0). Spells in Spellforce consist of at least three components, which share a nuanced hierarchy. Spell Type determines general spell logic, as well as description and UI. Another component is 
 
 Let's start by creating our first custom spell: "Ignite." This spell will be will affect a single target. It will initially deal a significant amount of damage, followed by a small amount of damage over time for a few additional seconds. 
 
@@ -249,12 +251,9 @@ We stop the spell with setEffectDone. It triggers Spell End handler, which clear
                 spellAPI->setEffectDone(_this, spell_index, 0);
              }
 ```
-Because the spell was resisted, we stop the function.
-```
-            return;
-```
 Since we've done all the logic for initial tick we can leave handler for now.
 ```
+            return;
         }
         else
 ```
