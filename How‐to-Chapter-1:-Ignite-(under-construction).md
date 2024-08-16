@@ -17,7 +17,7 @@ In order to add new spells into game, they also should be added to game files. G
 
 
 # Coding part
-## Initialization
+## Initial declarations
 
 To integrate the API into your mod, you must provide the complete source code within the mod environment. You can link the API using a single header file named "sfsf.h," which is found in the API/ folder of the SFSF source code. This header includes all other necessary headers that grant access to different categories of game objects. However, please remember that you should include all other files (standard C++ libraries, etc.) yourself. For mods created in OS Windows the start of code will look like this:
 
@@ -36,7 +36,7 @@ FigureFunctions *figureAPI;
 RegistrationFunctions *registrationAPI;
 SFLog *logger;
 ```
-
+### Initializing functions
 When the declarations are done, we have to add a few functions which will be responsible for mod initialization.
 To let an OS recognize our mod as loadable library, it’s required to add the function which introduces our mod as DLL. For OS Windows environment the code will look like this:
 ```
