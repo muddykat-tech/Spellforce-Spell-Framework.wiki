@@ -5,7 +5,7 @@ Let's start by creating our first custom spell: "Ignite." It will work virtually
 # Cheat sheet
 (brief step-by-step instruction)
 
-Before the start:
+[Before the start:](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/How%E2%80%90to-Chapter-1:-Ignite-(under-construction)#before-the-start)
 1. Choose an identifier for Spell Type which wouldn't interfere with existing Spell Types
 2. Choose an identifier for Spell Job which wouldn't interfere with existing Spell Jobs
 
