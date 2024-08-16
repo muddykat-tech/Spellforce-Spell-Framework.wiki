@@ -123,7 +123,7 @@ void __thiscall ignite_spelltype_handler(SF_CGdSpell *_this, uint16_t spell_inde
     logger->logInfo("IGNITE SPELL ACTIVATED");
 }
 ```
-From the code above, you might see that the handler is associated with a specific spell itself which we know by its spell_index, rather than with its Spell Type ID. Only when the spell is cast, we connect it to its game logic assigning to its spell_job the number of Spell Type ID.
+From the code above, you might see that the handler is associated with a specific spell itself which we know by its spell_index, rather than with its Spell Type ID. When the spell is cast, we connect it to its game logic, which is another  unique value, which is distinct from the Spell Type ID.
 The next spell handler we deal with is spell end handler. That handler is not necessary in this case, but will play its role in later chapters.
 ```
 void __thiscall ignite_spellend_handler(SF_CGdSpell *_this, uint16_t spell_index)
