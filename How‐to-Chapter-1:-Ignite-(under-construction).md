@@ -9,7 +9,7 @@ Let's start by creating our first custom spell: "Ignite." It will work virtually
 
 ## Reserving Spell Type and Spell Job
 
-Spells in Spellforce consist of at least three components, which share a nuanced hierarchy. Spell Type determines general spell logic, as well as appearance, description and UI. Spell Data determines numerical spell parameters like damage, casting range, mana cost and so on. The last component is effect logic, which can be unique for specific spell type or can be shared by various spell types like auras. To make our custom spell work properly, we need to assign it unique Spell Type and Spell Job. The reserved values for Spell Type are 1 to 0xf1 (241), new Spell Type should start with 0xf2 (242). Reserved Spell Job values go from 1 to 0xa5 (165), thus new Spell Job might start with 0xa6 (166). In this Chapter we'll use numbers 0xf2 and 0xa5 for Spell Type and Spell Job of our custom spell respectively.
+Spells in Spellforce consist of at least three components, which share a nuanced hierarchy. Those components are Spell Type, Spell Data, Spell Job. The former two are placed within game files. To make our custom spell work properly, we need to assign it unique Spell Type and Spell Job which wouldn't conflict with previously reserved values. The reserved values for Spell Type are 1 to 0xf1 (241), new Spell Type should start with 0xf2 (242). Reserved Spell Job values go from 1 to 0xa5 (165), thus new Spell Job might start with 0xa6 (166). In this Chapter we'll use numbers 0xf2 and 0xa5 for Spell Type and Spell Job of our custom spell respectively.
 
 ## Adding spell to GameData.cff
 
