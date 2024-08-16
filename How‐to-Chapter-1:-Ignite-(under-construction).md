@@ -38,7 +38,7 @@ SFLog *logger;
 ```
 ## Initializing functions
 When the declarations are done, we have to add a few functions which will be responsible for mod initialization.
-###DLL Load
+### Making mod a library
 To let an OS recognize our mod as loadable library, it’s required to add the function which introduces our mod as DLL. For OS Windows environment the code will look like this:
 ```
 BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
@@ -65,7 +65,7 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
     return TRUE;
 }
 ```
-###Registering the module
+### Registering the module
 The next function which we add is RegisterMod. This function is automatically called by the Spell Framework when loading the mod. With this function we initialize our mod name, version, authors and description. Please, note that this and the following function must be declared as exported from another DLL. The code will look like this:
 ```
 extern "C" __declspec(dllexport) SFMod *RegisterMod(SpellforceSpellFramework *framework)
@@ -73,7 +73,7 @@ extern "C" __declspec(dllexport) SFMod *RegisterMod(SpellforceSpellFramework *fr
     return framework->createModInfo("SF First Spell", "1.0.0", "S'Baad", "How-to guide to create the first custom Spellforce spell");
 }
 ```
-###Initializing the module
+### Initializing the module
 When the registration is done, the Spell Framework calls the next function named InitModule (also exported from the SFSF dll). Within this function we pull pointers to the Spell Framework alongside with its functions, and store obtained data to pointers which we declared in the beginning. 
 ```
 extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *framework)
