@@ -1,13 +1,16 @@
 Welcome to Chapter 1 of the Spellforce Spell Framework (SFSF). In this chapter, you will learn the basics of how to use this framework for creating your own custom spells. In simple terms, the SFSF is a dynamic link library (DLL) that provides an API necessary for interacting with game data through external programs on the run. The SFSF mods are being libraries of their own. They’re automatically recognized and loaded when the game starts, provided the SFSF is installed. To create a new spell, you will need to compile DLL of your own using the API headers coming with the SFSF source code (this process is explained in more detail in Chapter 0).
 
+Let's start by creating our first custom spell: "Ignite." It will work virtually the same as the Fireburst. This spell will be will affect a single target. It will initially deal a significant amount of damage, followed by a small amount of damage over time for a few additional seconds. 
+
 # Crib sheet
 
 
 # Before the start: 
 
-It's important to mention, that in order to add new spells into game, they should be added to game files. Game files can be edited with Game Editor (see Chapter 0). Spells in Spellforce consist of at least three components, which share a nuanced hierarchy. Spell Type determines general spell logic, as well as description and UI. Another component is 
+Spells in Spellforce consist of at least three components, which share a nuanced hierarchy. Spell Type determines general spell logic, as well as appearance, description and UI. Spell Data determines numerical spell parameters like damage, casting range, mana cost and so on. The last component is effect logic, which can be unique for specific spell type or can be shared by various spell types like auras. To make our custom spell work properly, we need to assign it unique Spell Type and Spell Job. The reserved values for Spell Type are 1 to 0xf1 (241), new Spell Type should start with 0xf2 (242). Reserved Spell Job values go from 1 to 0xa5 (165), thus new Spell Job might start with 0xa6 (166). In this Chapter we'll use numbers 0xf2 and 0xa5 for Spell Type and Spell Job of our custom spell respectively.
 
-Let's start by creating our first custom spell: "Ignite." This spell will be will affect a single target. It will initially deal a significant amount of damage, followed by a small amount of damage over time for a few additional seconds. 
+In order to add new spells into game, they also should be added to game files. Game files can be edited with Game Editor (see Chapter 0 for more details). 
+
 
 # Code 
 There is a single file called “sfsf.h” necessary to include API into our mod. It’s located in API/ folder of the SFSF source code. It includes all other headers which provide access to different categories of game objects. However, please remember that you should include all other files (standard C++ libraries, etc.) yourself. For mods created in OS Windows the start of code will look like this:
