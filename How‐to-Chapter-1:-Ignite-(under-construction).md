@@ -3,7 +3,7 @@ Welcome to Chapter 1 of the Spellforce Spell Framework (SFSF). In this chapter, 
 Let's start by creating our first custom spell: "Ignite." It will work virtually the same as the Fireburst. This spell will be will affect a single target. It will initially deal a significant amount of damage, followed by a small amount of damage over time for a few additional seconds. 
 
 # Crib sheet
-(brief step-by-step guide how to implement a custom spell into a game)
+(brief step-by-step instruction)
 
 Before the start:
 1. Choose a free identifier for Spell Type
