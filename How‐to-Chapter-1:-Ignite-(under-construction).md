@@ -1,4 +1,5 @@
-Welcome to Chapter 1 of the Spellforce Spell Framework (SFSF). In this chapter, you will learn the basics of how to use this framework for creating your own custom spells. In simple terms, the SFSF is a dynamic link library (DLL) that provides an API necessary for interacting with game data through external programs on the run. The SFSF mods are being libraries of their own. They’re automatically recognized and loaded when the game starts, provided the SFSF is installed. To create a new spell, you will need to compile DLL of your own using the API headers coming with the SFSF source code (this process is explained in more detail in Chapter 0).
+Welcome to Chapter 1 of the Spellforce Spell Framework (SFSF)!
+ In this chapter, you will learn the basics of how to use this framework for creating your own custom spells. In simple terms, the SFSF is a dynamic link library (DLL) that provides an API necessary for interacting with game data through external programs on the run. The SFSF mods are being libraries of their own. They’re automatically recognized and loaded when the game starts, provided the SFSF is installed. To create a new spell, you will need to compile DLL of your own using the API headers coming with the SFSF source code (this process is explained in more detail in Chapter 0).
 
 Let's start by creating our first custom spell: "Ignite." It will work virtually the same as the Fireburst. This spell will affect a single target. It will initially deal a significant amount of damage, followed by a small amount of damage over time for a few additional seconds. 
 
@@ -29,7 +30,13 @@ Coding part:https:
 
 ## Choosing Free Spell Type and Spell Job
 
-Spells in Spellforce consist of at least three components, which share a nuanced hierarchy. Those components are Spell Type, Spell Data, Spell Job. The former two are placed within game files. To make our custom spell work properly, we need to assign it unique Spell Type and Spell Job which wouldn't conflict with previously reserved values. The reserved values for Spell Type are 1 to 0xf1 (241), new Spell Type should start with 0xf2 (242). Reserved Spell Job values go from 1 to 0xa5 (165), thus new Spell Job might start with 0xa6 (166). In this Chapter we'll use numbers 0xf2 and 0xa5 for Spell Type and Spell Job of our custom spell respectively.
+Spells in Spellforce consist of at least three components, which share a nuanced hierarchy. Those components are Spell Type, Spell Data, Spell Job. The former two are placed within game files. 
+Therminology:
+- Spell Type -- ID of the type of the spell, like Fireburst, Pain, Greater Heal and so on.
+- Spell Data -- data of the specific instance of Spell Type, like Fireburst level 1.
+- Spell Job -- ID of logic behind the spell. Most of the time it is unique, but few spells share internal logic, for example all Summon-type spells, elemental waves and buff/debuff auras share logic ID behind the scene.
+
+To make our custom spell work properly, we need to assign it unique Spell Type and Spell Job which wouldn't conflict with previously reserved values. The reserved values for Spell Type are 1 to 0xf1 (241), new Spell Type should start with 0xf2 (242). Reserved Spell Job values go from 1 to 0xa5 (165), thus new Spell Job might start with 0xa6 (166). In this Chapter we'll use numbers 0xf2 and 0xa6 for Spell Type and Spell Job of our custom spell respectively.
 
 ## Adding spell to GameData.cff
 
@@ -47,7 +54,7 @@ To integrate the API into your mod, you must provide the complete source code wi
 #include "../api/sfsf.h
 ```
 
-Now we need to declare a pointer for the Spell Framework structure, as well as pointers for the function groups that we will use to access different elements within the game data.
+Now we need to declare a pointer for the Spell Framework structure, as well as pointers for the function groups that we will use to access different elements within the game state.
 ```
 SpellforceSpellFramework *sfsf;
 SpellFunctions *spellAPI;
@@ -105,7 +112,7 @@ extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *frame
     logger = sfsf->logAPI;
     registrationAPI = sfsf->registrationAPI;
 ```
-Though we’ve pulled the framework, the function isn’t complete yet. We have to make our custom spell noticed within the Spell Framework. To do this, we use registration API function registerSpell and pass it Spell Type ID as an argument. Spell Type ID corresponds to a number of Spell Type in GameData.cff. As of the date this tutorial was written, numbers 1-241 are reserved for default spells, so we should start our custom spell numeration with 242. 
+Though we’ve pulled the framework, the function isn’t complete yet. We have to make our custom spell noticed within the Spell Framework. To do this, we use registration API function registerSpell and pass it Spell Type ID as an argument. Spell Type ID should be the same between code and GameData.cff. As of the date this tutorial was written, numbers 1-241 are reserved for default spells, so we should start our custom spell numeration with 242. 
 ```
     SFSpell *ignite_spell = registrationAPI->registerSpell(242);
 ```
@@ -156,10 +163,12 @@ void __thiscall ignite_spelltype_handler(SF_CGdSpell *_this, uint16_t spell_inde
     // here we make sure that our spell begins tracking its ticks starting at 0
     spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
     // here we just put message to log for debug purpose
+    // log can be viewed via in-game console
+    // please, remove excessive logging before publishing your mod. it affects performance
     logger->logInfo("IGNITE SPELL ACTIVATED");
 }
 ```
-From the code above, you might see that the handler is associated with a specific spell itself which we know by its spell_index, rather than with its Spell Type ID. When the spell is cast, we connect it to its game logic, which is another  unique value, which is distinct from the Spell Type ID.
+From the code above, you might see that the handler is associated with a specific spell itself which we know by its spell_index, rather than with its Spell Type ID. When the spell is cast, we connect it to its Spell Job value, which is distinct from the Spell Type ID.
 ### Spell End Handler
 The next spell handler we deal with is spell end handler. That handler is not necessary in this case, but will play its role in later chapters.
 ```
@@ -179,12 +188,12 @@ void __thiscall ignite_spelleffect_handler(SF_CGdSpell *_this, uint16_t spell_in
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
 ```
 Before we get to applying spell effect, we have to do a considerable amount of preparatory work. To deal with it conveniently, we make a pointer to the spell which triggered the Spell Effect handler. 
-Then, we store spell source (a spellcaster) and spell target (a hostile creature) indexes.
+Then, we store spell source (a spellcaster) and spell target (a hostile creature) indexes. Figure indices can be viewed in-game with debug overlay set to Figures mode.
 ```
     uint16_t target_index = spell->target.entity_index;
     uint16_t source_index = spell->source.entity_index;
 ```
-We fill effect information structure with effect’s spell ID and effect’s spell job respectively. It’s important to note, that spell ID isn’t the same as spell job. The former contains individual parameters of the spell. The latter contains the spell general logic. E. g. “ignite lvl 1”, “ignite lvl 2”, “ignite lvl 3” will have unique IDs and different parameters, but they all will be related to the same spell type - 242, and same spell job - 166. 
+We fill effect information structure with effect’s spell ID and effect’s spell job respectively. It’s important to note, once again, that spell ID isn’t the same as spell job. The former contains individual parameters of the spell. The latter contains the spell general logic. E. g. “ignite lvl 1”, “ignite lvl 2”, “ignite lvl 3” will have unique IDs and different parameters, but they all will be related to the same spell type - 242, and same spell job - 166. 
 ```
     SF_SpellEffectInfo effect_info;
     effect_info.spell_id = spell->spell_id;
@@ -314,7 +323,7 @@ We pull persistent damage from spell data. The persistent damage uses index 1, a
 ```
                 damage = spell_data.params[1];
 ```
-The spell has tick interval in milliseconds. We don’t want Spell Effect handler to trigger earlier than it’s the time for the next tick, so we tell the Spell Framework to not execute this Spell Effect handler for certain amount of internal ticks (internal ticks aren’t the same as the spell ticks, they’re many shorter). 
+The spell has tick interval in milliseconds. We don’t want Spell Effect handler to trigger each game tick, so we tell the game to not execute this Spell Effect handler for certain amount of internal ticks (internal ticks aren’t the same as the spell ticks, they’re many shorter). 
 ```
                 _this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
                 toolboxAPI->dealDamage(_this->SF_CGdFigureToolBox, source_index, target_index, damage, 1, 0, 0);
