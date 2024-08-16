@@ -2,9 +2,11 @@ Welcome to Chapter 1 of the Spellforce Spell Framework (SFSF). In this chapter, 
 
 Let's start by creating our first custom spell: "Ignite." This spell will be will affect a single target. It will initially deal a significant amount of damage, followed by a small amount of damage over time for a few additional seconds. There is a single file called “sfsf.h” necessary to include API into our mod. It’s located in API/ folder of the SFSF source code. It includes all other headers which provide access to different categories of game objects. However, please remember that you should include all other files (standard C++ libraries, etc.) yourself. For mods created in OS Windows the start of code will look like this:
 
-`#include <windows.h>`
-`#include <stdio.h>`
-`#include "../api/sfsf.h`
+```
+#include <windows.h>
+#include <stdio.h>
+#include "../api/sfsf.h
+```
 
 Now we need to declare a pointer for the Spell Framework structure, as well as pointers for the function groups that we will use to access different elements within the game data.
 SpellforceSpellFramework *sfsf;
