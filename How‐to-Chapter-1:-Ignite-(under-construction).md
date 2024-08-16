@@ -13,7 +13,7 @@ Spells in Spellforce consist of at least three components, which share a nuanced
 
 ## Adding spell to GameData.cff
 
-In order to add new spells into game, they also should be added to game files. Game files can be edited with Game Editor (see Chapter 0 for more details). Game data is stored in /data folder of game root folder in file called GameData.cff. It's better to make backup of GameData.cff, before starting to work with that. Open Game Editor and select GameData.cff (File->Open->Select gamedata, Loadmode: Full).  To implement testing spell, you should create new Spell Type first and assign number 242 to it. Spell Types are stored in 2054, Spell Type Data section. Then, you should create a new spell and assign number 242 to its Spell Type. All possible spells are listed in 2002, Spell Data section. Spell Job doesn't require being added to game data.
+In order to add new spells into game, they also should be added to game files. Game files can be edited with Game Editor (see Chapter 0 for more details). Game data is stored in /data folder of game root folder in file called GameData.cff. It's better to make backup of GameData.cff, before starting to work with that. Open Game Editor and select GameData.cff (File->Open->Select gamedata, Loadmode: Full).  To implement testing spell, we should create new Spell Type first and assign number 242 to it. Spell Types are stored in 2054, Spell Type Data section. Then, we should create a new spell and assign number 242 to its Spell Type. All possible spells are listed in 2002, Spell Data section. Spell Job doesn't require being added to game data.
 
 
 # Coding part
@@ -121,7 +121,7 @@ extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *frame
     registrationAPI->linkEndHandler(ignite_spell, &ignite_spellend_handler);
 }
 ```
-## Registering spell handlers.
+## Spell Type Handler.
 
 We should declare function for Spell Type handler. The Spell Framework will call this function, when the custom spell is casted. Unlike Spell Effect handler which is called repeatedly as long as the spell is active, this handler is called only once for a single instance of the spell. 
 ```
@@ -136,6 +136,7 @@ void __thiscall ignite_spelltype_handler(SF_CGdSpell *_this, uint16_t spell_inde
 }
 ```
 From the code above, you might see that the handler is associated with a specific spell itself which we know by its spell_index, rather than with its Spell Type ID. When the spell is cast, we connect it to its game logic, which is another  unique value, which is distinct from the Spell Type ID.
+## Spell End Handler.
 The next spell handler we deal with is spell end handler. That handler is not necessary in this case, but will play its role in later chapters.
 ```
 void __thiscall ignite_spellend_handler(SF_CGdSpell *_this, uint16_t spell_index)
@@ -145,7 +146,7 @@ void __thiscall ignite_spellend_handler(SF_CGdSpell *_this, uint16_t spell_index
     spellAPI->setEffectDone(_this, spell_index, 0); // this function actually ends a spell and can be used within any other handler to mark the spell as done
 }
 ```
-
+## Spell Effect Handler.
 Spell Effect handler is responsible for the game logic of the spell. It’s repeatedly called as long as the spell remains active. 
 ```
 void __thiscall ignite_spelleffect_handler(SF_CGdSpell *_this, uint16_t spell_index)
