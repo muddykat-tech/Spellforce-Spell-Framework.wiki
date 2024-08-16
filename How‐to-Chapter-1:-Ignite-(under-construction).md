@@ -134,7 +134,7 @@ void __thiscall ignite_spelleffect_handler(SF_CGdSpell *_this, uint16_t spell_in
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
 ```
 Before we get to applying spell effect, we have to do a considerable amount of preparatory work. To deal with it conveniently, we make a pointer to the spell which triggered the Spell Effect handler. 
-Then, we store spell source (a spellcaster) index and spell target (a hostile creature) index.
+Then, we store spell source (a spellcaster) and spell target (a hostile creature) indexes.
 ```
     uint16_t target_index = spell->target.entity_index;
     uint16_t source_index = spell->source.entity_index;
@@ -283,6 +283,7 @@ The spell has tick interval in milliseconds. We don’t want Spell Effect handle
 }
 ```
 
-Those are key functions necessary for custom spell to work. The spell will deal some damage at start, and then damage enemy over the time for some duration. The exact numbers depend on what you set with Game Data Editor for the spell.
-This example source code could be downloaded from the SFSF repository (https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/persistent_damage/persistent_damage.cpp).
+Those are key functions necessary for custom spell to work. The mod is ready to compiled. The compiled mod should be put in /sfsf folder within root folder of the game, and it will be ready for testing. The spell will deal some damage at start, and then damage enemy over the time for some duration. The exact numbers depend on what you set with Game Data Editor for the spell.
+
+Full source code for this example could be downloaded from [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/persistent_damage/persistent_damage.cpp).
 
