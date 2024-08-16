@@ -151,8 +151,8 @@ We should declare function for Spell Type handler. The Spell Framework will call
 ```
 void __thiscall ignite_spelltype_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
-    // here we link certain spell with its spell index to its spell_job, 0xa6 = 166
-    _this->active_spell_list[spell_index].spell_job = 0xa6; // spell_job defines effect logic. Spell job slots from 1 to a5 are reserved for vanilla spells, free slots start since 0xa6.
+    // here we link certain spell to its spell_job using its spell_index
+    _this->active_spell_list[spell_index].spell_job = 0xa6; // spell_job defines effect logic. Spell job slots from 1 to a5 are reserved for vanilla spells, free slots start since 0xa6 (166).
     // here we make sure that our spell begins tracking its ticks starting at 0
     spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
     // here we just put message to log for debug purpose
@@ -184,7 +184,7 @@ Then, we store spell source (a spellcaster) and spell target (a hostile creature
     uint16_t target_index = spell->target.entity_index;
     uint16_t source_index = spell->source.entity_index;
 ```
-We fill effect information structure with effect’s spell ID and effect’s spell job respectively. It’s important to note, that spell ID isn’t the same as spell job. The former contains individual parameters of the spell. The latter contains the spell general logic. E. g. “ignite lvl 1”, “ignite lvl 2”, “ignite lvl 3” will have unique IDs and different parameters, but they all will be related to the same spell type – 242. 
+We fill effect information structure with effect’s spell ID and effect’s spell job respectively. It’s important to note, that spell ID isn’t the same as spell job. The former contains individual parameters of the spell. The latter contains the spell general logic. E. g. “ignite lvl 1”, “ignite lvl 2”, “ignite lvl 3” will have unique IDs and different parameters, but they all will be related to the same spell type - 242, and same spell job - 166. 
 ```
     SF_SpellEffectInfo effect_info;
     effect_info.spell_id = spell->spell_id;
