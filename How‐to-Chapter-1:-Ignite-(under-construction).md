@@ -3,11 +3,26 @@ Welcome to Chapter 1 of the Spellforce Spell Framework (SFSF). In this chapter, 
 Let's start by creating our first custom spell: "Ignite." It will work virtually the same as the Fireburst. This spell will be will affect a single target. It will initially deal a significant amount of damage, followed by a small amount of damage over time for a few additional seconds. 
 
 # Crib sheet
+(brief step-by-step guide how to implement a custom spell into a game)
+
+Before the start:
+1. Choose a free identifier for Spell Type
+2. Choose a free identifier for Spell Job
+Modify GameData.cff:
+3. Create a Spell Type with chosen ID
+4. Create at least one Spell of the given Spell Type
+Coding part:
+1. Include API and make initial declarations
+2. Create functions to make mod loadable by the Spell Framework
+3. Create Spell Type handler
+
+
+
 
 
 # Before the start: 
 
-## Reserving Spell Type and Spell Job
+## Choosing Free Spell Type and Spell Job
 
 Spells in Spellforce consist of at least three components, which share a nuanced hierarchy. Those components are Spell Type, Spell Data, Spell Job. The former two are placed within game files. To make our custom spell work properly, we need to assign it unique Spell Type and Spell Job which wouldn't conflict with previously reserved values. The reserved values for Spell Type are 1 to 0xf1 (241), new Spell Type should start with 0xf2 (242). Reserved Spell Job values go from 1 to 0xa5 (165), thus new Spell Job might start with 0xa6 (166). In this Chapter we'll use numbers 0xf2 and 0xa5 for Spell Type and Spell Job of our custom spell respectively.
 
@@ -19,7 +34,7 @@ In order to add new spells into game, they also should be added to game files. G
 # Coding part
 ## Initial declarations
 
-To integrate the API into your mod, you must provide the complete source code within the mod environment. You can link the API using a single header file named "sfsf.h," which is found in the API/ folder of the SFSF source code. This header includes all other necessary headers that grant access to different categories of game objects. However, please remember that you should include all other files (standard C++ libraries, etc.) yourself. For mods created in OS Windows the start of code will look like this:
+To integrate the API into your mod, you must provide the complete source code within the mod environment. You can include the API using a single header file named "sfsf.h," which is found in the API/ folder of the SFSF source code. This header includes all other necessary headers that grant access to different categories of game objects. However, please remember that you should include all other files (standard C++ libraries, etc.) yourself. For mods created in OS Windows the start of code will look like this:
 
 ```
 #include <windows.h>
