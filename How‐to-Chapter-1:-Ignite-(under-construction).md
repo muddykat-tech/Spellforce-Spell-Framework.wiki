@@ -13,7 +13,7 @@ Spells in Spellforce consist of at least three components, which share a nuanced
 
 ## Adding spell to GameData.cff
 
-In order to add new spells into game, they also should be added to game files. Game files can be edited with Game Editor (see Chapter 0 for more details). To implement testing spell, you should create new Spell Type first and assign number 242 to it. Spell Types are stored in 2054, Spell Type Data section. Then, you should create a new spell and assign number 242 to its Spell Type. All possible spells are listed in 2002, Spell Data section. Spell Job doesn't require being added to game data.
+In order to add new spells into game, they also should be added to game files. Game files can be edited with Game Editor (see Chapter 0 for more details). Game data is stored in /data folder of game root folder in file called GameData.cff. It's better to make backup of GameData.cff, before starting to work with that. Open Game Editor and select GameData.cff (File->Open->Select gamedata, Loadmode: Full).  To implement testing spell, you should create new Spell Type first and assign number 242 to it. Spell Types are stored in 2054, Spell Type Data section. Then, you should create a new spell and assign number 242 to its Spell Type. All possible spells are listed in 2002, Spell Data section. Spell Job doesn't require being added to game data.
 
 
 # Code 
