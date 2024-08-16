@@ -273,7 +273,7 @@ The spell has tick interval in milliseconds. We don’t want Spell Effect handle
             else
             {
 ```
-               The spell has worked for specified amount of ticks plus one tick for applying initial damage, it should stop now.
+The spell has worked for specified amount of ticks plus one tick for applying initial damage, it should stop now.
 ```
                 // Last Param for spell effect done should always be 0
                 spellAPI->setEffectDone(_this, spell_index, 0);
