@@ -121,7 +121,7 @@ extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *frame
     registrationAPI->linkEndHandler(ignite_spell, &ignite_spellend_handler);
 }
 ```
-## Spell Type Handler.
+### Spell Type Handler
 
 We should declare function for Spell Type handler. The Spell Framework will call this function, when the custom spell is casted. Unlike Spell Effect handler which is called repeatedly as long as the spell is active, this handler is called only once for a single instance of the spell. 
 ```
@@ -136,7 +136,7 @@ void __thiscall ignite_spelltype_handler(SF_CGdSpell *_this, uint16_t spell_inde
 }
 ```
 From the code above, you might see that the handler is associated with a specific spell itself which we know by its spell_index, rather than with its Spell Type ID. When the spell is cast, we connect it to its game logic, which is another  unique value, which is distinct from the Spell Type ID.
-## Spell End Handler.
+### Spell End Handler
 The next spell handler we deal with is spell end handler. That handler is not necessary in this case, but will play its role in later chapters.
 ```
 void __thiscall ignite_spellend_handler(SF_CGdSpell *_this, uint16_t spell_index)
@@ -146,7 +146,7 @@ void __thiscall ignite_spellend_handler(SF_CGdSpell *_this, uint16_t spell_index
     spellAPI->setEffectDone(_this, spell_index, 0); // this function actually ends a spell and can be used within any other handler to mark the spell as done
 }
 ```
-## Spell Effect Handler.
+### Spell Effect Handler
 Spell Effect handler is responsible for the game logic of the spell. It’s repeatedly called as long as the spell remains active. 
 ```
 void __thiscall ignite_spelleffect_handler(SF_CGdSpell *_this, uint16_t spell_index)
