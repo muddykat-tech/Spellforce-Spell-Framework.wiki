@@ -11,15 +11,15 @@ Before the start:
 
 Modify GameData.cff
 
-3. Create a Spell Type with chosen ID
+3. Create a Spell Type with chosen ID (step 1)
 4. Create at least one Spell of the given Spell Type
 
 Coding part:https:
 1. Include API and make initial declarations
-2. Create functions to make mod loadable by the Spell Framework
+2. Create functions to make the mod loadable by the Spell Framework
 3. Create handler of Spell Type (inside of that should link Spell Job to Spell Index, initialize counters like ticks passed)
-4. Create handler of Spell Effect (spell game logic, should have setEffectDone function to make sure the spell will be ended correctly)
-5. Compile mod
+4. Create handler of Spell Effect (spell game logic, must have setEffectDone function to make sure the spell will be ended correctly)
+5. Compile the mod
 
 
 
