@@ -38,7 +38,7 @@ SFLog *logger;
 ```
 ## Initializing functions
 When the declarations are done, we have to add a few functions which will be responsible for mod initialization.
-### Making mod a library
+### Making mod a dll
 To let an OS recognize our mod as loadable library, it’s required to add the function which introduces our mod as DLL. For OS Windows environment the code will look like this:
 ```
 BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
