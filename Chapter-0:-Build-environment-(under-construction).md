@@ -20,5 +20,5 @@ The SFSF mod is a dynamic-link library hooked on by the framework when the game 
 
 ## Creating Makefile 
 ## Building the mod
-When everything is ready, you should run the command `mingw32-make` in the folder with the source code and the makefile. The mod file will appear in /bin folder, from where it can be moved to `%Spellforce/sfsf`.
+When everything is ready, you should run the command `mingw32-make` in the folder with the source code and the makefile. The mod file will appear in the `/bin` folder, from where it can be moved to `%Spellforce/sfsf`.
 # Spellforce Editor
