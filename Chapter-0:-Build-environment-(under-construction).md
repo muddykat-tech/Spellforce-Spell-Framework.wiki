@@ -81,7 +81,11 @@ Now you should proceed on to the category "2002, Spell Data". Add a new spell an
 It's important to give Spell type its own name for convenience. All text strings are stored in category "2016, Text data". Add a new string. This category has got slightly more than 40 000 records, so it will take some time to scroll down. Choose empty record in the bottom. It should have only Language#0 in the right corner. You should pick Language#0 and fill its Text content with anything. Then add new languages up to Language#6 and fill them in the same way. 
 ![image](https://github.com/user-attachments/assets/96ce9d30-8ac9-44a4-94c6-d830785ec531)
 
-Record a string number. You can assign it to your Spell type to Spell text ID field. Now your spell will have a name.
+Record a string number. You can assign it to your Spell type to Spell text ID field. Now your spell will get an easily recognizable name.
+
+![image](https://github.com/user-attachments/assets/cc2340fb-09c0-4c60-b711-54fdaf2f4fb4)
+
+The easiest way to make a spell available for your character is to scribe it down to cheapest scroll possible and give this scroll to some merchant on default map. 
 
 
 
