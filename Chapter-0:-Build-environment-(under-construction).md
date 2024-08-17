@@ -1,4 +1,4 @@
-This chapter is dedicated to setting up the build environment. Here, you will find the list of programs needed for mod development and also a basic guide on how to use them. We will explain what is necessary to get to testing new custom spell in game as soon as possible. You may already be familiar with these steps. Feel free to skip this chapter if you already know the steps listed here.
+This chapter is dedicated to setting up the build environment. It provides the list of programs needed for mod development and a basic guide on how to use them. It explains all necessary actions to get to testing new custom spell as soon as possible. You may already be familiar with these steps. Feel free to skip this chapter if you already know the steps listed here.
 
 
 # Framework
