@@ -1,5 +1,5 @@
 Table of contents:
 # Framework
 # C++ Compiler
-## Makefile 
+## Creating Makefile 
 # Spellforce Editor
