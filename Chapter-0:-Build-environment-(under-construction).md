@@ -52,7 +52,7 @@ bin/example_spell.sfm: ${MOD_OBJ} | bin lib
 	${CC} -o "$@" ${MOD_OBJ} ${DLL_LDFLAGS}
 ```
 
-You should replace example_spell.cpp with the name of your own source code file. To alternate the mod output name, you should replace `example_spell.sfm` with the name of your mod.
+The compilation rules are roughly the same for all custom spells possible, hence this makefile can be used for any mod. In order to adapt this makefile to your own code, you should replace `example_spell.cpp` with the name of source file of your mod. To alternate the mod output name, it's necessary replace `example_spell.sfm` with the name of your mod twice in the lines where it's called.
 
 
 ## Building the mod
