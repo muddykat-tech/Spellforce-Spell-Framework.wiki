@@ -15,8 +15,10 @@ To install the Spellforce Spell Framework to your game, please follow these step
 
 
 # Creating a mod
-The SFSF mod is a dynamic-link library hooked on by the framework when the game loads. To use the framework functions, you should include the API headers into your project. The API headers are specifically designed for C++ language.
+The SFSF mod is a dynamic-link library hooked on by the framework when the game loads. To use the framework, you should include the API headers into your project. The API headers are specifically designed to be used for C++ language.
 ## C++ compiler
+
 ## Creating Makefile 
 ## Building the mod
+When everything is ready, you should run the command `mingw32-make` in the folder with the source code and the makefile. The mod file will appear in /bin folder, from where it can be moved to %Spellforce/sfsf.
 # Spellforce Editor
