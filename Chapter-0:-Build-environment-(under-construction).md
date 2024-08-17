@@ -61,4 +61,4 @@ To alternate the mod output name, it's necessary to replace `example_spell.sfm` 
 When everything is ready, you should run the command `mingw32-make` in the folder which contains the source code and makefile via command prompt. The mod file will appear in the `/bin` folder, from where it can be moved to `%Spellforce/sfsf`.
 # Spellforce Editor
 
-In order to make new custom spell fully operational, you also need to add it to game files. The game data is stored in file `GameData.cff` which is located in `/data` subfolder within the Spellforce original folder.
+In order to make new custom spell fully operational, you also need to add it to game files. The game data is stored in file _GameData.cff_ which is located in `/data` subfolder within the Spellforce original folder. The _GameData.cff_ can be opened with any game editor. Because the framework creator use the specific editor themselves, this chapter will cover how to edit the game data in the Spellforce Editor by Hokan-Ashir. It can be downloaded [here](https://github.com/Hokan-Ashir/SFGameDataEditor). 
