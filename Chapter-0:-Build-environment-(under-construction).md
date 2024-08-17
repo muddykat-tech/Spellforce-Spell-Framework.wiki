@@ -78,16 +78,18 @@ Now you should proceed on to the category "2002, Spell Data". Add a new spell an
 
 ![image](https://github.com/user-attachments/assets/ea3efecb-aa68-4898-89d9-70c10e50d51f)
 
-It's important to give Spell type its own name for convenience. All text strings are stored in category "2016, Text data". Add a new string. This category has got slightly more than 40 000 records, so it will take some time to scroll down. Choose empty record in the bottom. It should have only Language#0 in the right corner. You should pick Language#0 and fill its Text content with anything. Then add new languages up to Language#6 and fill them in the same way. 
+It will be convenient to give Spell type its own name. All text strings are stored in category "2016, Text data". Add a new string. This category has got slightly more than 40 000 records, so it will take some time to scroll down. Choose empty record in the bottom. It should have only Language#0 in the right corner. You should pick Language#0 and fill its Text content with anything. Then add new languages up to Language#6 and fill them in the same way. 
 ![image](https://github.com/user-attachments/assets/96ce9d30-8ac9-44a4-94c6-d830785ec531)
 
 You should record a string number. You can assign it to your Spell type to Spell text ID field. Your spell will get an easily recognizable name. Later you could reuse the same string for another objects, or create new strings for them. It's enough to have a single string for testing purposes.
 
 ![image](https://github.com/user-attachments/assets/cc2340fb-09c0-4c60-b711-54fdaf2f4fb4)
 
+## Creating a scroll with a spell
+
 The easiest way to make a spell available for your character is to scribe it down to cheapest scroll possible and give this scroll to some merchant on default map. The scrolls use two instances: one for a scroll in inventory, and another one for an equipped scroll. 
 
-To create an instance of scroll, you should open category "2003, Item General Info". Add a new item. Set an Item type to 4, this number corresponds to a scroll in inventory. Update an Item name ID to stop the scroll being nameless. 
+To create an instance of scroll, you should open category "2003, Item General Info". Add a new item. Set an Item type to 4, this number corresponds to a scroll in inventory. Update an Item name ID to stop the scroll being nameless. Set its buying and selling price to 1.
 
 ![image](https://github.com/user-attachments/assets/722ec48a-1bdb-4d29-97d5-e0b0e7dcc5b6)
 
@@ -99,16 +101,22 @@ Go back to scroll main view. Click Add UI data for this item. The button will go
 
 ![image](https://github.com/user-attachments/assets/49410040-a3ba-490f-9feb-790d023b763b)
 
+Now we should make an equipped instance of the scroll. Add a new item. Set Item type to 5. This number corresponds to an equipped scroll. Set Item name ID (the same as previous instance of a scroll, or any other string). 
 
+![image](https://github.com/user-attachments/assets/b4632aa7-c430-4451-b038-f44d53e6981b)
 
+Add Spell effects of this item in the same way you did it to previous scroll. But unlike as with previous scroll, you also should Add spell link for this item. Set Effect ID to Spell ID (**3548**).
 
-2002 Spell Data (spell parameters)
-2054 Spell Type Data (spell general logic)
-2003 Item General Info
-2042 Merchant inventory
-2016 Text data
+![image](https://github.com/user-attachments/assets/a6bb954d-8aac-407f-a322-8126fe9108d4)
 
+Then you should set requirements for the scroll. Click twice on Add requirements for this item. You'll find "0 0 0" field inside. Replace the last 0 with 1.
 
+![image](https://github.com/user-attachments/assets/2e0a522c-21d7-4b5d-92d2-4afc593cf472)
 
-## Creating a scroll with a spell
-## Adding the scroll to a merchant
+You also should add UI. Click on Add UI data for this item. You'll need to fill only one field. Set Item UI handle for this to **ui_spell_BM_Death_Pain**. Tick Scaled down? to be true.
+
+![image](https://github.com/user-attachments/assets/5c70e7b1-2772-40df-86b3-d782b81f7605)
+
+## Adding a scroll to a merchant
+
+The scrolls is ready. It only needs to be put to merchant inventory. Open category "2042, Merchant inventory". Find any merchant which will be convenient to reach and replace any of his items with the first ID of your scroll (**7475**).
