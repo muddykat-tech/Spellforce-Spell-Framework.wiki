@@ -87,8 +87,17 @@ You should record a string number. You can assign it to your Spell type to Spell
 
 The easiest way to make a spell available for your character is to scribe it down to cheapest scroll possible and give this scroll to some merchant on default map. The scrolls use two instances: one for a scroll in inventory, and another one for an equipped scroll. 
 
-To create an instance of scroll for inventory
+To create an instance of scroll, you should open category "2003, Item General Info". Add a new item. Set an Item type to 4, this number corresponds to a scroll in inventory. Update an Item name ID to stop the scroll being nameless. 
 
+![image](https://github.com/user-attachments/assets/722ec48a-1bdb-4d29-97d5-e0b0e7dcc5b6)
+
+Now you should link the scroll with a spell. Click a button Add Spell effects for this item. It will turn orange. Click it again. Inside you'll find <no name> value. Click on it and change it to a new spell ID value. Note that it uses Spell ID (**3548**), not Spell type ID (242).
+
+![image](https://github.com/user-attachments/assets/07b62e11-afbd-4243-a5b0-d241579fb44b)
+
+Go back to scroll main view. Click Add UI data for this item. The button will go orange. Click it again. Inside you'll find number 1. It corresponds with scroll <?> icon. You can fill Item UI handle with **ui_item_spellscroll**. Don't tick Scaled Down? mark. Now you should insert another field, it will add number 2. Choose option 2 and fill Item UI handle with **ui_spell_BM_Death_Pain**.
+
+![image](https://github.com/user-attachments/assets/49410040-a3ba-490f-9feb-790d023b763b)
 
 
 
