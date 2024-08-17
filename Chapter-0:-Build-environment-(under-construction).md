@@ -68,7 +68,7 @@ It's recommended to make a backup of _GameData.cff_ before starting to work on n
 ## Creating a new spell
 
 
-The Spellforce spells are made of more than one components. In order to make a new spell, you should create new Spell type for it first. Pick the category "2054, Spell Type Data". Make a new Spell type with button "Add". Now you should set its parameters (see the screenshot below). Set Spell type ID to 242, Spell flags to 16, Spell magic type to 2, Spell level range 1 to 1. It's necessary to set a Description ID to some value (for example, 2017), because otherwise this spell will crash a game on sight.
+The Spellforce spells are made of more than one components. In order to make a new spell, first you should create new Spell type for it. Pick the category "2054, Spell Type Data". Make a new Spell type with button Add. Now you should set its parameters (see the screenshot below). Set Spell type ID to 242, Spell flags to 16, Spell magic type to 2, Spell level range 1 to 1. It's necessary to set a Description ID to some value (for example, 2017), because otherwise this spell will crash a game on sight.
 
 
 ![image](https://github.com/user-attachments/assets/59038977-f697-4dad-a538-1149624e9ced)
