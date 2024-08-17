@@ -1,4 +1,4 @@
-This chapter is dedicated to setting up the build environment. Here, you will find the list of programs needed for mod development and a basic guide on how to use them. We will explain what is necessary to get to testing new custom spell in game as soon as possible. You may already be familiar with these steps. Feel free to skip this chapter if you know how to compile the mod and integrate new spell with game data.
+This chapter is dedicated to setting up the build environment. Here, you will find the list of programs needed for mod development and also a basic guide on how to use them. We will explain what is necessary to get to testing new custom spell in game as soon as possible. You may already be familiar with these steps. Feel free to skip this chapter if you already know the steps listed here.
 
 
 # Framework
@@ -22,7 +22,7 @@ The SFSF mod is a dynamic-link library written in C++ language. To use the funct
 The mod requires to be compiled with all its dependencies in order to become functional. The framework API uses threading classes, which is missing from the default GCC setup for Windows. If your compiler lacks threading classes, the version with threading support can be obtained [here](https://github.com/meganz/mingw-std-threads).
 ## Creating Makefile 
 
-The basic version of makefile will look like this. 
+The default version of makefile for Windows is: 
 ```
 CC = g++
 DLL_CFLAGS = -O0 -g -std=c++11 ${WARNS} -Iinclude -DADD_EXPORTS -fpermissive
