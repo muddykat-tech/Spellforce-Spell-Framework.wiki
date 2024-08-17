@@ -60,14 +60,19 @@ To alternate the mod output name, it's necessary to replace `example_spell.sfm` 
 ## Building the mod
 When everything is ready, you should run the command `mingw32-make` in the folder which contains the source code and makefile via command prompt. The mod file will appear in the `/bin` folder, from where it can be moved to `%Spellforce/sfsf`.
 # Spellforce Editor
-## Downloading editor
+## Before the start
 In order to make new custom spell fully operational, you also need to add it to game files. The game data is stored in file _GameData.cff_ which is located in `/data` subfolder within the Spellforce original folder. The _GameData.cff_ can be opened with any game editor. This Chapter will cover how to edit game data with the Spellforce Editor by Hokan-Ashir. It can be downloaded [here](https://github.com/Hokan-Ashir/SFGameDataEditor). 
 
+It's recommended to make a backup of _GameData.cff_ before starting to work on new spell. Launch the Spellforce editor. It will give 5 options. Choose the GameData editor. In new window menu choose File->Open->Select gamedata. Load mode should be set to "Full". It will load thousands of game records grouped into categories. You can switch between different categories using the dropdown list in the top-left corner of the editor.
 
 ## Creating a new spell
-It's recommended to make a backup of _GameData.cff_ before starting to work on new spell. Launch the Spellforce editor. It will give 5 options. Choose the GameData editor. In new window menu choose File->Open->Select gamedata. Load mode should be set to "Full". 
 
-The Spellforce spells are made of more than one components. In order to make a new spell, you should create new Spell type for it first. In the top left corner expand the dropdown list and pick the category "2054, Spell Type Data".
+
+The Spellforce spells are made of more than one components. In order to make a new spell, you should create new Spell type for it first. Pick the category "2054, Spell Type Data". Make a new Spell type with button "Add". Now you should set its parameters (see the screenshot below). Set Spell type ID to 242, Spell flags to 16, Spell magic type to 2, Spell level range 1 to 1. It's mandatory to set a Description ID to some value (for example, 2017), because otherwise this spell will crash a game on sight.
+
+
+![image](https://github.com/user-attachments/assets/59038977-f697-4dad-a538-1149624e9ced)
+
 
 Now you should proceed on to the category "2002, Spell Data".
 
