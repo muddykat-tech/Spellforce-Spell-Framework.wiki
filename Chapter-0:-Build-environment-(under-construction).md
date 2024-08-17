@@ -61,7 +61,7 @@ To alternate the mod output name, it's necessary to replace `example_spell.sfm` 
 When everything is ready, you should run the command `mingw32-make` in the folder which contains the source code and makefile via command prompt. The mod file will appear in the `/bin` folder, from where it can be moved to `%Spellforce/sfsf`.
 # Spellforce Editor
 ## Before the start
-In order to make new custom spell fully operational, you also need to add it to game files. The game data is stored in file _GameData.cff_ which is located in `/data` subfolder within the Spellforce original folder. The _GameData.cff_ can be opened with any game editor. This Chapter will cover how to edit game data with the Spellforce Editor by Hokan-Ashir. It can be downloaded [here](https://github.com/Hokan-Ashir/SFGameDataEditor). 
+In order to make new custom spell fully operational, you also need to add it to game files. The game data is stored in file _GameData.cff_ which is located in `/data` subfolder within the Spellforce original folder. The _GameData.cff_ can be opened with any game editor. This Chapter will cover how to edit game data with the Spellforce Editor by shovel_knight. It can be downloaded [here](https://github.com/leszekd25/spellforce_data_editor/tree/with_viewer/bin). 
 
 It's recommended to make a backup of _GameData.cff_ before starting to work on new spell. Launch the Spellforce editor. It will give 5 options. Choose the GameData editor. In new window menu choose File->Open->Select gamedata. Load mode should be set to "Full". It will load thousands of game records grouped into categories. You can switch between different categories using the dropdown list in the top-left corner of the editor.
 
@@ -87,7 +87,7 @@ You should record a string number. You can assign it to your Spell type to Spell
 
 ## Creating a scroll with a spell
 
-The easiest way to make a spell available for your character is to scribe it down to cheapest scroll possible and give this scroll to some merchant on default map. The scrolls use two instances: one for a scroll in inventory, and another one for an equipped scroll. 
+The easiest way to make a spell available for your character is to scribe it down to cheapest scroll possible and give this scroll to some merchant on the default map. The scrolls use two instances: one for a scroll in inventory, and another one for an equipped scroll. 
 
 To create an instance of scroll, you should open category "2003, Item General Info". Add a new item. Set an Item type to 4, this number corresponds to a scroll in inventory. Update an Item name ID to stop the scroll being nameless. Set its buying and selling price to 1.
 
