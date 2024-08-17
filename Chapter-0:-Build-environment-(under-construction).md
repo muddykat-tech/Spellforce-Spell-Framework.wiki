@@ -51,6 +51,10 @@ obj/example_spell.o: example_spell.cpp | obj
 bin/example_spell.sfm: ${MOD_OBJ} | bin lib
 	${CC} -o "$@" ${MOD_OBJ} ${DLL_LDFLAGS}
 ```
+
+You should replace example_spell.cpp with the name of your own source code file. To alternate the mod output name, you should replace `example_spell.sfm` with the name of your mod.
+
+
 ## Building the mod
 When everything is ready, you should run the command `mingw32-make` in the folder which contains the source code and makefile. The mod file will appear in the `/bin` folder, from where it can be moved to `%Spellforce/sfsf`.
 # Spellforce Editor
