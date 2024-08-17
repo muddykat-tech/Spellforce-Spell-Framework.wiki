@@ -1,4 +1,6 @@
-Table of contents
+This chapter is dedicated to setting up the build environment. Here, you will find a list of programs needed for mod development and a basic guide on how to use them. We will explain what is necessary to do to get to testing new custom spell in game as soon as possible. You may already be familiar with these steps. Feel free to skip this chapter if you know how to compile the mod and integrate new spell with game data.
+
+
 # Framework
 ## Installing the Framework 
 To install the Spellforce Spell Framework to your game, please follow these steps:
@@ -15,9 +17,9 @@ To install the Spellforce Spell Framework to your game, please follow these step
 
 
 # Creating a mod
-The SFSF mod is a dynamic-link library. It must be assembled from the .cpp file which has the framework API interface included. It's only necessary to include _sfsf.h_, other headers will be included automatically.
+The SFSF mod is a dynamic-link library. It must be assembled from the .cpp file which has the framework API interface included. It's only necessary to include `sfsf.h`, other headers will be included automatically.
 ## C++ compiler
-
+It's recommend to use [this version](https://github.com/meganz/mingw-std-threads) of MinGW32 compiler, since default GCC compiler lacks the standard threads library which the framework API requires.
 ## Creating Makefile 
 ## Building the mod
 When everything is ready, you should run the command `mingw32-make` in the folder with the source code and the makefile. The mod file will appear in the `/bin` folder, from where it can be moved to `%Spellforce/sfsf`.
