@@ -7,7 +7,7 @@ Let's start by creating our first custom spell: "Ignite." It will work virtually
 # Cheat sheet
 (brief step-by-step instruction)
 
-Before the start:
+Before the start
 1. Choose an identifier for Spell Type which wouldn't interfere with existing Spell Types
 2. Choose an identifier for Spell Job which wouldn't interfere with existing Spell Jobs
 
