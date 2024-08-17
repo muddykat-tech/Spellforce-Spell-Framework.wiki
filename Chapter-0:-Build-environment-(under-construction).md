@@ -61,7 +61,25 @@ To alternate the mod output name, it's necessary to replace `example_spell.sfm` 
 When everything is ready, you should run the command `mingw32-make` in the folder which contains the source code and makefile via command prompt. The mod file will appear in the `/bin` folder, from where it can be moved to `%Spellforce/sfsf`.
 # Spellforce Editor
 ## Downloading editor
-In order to make new custom spell fully operational, you also need to add it to game files. The game data is stored in file _GameData.cff_ which is located in `/data` subfolder within the Spellforce original folder. The _GameData.cff_ can be opened with any game editor. This Chapter will cover how to edit game data in the Spellforce Editor by Hokan-Ashir. It can be downloaded [here](https://github.com/Hokan-Ashir/SFGameDataEditor). 
+In order to make new custom spell fully operational, you also need to add it to game files. The game data is stored in file _GameData.cff_ which is located in `/data` subfolder within the Spellforce original folder. The _GameData.cff_ can be opened with any game editor. This Chapter will cover how to edit game data with the Spellforce Editor by Hokan-Ashir. It can be downloaded [here](https://github.com/Hokan-Ashir/SFGameDataEditor). 
+
+
 ## Creating a new spell
+It's recommended to make a backup of _GameData.cff_ before starting to work on new spell. Launch the Spellforce editor. It will give 5 options. Choose the GameData editor. In new window menu choose File->Open->Select gamedata. Load mode should be set to "Full". 
+
+The Spellforce spells are made of more than one components. In order to make a new spell, you should create new Spell type for it first. In the top left corner expand the dropdown list and pick the category "2054, Spell Type Data".
+
+Now you should proceed on to the category "2002, Spell Data".
+
+
+
+2002 Spell Data (spell parameters)
+2054 Spell Type Data (spell general logic)
+2003 Item General Info
+2042 Merchant inventory
+2016 Text data
+
+
+
 ## Creating a scroll with a spell
 ## Adding the scroll to a merchant
