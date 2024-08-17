@@ -54,7 +54,7 @@ bin/example_spell.sfm: ${MOD_OBJ} | bin lib
 
 This template can be used to compile any mod. In order to adapt this makefile to your own code, you should replace `example_spell.cpp` with the name of source file of your mod. 
 
-To alternate the mod output name, it's necessary replace `example_spell.sfm` with the name of your mod twice in the lines where it's called.
+To alternate the mod output name, it's necessary to replace `example_spell.sfm` with the name of your mod in the lines `all: bin/example_spell.sfm` and `bin/example_spell.sfm: ${MOD_OBJ} | bin lib`
 
 
 ## Building the mod
