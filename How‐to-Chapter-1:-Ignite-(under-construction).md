@@ -1,5 +1,6 @@
 Welcome to Chapter 1 of the Spellforce Spell Framework (SFSF)!
- In this chapter, you will learn the basics of how to use this framework for creating your own custom spells. In simple terms, the SFSF is a dynamic link library (DLL) that provides an API necessary for interacting with game data through external programs on the run. The SFSF mods are being libraries of their own. They’re automatically recognized and loaded when the game starts, provided the SFSF is installed. To create a new spell, you will need to compile DLL of your own using the API headers coming with the SFSF source code (this process is explained in more detail in Chapter 0).
+
+In this chapter, you will learn the basics of how to use this framework for creating your own custom spells. In simple terms, the SFSF is a dynamic link library (DLL) that provides an API necessary for interacting with game data through external programs on the run. The SFSF mods are being libraries of their own. They’re automatically recognized and loaded when the game starts, provided the SFSF is installed. To create a new spell, you will need to compile DLL of your own using the API headers coming with the SFSF source code (this process is explained in more detail in Chapter 0).
 
 Let's start by creating our first custom spell: "Ignite." It will work virtually the same as the Fireburst. This spell will affect a single target. It will initially deal a significant amount of damage, followed by a small amount of damage over time for a few additional seconds. 
 
