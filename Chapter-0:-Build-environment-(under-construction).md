@@ -9,7 +9,7 @@ To install the Spellforce Spell Framework to your game, please follow these step
 
 2. Place the `sfsf.asi` in the game original folder.
 
-3. To make the mods using the SFSF work, place the mods files (.sfm) in  `/sfsf` subfolder within the game original folder. The mods will be automatically recognized and loaded when the game starts.
+3. To make the SFSF mods work, place the mods files (.sfm) in  `/sfsf` subfolder within the game original folder. The mods will be automatically recognized and loaded when the game starts.
 
 4. To use the framework for creating your own mods, you should download the release version of API headers from [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/tree/master/src/api). Place them in a folder which you plan to use to work on the mod. 
 
