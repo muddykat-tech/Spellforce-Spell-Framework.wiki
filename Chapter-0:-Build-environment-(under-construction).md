@@ -97,7 +97,7 @@ Now you should link the scroll with a spell. Click a button Add Spell effects fo
 
 ![image](https://github.com/user-attachments/assets/07b62e11-afbd-4243-a5b0-d241579fb44b)
 
-Go back to scroll main view. Click Add UI data for this item. The button will go orange. Click it again. Inside you'll find number 1. It will add parchment background to a scroll icon. You can fill Item UI handle with **ui_item_spellscroll**. Don't tick Scaled Down mark. Now you should insert another field, it will add number 2. Choose option 2 and fill Item UI handle with **ui_spell_BM_Death_Pain**. It will give scroll a spell icon. Since we do not want to mess with artwork, we reuse existing icon here.
+Go back to scroll main view. Click Add UI data for this item. The button will go orange. Click it again. Inside you'll find number 1. This field is responsible for scroll parchment background. Fill Item UI handle with **ui_item_spellscroll**. Don't tick Scaled Down mark. Now you should insert another field, it will add number 2. Since we do not want to mess with artwork, we reuse existing icon here. Choose option 2 and fill Item UI handle with **ui_spell_BM_Death_Pain**. It will give scroll a spell icon. 
 
 ![image](https://github.com/user-attachments/assets/49410040-a3ba-490f-9feb-790d023b763b)
 
