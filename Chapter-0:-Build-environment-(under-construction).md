@@ -52,7 +52,9 @@ bin/example_spell.sfm: ${MOD_OBJ} | bin lib
 	${CC} -o "$@" ${MOD_OBJ} ${DLL_LDFLAGS}
 ```
 
-This template can be used to compile any mod. In order to adapt this makefile to your own code, you should replace `example_spell.cpp` with the name of source file of your mod. To alternate the mod output name, it's necessary replace `example_spell.sfm` with the name of your mod twice in the lines where it's called.
+This template can be used to compile any mod. In order to adapt this makefile to your own code, you should replace `example_spell.cpp` with the name of source file of your mod. 
+
+To alternate the mod output name, it's necessary replace `example_spell.sfm` with the name of your mod twice in the lines where it's called.
 
 
 ## Building the mod
