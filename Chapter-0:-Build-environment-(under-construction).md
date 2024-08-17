@@ -17,7 +17,7 @@ To install the Spellforce Spell Framework to your game, please follow these step
 
 
 # Creating a mod
-The SFSF mod is a dynamic-link library. It must be assembled from the .cpp file which has the framework API interface included. It's only necessary to include `sfsf.h`, other headers will be included automatically.
+The SFSF mod is a dynamic-link library. It must be assembled from the .cpp file which has the framework API interface included. It's only necessary to include `sfsf.h`, other API headers will be included automatically. However, this doesn't apply to standard libraries.
 ## C++ compiler
 It's recommend to use [this version](https://github.com/meganz/mingw-std-threads) of MinGW32 compiler, since default GCC compiler lacks the standard threads library which the framework API requires.
 ## Creating Makefile 
