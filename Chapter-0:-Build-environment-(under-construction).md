@@ -19,8 +19,37 @@ To install the Spellforce Spell Framework to your game, please follow these step
 # Creating a mod
 The SFSF mod is a dynamic-link library. It must be assembled from the .cpp file which has the framework API interface included. It's only necessary to include `sfsf.h`, other API headers will be included automatically. However, this doesn't apply to standard libraries.
 ## C++ compiler
-It's recommend to use [this version](https://github.com/meganz/mingw-std-threads) of MinGW32 compiler, since default GCC compiler lacks the standard threads library which the framework API requires.
+It's recommend to use [this version](https://github.com/meganz/mingw-std-threads) of MinGW32 compiler, since the default GCC compiler lacks the standard threads library which the framework API requires.
 ## Creating Makefile 
+
+```
+CC = g++
+DLL_CFLAGS = -O0 -g -std=c++11 ${WARNS} -Iinclude -DADD_EXPORTS -fpermissive
+DLL_LDFLAGS = -shared -static-libgcc -static-libstdc++ -s -Wl,-Bstatic,--whole-archive -lwinpthread -Wl,--no-whole-archive -Wl,--subsystem,windows,--out-implib,lib/example_spell.a
+MOD_OBJ = obj/example_spell.o
+
+.PHONY: all clean 
+
+# Default target
+all: bin/example_spell.sfm
+
+# Target for cleaning up
+clean:
+	if exist bin\* del /q bin\*
+	if exist lib\* del /q lib\*
+	if exist obj\* del /q obj\*
+
+# Target for creating directories
+bin lib obj:
+	@if not exist "$@" mkdir "$@"
+
+#mod build
+obj/example_spell.o: example_spell.cpp | obj
+	${CC} ${DLL_CFLAGS} -c "$<" -o "$@"
+
+bin/example_spell.sfm: ${MOD_OBJ} | bin lib
+	${CC} -o "$@" ${MOD_OBJ} ${DLL_LDFLAGS}
+```
 ## Building the mod
 When everything is ready, you should run the command `mingw32-make` in the folder with the source code and the makefile. The mod file will appear in the `/bin` folder, from where it can be moved to `%Spellforce/sfsf`.
 # Spellforce Editor
