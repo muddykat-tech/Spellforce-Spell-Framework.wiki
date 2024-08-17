@@ -68,13 +68,22 @@ It's recommended to make a backup of _GameData.cff_ before starting to work on n
 ## Creating a new spell
 
 
-The Spellforce spells are made of more than one components. In order to make a new spell, you should create new Spell type for it first. Pick the category "2054, Spell Type Data". Make a new Spell type with button "Add". Now you should set its parameters (see the screenshot below). Set Spell type ID to 242, Spell flags to 16, Spell magic type to 2, Spell level range 1 to 1. It's mandatory to set a Description ID to some value (for example, 2017), because otherwise this spell will crash a game on sight.
+The Spellforce spells are made of more than one components. In order to make a new spell, you should create new Spell type for it first. Pick the category "2054, Spell Type Data". Make a new Spell type with button "Add". Now you should set its parameters (see the screenshot below). Set Spell type ID to 242, Spell flags to 16, Spell magic type to 2, Spell level range 1 to 1. It's necessary to set a Description ID to some value (for example, 2017), because otherwise this spell will crash a game on sight.
 
 
 ![image](https://github.com/user-attachments/assets/59038977-f697-4dad-a538-1149624e9ced)
 
 
-Now you should proceed on to the category "2002, Spell Data".
+Now you should proceed on to the category "2002, Spell Data". Add a new spell and set it parameters. Spell type ID should match to the Spell type which you've created above (242). Requirements 1 should be set to 0 0 1. Casting time, Recast time, Range should be set to any value above 0. Effect power and Effect range should be put to 100, Faction and Target type both to 1. There are 4 fields below Requirements 4. Those fields could be used for Damage, Secondary Damage, Ticks Count, Time between ticks. You'll access those values via code later.
+
+![image](https://github.com/user-attachments/assets/ea3efecb-aa68-4898-89d9-70c10e50d51f)
+
+It's important to give Spell type its own name for convenience. All text strings are stored in category "2016, Text data". Add a new string. This category has got slightly more than 40 000 records, so it will take some time to scroll down. Choose empty record in the bottom. It should have only Language#0 in the right corner. You should pick Language#0 and fill its Text content with anything. Then add new languages up to Language#6 and fill them in the same way. 
+![image](https://github.com/user-attachments/assets/96ce9d30-8ac9-44a4-94c6-d830785ec531)
+
+Record a string number. You can assign it to your Spell type to Spell text ID field. Now your spell will have a name.
+
+
 
 
 
