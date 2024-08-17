@@ -119,4 +119,16 @@ You also should add UI. Click on Add UI data for this item. You'll need to fill 
 
 ## Adding a scroll to a merchant
 
-The scrolls is ready. It only needs to be put to merchant inventory. Open category "2042, Merchant inventory". Find any merchant which will be convenient to reach and replace any of his items with the first ID of your scroll (**7475**).
+The scroll is ready. It only needs to be put to merchant inventory. Open category "2042, Merchant inventory". Select any merchant which will be convenient to reach, set Item ID to the first ID of your scroll (**7475**) and click the Insert button. The current version of SF Editor shows error message when you click on merchant inventory with mouse, so be careful about that.
+
+![image](https://github.com/user-attachments/assets/229dc836-a0fe-440f-a585-d5c2ec2bf8b8)
+
+The saving is done as two steps process. You choose gamedata first (of course, it should be _GameData.cff_) and then you have to confirm that you're saving the new version by hitting "OK" button. It's easy to get tricked and not save it after the first dialogue box.
+
+![image](https://github.com/user-attachments/assets/323b81f4-d1b9-484e-b557-a2963c25c74d)
+
+The spell is ready to be bought. For testing purpose we choose Offensive Mind Magic Merchant, who stands in Marketplace map next to the Humans 1 spawnpoint.
+
+![image](https://github.com/user-attachments/assets/33400c7c-26c9-4282-88bb-257d09042683)
+
+It works. Your character can buy a scroll and learn the new spell. Now this scroll can be used indefinitely even if the mod was recompiled as long as the spell with the given ID keeps existing.
