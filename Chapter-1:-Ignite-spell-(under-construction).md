@@ -148,7 +148,7 @@ extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *frame
     SFSpell *ignite_spell = registrationAPI->registerSpell(242);
     // We initialize three main spell handlers here. Each handler corresponds to a certain phase of a spell.
     registrationAPI->linkTypeHandler(ignite_spell, &ignite_spelltype_handler);
-    registrationAPI->linkEffectHandler(ignite_spell, 0xf2, &ignite_spelleffect_handler); // 0xf2 = 242 = custom spell type in Gamedata.cff
+    registrationAPI->linkEffectHandler(ignite_spell, 0xa6, &ignite_spelleffect_handler); // 0xa6 = 166 = new custom job
     registrationAPI->linkEndHandler(ignite_spell, &ignite_spellend_handler);
 }
 ```
