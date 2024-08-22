@@ -185,7 +185,7 @@ Let's apply the visual effect using all data we collected above: cast center and
 The visual effect is applied. It's time to move to applying buff to figure's armor now.
 
 
-### Working with iterator
+### Using the iterator
 
 The Spellforce provides internal methods to work with areas of effect. Those methods are opaque for us. They can be used via an Iterator class (`CGdFigureIterator`) with the framework. Because those methods are opaque, we just declare iterator, pass it coordinates defining specific area, and it returns us figures' indices in exchange.
 
@@ -248,7 +248,7 @@ We keep checking figures in radius as long as we didn't exceed figures limit and
 ```
 We should check whether the figure we're going to apply effect to belongs to the spellcaster team, whether it's alive and whether it can be targeted with spells. 
 
-Notice we check two former flags directly via figure structure rather than with API functions as we did in the previous chapter. Both ways are good.
+Notice we check two former flags directly via figure structure rather than with API functions as we did in the previous chapter. Both ways are okay.
 ```
         {
             spell->target.entity_index = target_index;
@@ -260,9 +260,9 @@ We will need to use target_index in refresh handler to know what figure we're cu
 
 The situation gets complicated, because the target index is a local variable of the current effect handler and we wouldn't be able to access it within the refresh handler. However, because we pass the same spell which triggered the effect handler to the refresh handler, we could deliver target_index within this spell. 
 
-Let's finalize our AoE cycle before moving to implementing the refresh handler logic.
+Let's finalize our AoE cycle before moving to the refresh handler logic.
 
-Let's assume for a moment that all checks were successful! The target is alive, belongs to spellcaster faction, is targetable. Also, the refresh handler returned that the target is currently unaffected by the Shieldwall spell. It means that we should apply the individual Shieldwall spell to a figure. It's done in the following way:
+Let's assume for a moment that all checks were successful! The target is alive, belongs to spellcaster faction, and is targetable. Also, the refresh handler returned that the target is currently unaffected by the Shieldwall spell. It means that we should apply the individual Shieldwall spell to a figure. It's done in the following way:
 ```
                 {
 
@@ -304,12 +304,17 @@ When all figures in radius were checked or all usages of spell was spent, let's 
     spellAPI->setEffectDone(_this, spell_index, 0);
 ```
 Finally, we should release the memory which we allocated for iterator
+
+```
     iteratorAPI->disposeFigureIterator(figure_iterator);
 }
 ```
 
 ## Using refresh handler
-The refresh handler must be declared in the following way:
+
+The refresh handler should be called whenever we're risking to cast the persistent spell on a same target more than once. It's necessary to do this to avoid stacking the spell over the same figure over and over. To put it simply, the refresh handler is automatically called whenever we call the `checkCanApply` command. These functions share the same spell global object (we know it as `*_this`) and the same spell index. It allows some versatility in manipulating the same spell they share.
+
+The refresh handler is declared in the following way:
 
 `int __thiscall shield_wall_group_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index)`
 
