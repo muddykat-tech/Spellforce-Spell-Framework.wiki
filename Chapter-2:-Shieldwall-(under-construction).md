@@ -564,4 +564,4 @@ The spell is ready. It can be tested on any map which allows summoning additiona
 
 
 
-The full source code of this example is available [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/examples/shield_wall/shield_wall.cpp).
+The full source code of this example is available [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/shield_wall/shield_wall.cpp).
