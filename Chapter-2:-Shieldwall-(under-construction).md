@@ -19,8 +19,11 @@ Implementing AoE logic
 2.2. Use the Iterator to retrieve all figure_indices in given radius
 
 Preventing a spell from stacking (using refresh handler)
+
 3.1. Add checkCanApply into Spell effect handler
+
 3.2. Within the refresh handler add a check for whether the figure has an active spell on it
+
 3.3. Don't allow to add a spell to a target if the refresh handler returned that the target is already affected by the specific spell
 
 Modifying a figure's statistic
