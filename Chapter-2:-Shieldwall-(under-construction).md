@@ -13,17 +13,23 @@ The Shieldwall affects specific amount of figures around the spellcaster. Those 
 
 Also, we want the spell to apply its effect to the spellcaster for free, unless the spellcaster is already affected with the Shieldwall.
 
-From an engine perspective, the Shieldwall will be made of two independent spells. Those spells are governed each by their own spell type. The first part will implement the spell activation. Let's call this part the Shieldwall Group The Shieldwall Group should be linked to the scroll which the character uses in order to cast a spell. This part will implement AoE mechanism of the spell. The first spell will cease to exist immediately after individual effects are applied to targets.
+From an engine perspective, the Shieldwall will be made of two independent spells. Those spells are governed each by their own spell type. 
 
-The second part will control the individual instances of the Shieldwall. Let's call this spell simply Shieldwall. It will apply a buff to figure's armor rating, and remove this buff after specified amount of time passes. This tutorial shows how to design a spell which can't be re-applied again to the same target until its effect expired. However, it's possible to implement it in another way. The spell could be made to reset its duration if it's casted to a figure which is being under the effect of Shieldwall already.
+The first part will implement the spell activation and AoE logic. Let's call this part the Shieldwall Group The Shieldwall Group should be linked to the scroll which the character uses in order to cast a spell. The first spell will cease to exist immediately after individual effects are applied to targets.
 
-This tutorial will use two new spell types (0xf3 = 243, 0xf4 = 244), and two new spell job numbers (0xaa = 170, 0xab = 171) in order to avoid interference with other examples. However, this isn't obligatory requirement. Feel free to work with new spells in a way which fits you personally. Also, if you have completed Chapter 0, you might re-link the Shieldwall spell (its first component) to a scroll which you have created before. It doesn't really matter in this case, and it will significantly shorten the preparations, because this scroll already exists and already equipped to your character.
+The second part will implement the individual instances of the Shieldwall. Let's call this spell simply Shieldwall. It will apply a buff to figure's armor rating, and remove this buff after a specified amount of time passes. 
+
+This tutorial shows how to design a spell which can't be re-applied again to the same target until its effect expired. However, it's possible to implement it in another way. The spell could be made to reset its duration if it's casted to a figure which is being under the effect of Shieldwall already.
+
+This tutorial will use two new spell types (0xf3 = 243, 0xf4 = 244), and two new spell job numbers (0xaa = 170, 0xab = 171) in order to avoid interference with other examples. However, this isn't obligatory requirement. Feel free to work with new spells in a way which fits you personally. 
+
+Also, if you have completed Chapter 0, you might re-link the Shieldwall spell (its first component) to a scroll which you have created before. It doesn't really matter in this case, and it will significantly shorten the preparations, because this scroll already exists and already equipped to your character.
 
 In order to make Shieldwall AoE spell centered on the spellcaster, it should have Spell Flags set to 25. Remember that Spell Type needs to have Description ID filled with some number (2017, for example), otherwise it will cause the error on sight.
 
 ![image](https://github.com/user-attachments/assets/a9d216e8-f062-48b9-b695-86a7d0875fcc)
 
-Spell UI Handle isn't obligatory, but it gives a spell its own icon visible on a character UI. We don't have own art, so we use existing one for this.
+Spell UI Handle isn't obligatory, but it gives a spell its own icon visible on a character UI. We don't have own art, so we use other icons of other spells here.
 
 The Shieldwall Group spell should have all parameters set like this. Spell radius operates with the same game units as spell range, so 16 isn't a small value. 
 
