@@ -476,6 +476,8 @@ First let's know the bonus modifier value. We pull it from spell data. It should
         figureAPI->addBonusMultToStatistic(_this->SF_CGdFigure, ARMOR, target_index, recalc_value);
 ```
 We apply the stored bonus to figure's statistic.
+
+```
         spellAPI->setXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER, recalc_value);
 ```
 
@@ -488,10 +490,36 @@ Then we disable the spell from being triggered for a specified number of interna
     }
 ```
 
+The very first tick is completed. Now we should add a check for the next tick and remove the spell together with the bonus modifier.
 
+```
+    else
+    {
+        uint16_t recalc_value = spellAPI->getXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER);
+        // we add negative value of this multiplier to figure's statistic
+        figureAPI->addBonusMultToStatistic(_this->SF_CGdFigure, ARMOR, target_index, -recalc_value);
+        spellAPI->setEffectDone(_this, spell_index, 0);
+        return;
+    }
+```
 
+To make the spell behaviour completely safe, let's also implement the Spell End handler for the cases when spell wasn't finished normally for unknown reasons.
 
+```
+void __thiscall shield_wall_end_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+    uint16_t target_index = spell->target.entity_index;
+    spellAPI->removeDLLNode(_this, spell_index); // we remove spell from the list of active spells over the target
+    spellAPI->setEffectDone(_this, spell_index, 0); // we end a spell
+    // we pull the percentage by which the target's armor rating was increased
+    uint16_t recalc_value = spellAPI->getXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER);
+    // we remove the bonus to target's armor rating by adding negative amount of this value
+    figureAPI->addBonusMultToStatistic(_this->SF_CGdFigure, ARMOR, target_index, -recalc_value);
+}
+```
 
+The spell is ready. It can be tested on any map which allows summoning additional units. The affected units will get percentile bonus to their armor rating for the duration of the spell. The targets already having the active effect on them, won't be affected.
 
 
 
