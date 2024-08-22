@@ -4,29 +4,32 @@ Cheat sheet:
 
 1. Before the start
 
-1. 1. Reserve two numbers for new Spell Types
+1.1. Reserve two numbers for new Spell Types
 
-1. 2. Reserve two numbers for new Spell Jobs
+1.2. Reserve two numbers for new Spell Jobs
 
-1. 3. Add Spell Types to GameData.cff
+1.3. Add Spell Types to GameData.cff
 
-1. 4. Create new spells corresponding to new Spell Types.
+1.4. Create new spells corresponding to new Spell Types
 
 2. Implementing AoE logic
 
-2. 1. Initialize the Iterator. 
+2.1. Initialize the Iterator
 
-2. 2. Use the Iterator to retrieve all figure_indices in given radius.
+2.2. Use the Iterator to retrieve all figure_indices in given radius
 
 3. Preventing a spell from stacking (using refresh handler)
-3. 1. Add checkCanApply into Spell effect handler.
-3. 2. Within the refresh handler add a check for whether the figure has an active spell on it. 
-3. 3. Don't allow to add a spell to a target if the refresh handler returned that the target is already affected by the specific spell.
+3.1. Add checkCanApply into Spell effect handler
+3.2. Within the refresh handler add a check for whether the figure has an active spell on it
+3.3. Don't allow to add a spell to a target if the refresh handler returned that the target is already affected by the specific spell
 
 4. Modifying a figure's statistic
-4. 1. Add bonus modifier to figure's statistic (armor, health, mana, etc.) with an individual spell applied to target (triggered within the AoE spell).
-4. 2. Record the bonus modifier within the spell XData key SPELL_STAT_MUL_MODIFIER.
-4. 3. Remove the bonus modifier (add the negative value of the same amount to figure's statistic) when the spell ends.
+
+4.1. Add bonus modifier to figure's statistic (armor, health, mana, etc.) with an individual spell applied to target (triggered within the AoE spell)
+
+4.2. Record the bonus modifier within the spell XData key SPELL_STAT_MUL_MODIFIER
+
+4.3. Remove the bonus modifier (add the negative value of the same amount to figure's statistic) when the spell ends
 
 # Before the start
 
