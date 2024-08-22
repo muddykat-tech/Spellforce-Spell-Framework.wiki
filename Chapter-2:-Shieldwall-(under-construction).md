@@ -23,7 +23,7 @@ This tutorial shows how to design a spell which can't be re-applied again to the
 
 This tutorial will use two new spell types (0xf3 = 243, 0xf4 = 244), and two new spell job numbers (0xaa = 170, 0xab = 171) in order to avoid interference with other examples. However, this isn't obligatory requirement. Feel free to work with new spells in a way which fits you personally. 
 
-Also, if you have completed Chapter 0, you might re-link the Shieldwall spell (its first component) to a scroll which you have created before. It doesn't really matter in this case, and it will significantly shorten the preparations, because this scroll already exists and already equipped to your character.
+Also, if you have completed Chapter 0, you might re-link the Shieldwall Group to a scroll which you have created before. It doesn't really matter in this case, and it will significantly shorten the preparations, because this scroll already exists and equipped to your character.
 
 In order to make Shieldwall AoE spell centered on the spellcaster, it should have Spell Flags set to 25. Remember that Spell Type needs to have Description ID filled with some number (2017, for example), otherwise it will cause the error on sight.
 
