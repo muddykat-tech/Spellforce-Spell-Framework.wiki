@@ -53,9 +53,28 @@ This part offers a little new to what we know already. You should include `sfsf.
 
 ## Initialization
 
-We have to declare three main functions which make the mod operational. The function to load the mod as a DLL within the OS (`WINAPI DllMain`). The function to register the mod within the framework (`__declspec(dllexport) *RegisterMod`). The function to initialize the mod ('__declspec(dllexport) *InitModule').
+We have to declare three main functions which make the mod operational. The function to load the mod as a DLL within the OS (`WINAPI DllMain`). The function to register the mod within the framework (`__declspec(dllexport) *RegisterMod`). The function to initialize the mod `('__declspec(dllexport) *InitModule')`.
 
-Because we operate with two independent spells, instead of one, we have to expand the `*InitModule` function. 
+Because we operate with two independent spells instead of one, let's expand the `*InitModule` function.
+```
+    SFSpell *shield_wall_group_spell = registrationAPI->registerSpell(SHIELD_WALL_GROUP_LINE); // using macro instead of directly setting number
+    registrationAPI->linkTypeHandler(shield_wall_group_spell, &shield_wall_group_type_handler);
+    registrationAPI->linkEffectHandler(shield_wall_group_spell, SHIELD_WALL_GROUP_JOB, &melee_group_ability_effect_handler);
+    registrationAPI->linkRefreshHandler(shield_wall_group_spell, &shield_wall_group_refresh_handler);
+```
+
+We use handlers of three types. Type and Effect are familiar for us. Refresh handler is something new. This handler is used for cases when another instance of the same Spell Type is affecting the target. The refresh handler should be called manually within spell effect implementation (spell effect handler).
+
+It's also worth of mentioning, that we named shield wall effect handler as melee_group_ability_effect handler. We do so, because this implementation could be used as a snippet for any other spell which functions similar to Shieldwall Group.
+
+Let's also register Shieldwall itself. It goes as usual, we make three handlers, one for spell type, another for spell effect, the third for spell end.
+
+```
+    SFSpell *shield_wall_spell = registrationAPI->registerSpell(SHIELD_WALL_LINE);
+    registrationAPI->linkTypeHandler(shield_wall_spell, &shield_wall_type_handler);
+    registrationAPI->linkEffectHandler(shield_wall_spell, SHIELD_WALL_JOB, &shield_wall_effect_handler);
+    registrationAPI->linkEndHandler(shield_wall_spell, &shield_wall_end_handler);
+```
 
 The full code for InitModule will be this:
 ```
