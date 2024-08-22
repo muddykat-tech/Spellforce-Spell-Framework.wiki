@@ -9,11 +9,15 @@ Cheat sheet
 
 # Before the start
 
-The Shieldwall affects specific amount of figures around the spellcaster
+The Shieldwall affects specific amount of figures around the spellcaster. Those figures must belong to the same team as the spellcaster. The spell adds a percentile modifier to target's armor rating. The effect lasts for certain amount of time specified in milliseconds.  The spell can't affect the targets which are already under its effect.
 
-The spell of a Shieldwall will be made of two parts. From an engine perspective, those parts will be two independent spells governed by two independent spell types. The first part will implement the spell activation, this spell will be linked to the scroll which the character uses in order to cast a spell. This part will implement AoE mechanism of the spell, and it will cease to exist immediately after individual effects are applied to targets.
+From an engine perspective, the Shieldwall will be made of two independent spells. Those spells are governed each by their own spell type. The first part (let's call it Shieldwall Group) will implement the spell activation. The Shieldwall Group should be linked to the scroll which the character uses in order to cast a spell. This part will implement AoE mechanism of the spell. The first spell will cease to exist immediately after individual effects are applied to targets.
 
-The second part will control the individual effect of the Shieldwall. It will apply a buff to figure's armor rating, and remove this buff after the timer passes. The example is written with the idea that the spell can't be applied again to the same target until it expired. However, it's possible to implement it in another way. The spell could be made to reset its duration if it's casted to a figure already under the effect of Shieldwall.
+The second part will control the individual effect of the Shieldwall. It will apply a buff to figure's armor rating, and remove this buff after specified amount of time passes. This tutorial shows how to design a spell which can't be re-applied again to the same target until its effect expired. However, it's possible to implement it in another way. The spell could be made to reset its duration if it's casted to a figure which is being under the effect of Shieldwall already.
+
+Below we'll provide screenshots of templates for two spells respectively. This chapter will use two new spell types, and two new spell job numbers in order to avoid interfering with previous example. However, this isn't obligatory requirement. Feel free to work with new spells in a way which personally fits you. Also, if you have completed Chapter 0, you might re-link the Shieldwall spell (its first component) to a scroll which you have created before. It doesn't really matter in this case, and it will significantly shorten the preparations, because this scroll already exists and already equipped to your character.
+
+
 
 # Code part
 ## Making AoE spell
