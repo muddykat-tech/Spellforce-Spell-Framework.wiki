@@ -2,7 +2,7 @@ In this chapter you'll find an explanation how to create an AoE spell providing 
 
 Cheat sheet:
 
-1. Before the start
+Before the start
 
 1.1. Reserve two numbers for new Spell Types
 
@@ -12,18 +12,18 @@ Cheat sheet:
 
 1.4. Create new spells corresponding to new Spell Types
 
-2. Implementing AoE logic
+Implementing AoE logic
 
 2.1. Initialize the Iterator
 
 2.2. Use the Iterator to retrieve all figure_indices in given radius
 
-3. Preventing a spell from stacking (using refresh handler)
+Preventing a spell from stacking (using refresh handler)
 3.1. Add checkCanApply into Spell effect handler
 3.2. Within the refresh handler add a check for whether the figure has an active spell on it
 3.3. Don't allow to add a spell to a target if the refresh handler returned that the target is already affected by the specific spell
 
-4. Modifying a figure's statistic
+Modifying a figure's statistic
 
 4.1. Add bonus modifier to figure's statistic (armor, health, mana, etc.) with an individual spell applied to target (triggered within the AoE spell)
 
@@ -39,7 +39,7 @@ Also, we want the spell to apply its effect to the spellcaster for free, unless 
 
 From an engine perspective, the Shieldwall will be made of two independent spells. Those spells are governed each by their own spell type. 
 
-The first part will implement the spell activation and AoE logic. Let's call this part the Shieldwall Group The Shieldwall Group should be linked to the scroll which the character uses in order to cast a spell. The first spell will cease to exist immediately after individual effects are applied to targets.
+The first part will implement the spell activation and AoE logic. Let's call this part the Shieldwall Group. The spell should be linked to the scroll which the character uses in order to cast a spell. The first spell will cease to exist immediately after individual effects are applied to targets.
 
 The second part will implement the individual instances of the Shieldwall. Let's call this spell simply Shieldwall. It will apply a buff to figure's armor rating, and remove this buff after a specified amount of time passes. 
 
