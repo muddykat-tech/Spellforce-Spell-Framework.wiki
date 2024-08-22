@@ -101,6 +101,10 @@ extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *frame
 
 ## Making AoE spell
 ## Using refresh handler
+The refresh handler must be declared in the following way:
+
+`int __thiscall shield_wall_group_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index)`
+
 ## Modifying a figure's statistic
 
 The full source code of this example is available [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/examples/shield_wall/shield_wall.cpp).
