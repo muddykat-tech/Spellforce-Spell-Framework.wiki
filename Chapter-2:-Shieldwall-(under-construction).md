@@ -63,11 +63,11 @@ Because we operate with two independent spells instead of one, let's expand the 
     registrationAPI->linkRefreshHandler(shield_wall_group_spell, &shield_wall_group_refresh_handler);
 ```
 
-We use handlers of three types. Type and Effect are familiar for us. Refresh handler is something new. This handler is used for cases when another instance of the same Spell Type is affecting the target. The refresh handler should be called manually within spell effect implementation (spell effect handler).
+We use handlers of three types. Type and Effect are familiar for us. Refresh handler is something new. This handler is used for cases when spell is applied to a target while another instance of the same Spell Type is already affecting the target. The refresh handler should be called manually within spell effect implementation (spell effect handler). Refresh handler can be used to check whether it's valid to allow the spell to figure or not. Alternatively, it can be used to clear the previous instance of the spell from the target, effectively resetting the spell duration.
 
-It's also worth of mentioning, that we named shield wall effect handler as melee_group_ability_effect handler. We do so, because this implementation could be used as a snippet for any other spell which functions similar to Shieldwall Group.
+It's also worth of mentioning, that we named shield wall effect handler as melee_group_ability_effect handler. We do so, because this implementation could be used as a template for any other spell which has the same core logic as the Shieldwall.
 
-Let's also register Shieldwall itself. It goes as usual, we make three handlers, one for spell type, another for spell effect, the third for spell end.
+The registration of individual Shieldwall spell is done as usual. We declare SFSpell pointer and link three handlers (type, effect, end) to it. 
 
 ```
     SFSpell *shield_wall_spell = registrationAPI->registerSpell(SHIELD_WALL_LINE);
