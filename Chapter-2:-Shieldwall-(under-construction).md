@@ -11,6 +11,8 @@ Cheat sheet:
 
 The Shieldwall affects specific amount of figures around the spellcaster. Those figures must belong to the same team as the spellcaster. The spell adds a percentile modifier to target's armor rating. The effect lasts for certain amount of time specified in milliseconds.  The spell can't affect the targets which are already under its effect.
 
+Also, we want the spell to apply its effect to the spellcaster for free, unless the spellcaster is already affected with the Shieldwall.
+
 From an engine perspective, the Shieldwall will be made of two independent spells. Those spells are governed each by their own spell type. The first part will implement the spell activation. Let's call this part the Shieldwall Group The Shieldwall Group should be linked to the scroll which the character uses in order to cast a spell. This part will implement AoE mechanism of the spell. The first spell will cease to exist immediately after individual effects are applied to targets.
 
 The second part will control the individual instances of the Shieldwall. Let's call this spell simply Shieldwall. It will apply a buff to figure's armor rating, and remove this buff after specified amount of time passes. This tutorial shows how to design a spell which can't be re-applied again to the same target until its effect expired. However, it's possible to implement it in another way. The spell could be made to reset its duration if it's casted to a figure which is being under the effect of Shieldwall already.
@@ -204,9 +206,21 @@ The iterator is operational from now. Basically, it returns us an array of figur
 
 `target_index = iteratorAPI->getNextFigure(&figure_iterator);`
 
-If there are no more figures in the area, `getNextFigure` will return 0. It means that the iterator has stopped working, and can be disposed. We'll return to it a bit later.
+If there are no more figures in the area, `getNextFigure` will return 0. Hence, it could be used in a way like this:
+```
+target_index = iteratorAPI->getNextFigure(&figure_iterator);
+while (target_index != 0)
+{
+//do something to current figure
+target_index = iteratorAPI->getNextFigure(&figure_iterator);
+}
+```
+
+After target_index reached 0, it means that the iterator has stopped working, and can be disposed. We'll return to it a bit later.
 
 On a side note, it seems like the iterator sorts figures in area in different order than from the nearest to the farthest. Testing indicates that iterator follows internal order of figures, cycling from the figure with the lowest figure_index to the figure with the highest figure_index.
+
+
 
 
 ## Using refresh handler
