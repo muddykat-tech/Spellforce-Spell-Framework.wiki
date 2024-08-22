@@ -516,7 +516,7 @@ First let's know the bonus modifier value. We pull it from spell data. It should
 ```
         figureAPI->addBonusMultToStatistic(_this->SF_CGdFigure, ARMOR, target_index, recalc_value);
 ```
-We apply the stored bonus to figure's statistic.
+We apply the bonus we've obtained from spell data to figure's statistic.
 
 ```
         spellAPI->setXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER, recalc_value);
@@ -531,7 +531,7 @@ Then we disable the spell from being triggered for a specified number of interna
     }
 ```
 
-The very first tick is completed. Now we should add a check for the next tick and remove the spell together with the bonus modifier.
+The very first tick is finished. Now we should add a check for the next tick and remove the spell together with the bonus modifier.
 
 ```
     else
