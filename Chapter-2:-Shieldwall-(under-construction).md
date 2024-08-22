@@ -3,8 +3,8 @@ In this chapter you'll find an explanation how to create an AoE spell providing 
 Cheat sheet:
 
 1. Before the start
-2. Making AoE spell (working with iterators)
-3. Using refresh handler
+2. Implementing AoE logic
+3. Preventing a spell from stacking (using refresh handler)
 4. Modifying a figure's statistic
 
 # Before the start
@@ -316,7 +316,96 @@ The refresh handler should be called whenever we're risking to cast the persiste
 
 The refresh handler is declared in the following way:
 
-`int __thiscall shield_wall_group_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index)`
+```
+int __thiscall shield_wall_group_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index)
+if () // we'll implement the specific condition which prevents from being applied later
+return 0;
+else // if we don't meet this condition, we're free to apply the spell to a target
+return 1;
+```
+
+Let's declare usual spell pointer and also spell_data to pull spell parameters from game files.
+
+```
+int __thiscall shield_wall_group_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index) //we casted shieldwall group again before the previous expired
+{
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+    SF_CGdResourceSpell spell_data;
+    spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
+```
+
+And also immediately get target index which we carried from Shieldwall Group effect handler.
+```
+    uint16_t target_index = spell->target.entity_index;
+```
+
+The situation gets more complicated in our case, because the Shieldwall affecting the target figure is implemented with another spell than the Shieldwall Group. We need to know how this another spell looks like in order to check the figure for being affected by it, so let's load its spell data too.
+
+```
+    SF_CGdResourceSpell spell_data_2;
+    spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data_2, spell_data.params[3]); // we know individual Shieldwall spell id by link to it stored within Shieldwall Group spell parameters
+```
+
+We can check for whether the target is affected with a spell with the function `toolboxAPI->hasSpellOnIt`. It requires spell_line_id to identify the spell. Gladly, we can pull it from the spell data of the individual Shieldwall.
+
+```
+if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, spell_data_2.spell_line_id) == 1)
+```
+If the `toolboxAPI->hasSpellOnIt` returns TRUE, it means that the target is affected by the specified spell. In this case we should prevent the Shieldwall from being applied. Let's return FALSE to checkCanApply.
+```
+{
+return 0;
+}
+```
+However, if `toolboxAPI->hasSpellOnIt`returned FALSE, it means the target is currently unaffected. We can add the individual Shieldwall spell to it.
+```
+else
+{
+return 1;
+}
+```
+
+With this, the logic for the Shieldwall Group is complete. The Shieldwall Group will add a spell to multiple targets and to the spellcaster for free, as long as they aren't affected with the Shieldwall currently. 
+
+The full code for the refresh handler will be this:
+```
+int __thiscall shield_wall_group_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index) //we casted shieldwall group again before the previous expired
+{
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+
+    // we declare target index with value which we stored into SHIELDWALL GROUP spell above
+    uint16_t target_index = spell->target.entity_index;
+
+    // we declare spell_data for SHIELDWALL GROUP spell, because we need to pull the spell id of SHIELDWALL spell linked with SHIELDWALL GROUP spell
+    SF_CGdResourceSpell spell_data;
+    spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
+
+    // we declare own spell_data for SHIELDWALL spell
+    SF_CGdResourceSpell spell_data_2;
+    spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data_2, spell_data.params[3]);
+
+    // we check whether the figure has the SHIELDWALL spell applied to it already
+    // method hasSpellOnIt accepts spell_line_id property of spell data as argument in order to idenfity the spell
+    if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, spell_data_2.spell_line_id))
+       // the SHIELDWALL spell already exists on the target
+        {
+            return 0;
+        }
+    else
+        // the target isn't affected by the SHIELDWALL spell
+        {
+            return 1;
+        }
+}
+```
+
+
+## Implementing the individual Shieldwall logic
+### Adding percentile modifier to creature statistics
+
+
+
+
 
 ## Modifying a figure's statistic
 
