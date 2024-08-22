@@ -1,8 +1,8 @@
-In this chapter you'll find an explanation how to create an AoE spell providing bonus modifier to the armor rating of creatures belonging to the same faction as the spellcaster in a given radius. The chapter is written under assumption that you're already familiar with the concepts explained in Chapter 1 and Chapter 0, so we won't stop over a mod initialization or spell handlers.
+In this chapter you'll find an explanation on how to create an AoE spell that will provide a bonus modifier to the armor rating of creatures that belong to the same faction as the spellcaster in a given radius. The chapter is written under assumption that you're already familiar with the concepts explained in Chapter 1 and Chapter 0, so we will skip over mod initialization and spell handlers.
 
-Cheat sheet:
+## Cheat sheet:
 
-Before the start
+### Before you start.
 
 1.1. Reserve two numbers for new Spell Types
 
@@ -12,21 +12,18 @@ Before the start
 
 1.4. Create new spells corresponding to new Spell Types
 
-Implementing AoE logic
+### Implementing AoE logic
 
 2.1. Initialize the Iterator
 
 2.2. Use the Iterator to retrieve all figure_indices in given radius
 
-Preventing a spell from stacking (using refresh handler)
-
-3.1. Add checkCanApply into Spell effect handler
-
+### Preventing a spell from stacking (using a refresh handler)
+3.1. Add the function 'checkCanApply' into the spell effect handler
 3.2. Within the refresh handler add a check for whether the figure has an active spell on it
+3.3. Prevent a spell from being applied to a target if the refresh handler returned that the target is already affected by the specific spell
 
-3.3. Don't allow to add a spell to a target if the refresh handler returned that the target is already affected by the specific spell
-
-Modifying a figure's statistic
+### Modifying a figure's statistic
 
 4.1. Add bonus modifier to figure's statistic (armor, health, mana, etc.) with an individual spell applied to target (triggered within the AoE spell)
 
@@ -34,7 +31,7 @@ Modifying a figure's statistic
 
 4.3. Remove the bonus modifier (add the negative value of the same amount to figure's statistic) when the spell ends
 
-# Before the start
+# Before you start
 
 The Shieldwall affects specific amount of figures around the spellcaster. Those figures must belong to the same team as the spellcaster. The spell adds a percentile modifier to target's armor rating. The effect lasts for certain amount of time specified in milliseconds.  The spell can't affect the targets which are already under its effect.
 
