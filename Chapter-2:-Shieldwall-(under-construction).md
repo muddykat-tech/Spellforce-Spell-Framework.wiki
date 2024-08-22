@@ -42,7 +42,7 @@ The individual Shieldwall spell should look like this.
 
 ## Initial declarations
 
-This part offers a little new to what we know already. You should include `sfsf.h` and other libraries (stdio, windows) to your module. It's necessary declare pointers to the Spellforce framework and functions groups to acces them later.  However, we're going to use two new Spell Types and Spell Jobs simultaneously. We're also going to use them a bit more extensively in order to properly simulate spell refresh behaviour. Let's define Spell Types and Spell Jobs with macros.
+This part offers a little new to what we know already. You should include `sfsf.h` and other libraries (stdio, windows for code under Windows OS) to your module. It's necessary declare pointers to the Spellforce framework and functions groups to acces them later.  However, we're going to use two new Spell Types and Spell Jobs simultaneously. We're also going to use them a bit more extensively in order to properly simulate spell refresh behaviour. Let's define Spell Types and Spell Jobs with macros.
 
 ```
 #define SHIELD_WALL_GROUP_LINE 0xf3
@@ -52,6 +52,34 @@ This part offers a little new to what we know already. You should include `sfsf.
 ```
 
 ## Initialization
+
+We have to declare three main functions which make the mod operational. The function to load the mod as a DLL within the OS (`WINAPI DllMain`). The function to register the mod within the framework (`__declspec(dllexport) *RegisterMod`). The function to initialize the mod ('__declspec(dllexport) *InitModule').
+
+Because we operate with two independent spells, instead of one, we have to expand the `*InitModule` function. 
+
+The full code for InitModule will be this:
+```
+extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *framework)
+{
+    sfsf = framework;
+    spellAPI = sfsf->spellAPI;
+    toolboxAPI = sfsf->toolboxAPI;
+    figureAPI = sfsf->figureAPI;
+    iteratorAPI = sfsf->iteratorAPI;
+    registrationAPI = sfsf->registrationAPI;
+
+    SFSpell *shield_wall_group_spell = registrationAPI->registerSpell(SHIELD_WALL_GROUP_LINE);
+    registrationAPI->linkTypeHandler(shield_wall_group_spell, &shield_wall_group_type_handler);
+    registrationAPI->linkEffectHandler(shield_wall_group_spell, SHIELD_WALL_GROUP_JOB, &melee_group_ability_effect_handler);
+    registrationAPI->linkRefreshHandler(shield_wall_group_spell, &shield_wall_group_refresh_handler);
+
+    SFSpell *shield_wall_spell = registrationAPI->registerSpell(SHIELD_WALL_LINE);
+    registrationAPI->linkTypeHandler(shield_wall_spell, &shield_wall_type_handler);
+    registrationAPI->linkEffectHandler(shield_wall_spell, SHIELD_WALL_JOB, &shield_wall_effect_handler);
+    registrationAPI->linkEndHandler(shield_wall_spell, &shield_wall_end_handler);
+}
+```
+
 ## Making AoE spell
 ## Using refresh handler
 ## Modifying a figure's statistic
