@@ -51,11 +51,34 @@ This part offers a little new to what we know already. You should include `sfsf.
 #define SHIELD_WALL_JOB 0xab
 ```
 
+The full code for this section will be this: 
+
+```
+#include "../../api/sfsf.h"
+#include <windows.h>
+#include <stdio.h>
+
+#define SHIELD_WALL_GROUP_LINE 0xf3
+#define SHIELD_WALL_GROUP_JOB 0xaa
+#define SHIELD_WALL_LINE 0xf4
+#define SHIELD_WALL_JOB 0xab
+
+SpellforceSpellFramework *sfsf;
+SpellFunctions *spellAPI;
+ToolboxFunctions *toolboxAPI;
+FigureFunctions *figureAPI;
+IteratorFunctions *iteratorAPI;
+RegistrationFunctions *registrationAPI;
+```
+
 ## Initialization
 
-We have to declare three main functions which make the mod operational. The function to load the mod as a DLL within the OS (`WINAPI DllMain`). The function to register the mod within the framework (`__declspec(dllexport) *RegisterMod`). The function to initialize the mod `('__declspec(dllexport) *InitModule')`.
+We have to declare three main functions which make the mod operational. 
+* The function to load the mod as a DLL within the OS (`WINAPI DllMain`). 
+* The function to register the mod within the framework (`__declspec(dllexport) *RegisterMod`). 
+* The function to initialize the mod `('__declspec(dllexport) *InitModule')`.
 
-Because we operate with two independent spells instead of one, let's expand the `*InitModule` function.
+Because we operate with two independent spells instead of one, we should expand the `*InitModule` function by adding another spell to register.
 ```
     SFSpell *shield_wall_group_spell = registrationAPI->registerSpell(SHIELD_WALL_GROUP_LINE); // using macro instead of directly setting number
     registrationAPI->linkTypeHandler(shield_wall_group_spell, &shield_wall_group_type_handler);
@@ -63,9 +86,9 @@ Because we operate with two independent spells instead of one, let's expand the 
     registrationAPI->linkRefreshHandler(shield_wall_group_spell, &shield_wall_group_refresh_handler);
 ```
 
-We use handlers of three types. Type and Effect are familiar for us. Refresh handler is something new. This handler is used for cases when spell is applied to a target while another instance of the same Spell Type is already affecting the target. The refresh handler should be called manually within spell effect implementation (spell effect handler). Refresh handler can be used to check whether it's valid to allow the spell to figure or not. Alternatively, it can be used to clear the previous instance of the spell from the target, effectively resetting the spell duration.
+Refresh handler is something new for us. This handler will be used to check whether we're applying the spell to the target currently affected by previous instance of the Shieldwall. We'll trigger this handler within effect handler linked to Shieldwall Group (melee_group_ability_effect_handler) later then.
 
-It's also worth of mentioning, that we named shield wall effect handler as melee_group_ability_effect handler. We do so, because this implementation could be used as a template for any other spell which has the same core logic as the Shieldwall.
+It's also worth of mentioning, that we named Shieldwall Group effect handler as melee_group_ability_effect handler. We do so, because this implementation could be used for any other spell which works along the same principle with the Shieldwall.
 
 The registration of individual Shieldwall spell is done as usual. We declare SFSpell pointer and link three handlers (type, effect, end) to it. 
 
@@ -87,11 +110,13 @@ extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *frame
     iteratorAPI = sfsf->iteratorAPI;
     registrationAPI = sfsf->registrationAPI;
 
+    // we use its own pointer for each of spells
     SFSpell *shield_wall_group_spell = registrationAPI->registerSpell(SHIELD_WALL_GROUP_LINE);
     registrationAPI->linkTypeHandler(shield_wall_group_spell, &shield_wall_group_type_handler);
     registrationAPI->linkEffectHandler(shield_wall_group_spell, SHIELD_WALL_GROUP_JOB, &melee_group_ability_effect_handler);
     registrationAPI->linkRefreshHandler(shield_wall_group_spell, &shield_wall_group_refresh_handler);
 
+    // we use its own pointer for each of spells
     SFSpell *shield_wall_spell = registrationAPI->registerSpell(SHIELD_WALL_LINE);
     registrationAPI->linkTypeHandler(shield_wall_spell, &shield_wall_type_handler);
     registrationAPI->linkEffectHandler(shield_wall_spell, SHIELD_WALL_JOB, &shield_wall_effect_handler);
@@ -99,7 +124,80 @@ extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *frame
 }
 ```
 
+Also, it's necessary to declare methods for every handler mentioned above except for refresh handler. You can use the example code from the previous chapter as a template. It will be explained how to declare the refresh handler below specifically.  
+
 ## Making AoE spell
+
+### Shieldwall Group Initialization
+
+Before getting to AoE implementation, let's quickly initialize the spell.
+
+```
+    // we pull the pointer for this instance of spell
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+
+    uint16_t source_index = _this->active_spell_list[spell_index].source.entity_index;
+
+    // we load the spell parameters from GameData.cff
+    SF_CGdResourceSpell spell_data;
+    spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
+```
+
+We loaded spell data. Let's add visuals to spell. 
+
+```
+    // we declare structure for relative position of visual effect
+    SF_CGdTargetData relative_data;
+    relative_data.position = {_this->active_spell_list[spell_index].source.position.X, _this->active_spell_list[spell_index].source.position.Y};
+    relative_data.entity_type = 4;
+    relative_data.entity_index = 0;
+    uint32_t unused;
+```
+Because the spell is AoE, there will be more code than for Ignite spell which affected a single target. The parameters which we passed an empty SF_Rectangle aux_data before, will get a proper SF_Rectange now. It will make visual effect fill entire area instead of showing only upon the spellcaster.
+
+```
+    // we declare structure to specify the area affected by the AoE effect
+    SF_Rectangle hit_area;
+
+    // we declare structure to store the center of the spell
+    SF_Coord cast_center;
+    // we get XY coordinates of the spell center with API function and store them into SF_coord struct cast_center
+    // it's important to mention that in such functions we usually address the structure pointer, not the structure itself
+    figureAPI->getPosition(_this->SF_CGdFigure, &cast_center, source_index);
+```
+We've got spell center coordinates. We pull spell radius from spell parameters stored in _GameData.cff_. Now let's get a squared circle which the spell visual effect would fill in.
+
+```
+    // we get coordinates of area affected and record them as a squared circle
+    // spell_data.params[0] stands for a spell radius
+    spellAPI->getTargetsRectangle(_this, &hit_area, spell_index, spell_data.params[0], &cast_center);
+```
+The spell radius is measured in the same units as the spell range. Let's say that 15 is big enough for it.
+
+Let's apply the visual effect using all data we collected above (cast center, targets rectangle stored in hit_area). 
+
+```
+    spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitWorld, &unused, &relative_data, _this->OpaqueClass->current_step, 0x19, &hit_area);
+```
+
+Worth of mention, that we also used empty (having {0,0} vertices) targets rectangle called aux_data in the previous chapter.
+
+The visual effect is applied. Let's move to apply actual buffs to figure now.
+
+
+### Working with iterator
+
+The Spellforce provides internal methods to work with areas of effect. Those methods are opaque for us. They can be used via an Iterator class (`CGdFigureIterator`) with the framework. Because those methods are opaque, we just declare iterator, pass it coordinates defining specific area, and it returns us figures' indices in exchange.
+
+
+```
+    CGdFigureIterator figure_iterator;
+    iteratorAPI->setupFigureIterator(&figure_iterator, _this);
+    // we set iterator area as a circle of specific radius (defined in spell data) with the spellcaster being at its center
+    iteratorAPI->iteratorSetArea(&figure_iterator, &cast_center, spell_data.params[0]);
+```
+
+
 ## Using refresh handler
 The refresh handler must be declared in the following way:
 
