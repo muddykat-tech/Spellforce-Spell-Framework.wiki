@@ -16,10 +16,17 @@ Cheat sheet:
 
 2. 1. Initialize the Iterator. 
 
-2.2. Use the Iterator to retrieve all figure_indices in given radius.
+2. 2. Use the Iterator to retrieve all figure_indices in given radius.
 
 3. Preventing a spell from stacking (using refresh handler)
+3. 1. Add checkCanApply into Spell effect handler.
+3. 2. Within the refresh handler add a check for whether the figure has an active spell on it. 
+3. 3. Don't allow to add a spell to a target if the refresh handler returned that the target is already affected by the specific spell.
+
 4. Modifying a figure's statistic
+4. 1. Add bonus modifier to figure's statistic (armor, health, mana, etc.) with an individual spell applied to target (triggered within the AoE spell).
+4. 2. Record the bonus modifier within the spell XData key SPELL_STAT_MUL_MODIFIER.
+4. 3. Remove the bonus modifier (add the negative value of the same amount to figure's statistic) when the spell ends.
 
 # Before the start
 
@@ -42,6 +49,17 @@ Also, if you have completed Chapter 0, you might re-link the Shieldwall Group to
 In order to make Shieldwall AoE spell centered on the spellcaster, it should have Spell Flags set to 25. Remember that Spell Type needs to have Description ID filled with some number (2017, for example), otherwise it will cause the error on sight.
 
 ![image](https://github.com/user-attachments/assets/a9d216e8-f062-48b9-b695-86a7d0875fcc)
+
+Spell flags determine in what way the spell can be used within the game. We know only what a few other flags do.
+
+4 (0b00100) - set if spell should be treated as an aura
+
+8 (0b01000) - set if spell should only be allowed to cast on self
+
+16 (0b10000) - set if spell should appear as a buff/debuff on portrait
+
+25 (0b11001) - set for friendly buffs casted with the center on self
+
 
 Spell UI Handle isn't obligatory, but it gives a spell its own icon visible on a character UI. We don't have own art, so we use other icons of other spells here.
 
