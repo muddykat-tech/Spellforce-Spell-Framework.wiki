@@ -260,36 +260,53 @@ We will need to use target_index in refresh handler to know what figure we're cu
 
 The situation gets complicated, because the target index is a local variable of the current effect handler and we wouldn't be able to access it within the refresh handler. However, because we pass the same spell which triggered the effect handler to the refresh handler, we could deliver target_index within this spell. 
 
-Let's finalize our AoE cycle before moving to the refresh handler logic.
+Let's finalize our AoE cycle before moving to implementing the refresh handler logic.
+
+Let's assume for a moment that all checks were successful! The target is alive, belongs to spellcaster faction, is targetable. Also, the refresh handler returned that the target is currently unaffected by the Shieldwall spell. It means that we should apply the individual Shieldwall spell to a figure. It's done in the following way:
 ```
                 {
 
                     SF_CGdTargetData source = {spell->source.entity_type, source_index, {0, 0}};
                     SF_CGdTargetData target = {spell->source.entity_type, target_index, {0, 0}};
+```
 
+We declare structs for source of the spell (spell caster) and the spell target. 
+
+``` 
                     spellAPI->addSpell(_this, spell_data.params[3], _this->OpaqueClass->current_step, &source, &target, 0);
 ```
-We spent one usage of the spell, hence we decrease the possible limit by one.
+
+We add the Shiedwall spell to a target with SpellAPI function `addSpell`. To know which spell we should use to add individual Shieldwall to a target, we load its number from game data with accessing spell_data.params[3]. This parameter should correspond to the Shieldwall spell ID as it's set in _GameData.cff_. 
+
+`_this->OpaqueClass->current_step` corresponds to game internal tick (not spell tick) which the new spell will start with. 
+
+The last parameter is unused, leave it to be 0. 
+
+
+
 ```
                     figure_count--;
                 }
         }
 ```
-Let's search for the next target within the iterator
+
+We also should record that we successfully applied the spell to a target with decreasing figures limit by 1. If figures limit reaches 0, it would break the cycle and end the Shieldwall Group effect. 
+
+However, if the cycle wasn't finished yet, let's continue searching for the next target within the iterator.
+
 ```
         target_index = iteratorAPI->getNextFigure(&figure_iterator);
     }
 ```
-All figures in radius were checked or all usages of spell was spent, we finish the SHIELDWALL GROUP spell
+
+When all figures in radius were checked or all usages of spell was spent, let's stop the spell.
 ```
     spellAPI->setEffectDone(_this, spell_index, 0);
 ```
-Finally, let's release the memory which we allocated for iterator
+Finally, we should release the memory which we allocated for iterator
     iteratorAPI->disposeFigureIterator(figure_iterator);
 }
 ```
-
-
 
 ## Using refresh handler
 The refresh handler must be declared in the following way:
