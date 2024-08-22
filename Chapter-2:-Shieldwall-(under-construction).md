@@ -218,8 +218,77 @@ target_index = iteratorAPI->getNextFigure(&figure_iterator);
 
 After target_index reached 0, it means that the iterator has stopped working, and can be disposed. We'll return to it a bit later.
 
-On a side note, it seems like the iterator sorts figures in area in different order than from the nearest to the farthest. Testing indicates that iterator follows internal order of figures, cycling from the figure with the lowest figure_index to the figure with the highest figure_index.
+As a side observation, it appears that the iterator organizes the figures by area in a different sequence than simply going from the nearest to the farthest. Testing suggests that the iterator adheres to the internal arrangement of the figures, moving in a cycle from the one with the lowest figure_index to the one with the highest figure_index.
 
+Because of that,  we recommend making spellcaster the first figure targeted by the Shieldwall for purposes of this example. It will make sure that the spellcaster will always be affected by the spell, even if Iterator prioritizes other figures over source figure. Let's add band-aid to it now.
+
+```
+uint16_t target_index = source_index;
+```
+Let's load figures amount from game data.
+```
+uint16_t figure_count = spell_data.params[1];
+```
+Let's compensate for the spellcaster going over limits.
+```
+figure_count++; // adding +1 to amount of figures affected
+```
+
+We setup the iterator. We can use it in a cycle in order to add individual Shieldwall effect to valid figures. 
+
+```
+while (target_index != 0 && figure_count != 0)
+```
+We keep checking figures in radius as long as we didn't exceed figures limit and as long as there are valid figures in iterator radius.
+```
+    {
+        if (((int16_t)(_this->SF_CGdFigure->figures[target_index].owner) == (int16_t)(_this->SF_CGdFigure->figures[source_index].owner)) &&
+            (((uint8_t)(_this->SF_CGdFigure->figures[target_index].flags) & 0xa) == 0) &&
+            (toolboxAPI->isTargetable(_this->SF_CGdFigureToolBox, target_index)))
+```
+We should check whether the figure we're going to apply effect to belongs to the spellcaster team, whether it's alive and whether it can be targeted with spells. 
+
+Notice we check those flags directly via respective structures rather than with API functions as we did in the previous chapter. Both ways are good.
+        {
+            // we also can't apply the spell to target if the target is already affected with another instance of the spell
+            // checkCanApply triggers the refresh handler for a spell specified via its spell_index (SHIELDWALL GROUP in this case)
+            // if checkCanApply returns false, it means the SHIELDWALL already affects the target
+            spell->target.entity_index = target_index;
+            // checkCanApply addresses the same spell which we're currently working with (SHIELDWALL GROUP)
+            // however, we have to know the index of the target which the iterator returned for us
+            // because we can't pass target index directly, we change target index within the spell itself
+                if (spellAPI->checkCanApply(_this, spell_index))
+                {
+                    // checkCanApply returned 1 here, so we add the spell to a long validated target
+                    // to do this, we declare structures for source and target to trigger another component (wrapped as its own spell) within the AoE spell
+                    SF_CGdTargetData source = {spell->source.entity_type, source_index, {0, 0}};
+                    SF_CGdTargetData target = {spell->source.entity_type, target_index, {0, 0}};
+                    // we apply SHIELDWALL spell to a single specific target (the spellcaster)
+                    // we have equated a source and a target in this case
+                    // spell_data.params[3] stands for SHIELDWALL spell data id which we're going to apply to the target
+                    // _this->OpaqueClass->current_step stands for the spell starting tick (meaning game ticks, not spell tick)
+                    // it's unknown what's the last parameter is standing for
+                    spellAPI->addSpell(_this, spell_data.params[3], _this->OpaqueClass->current_step, &source, &target, 0);
+
+                    // we spent one usage of the spell, hence we decrease the possible limit by one
+                    // but if we applied the spell to a spellcaster, let's give it for free
+                    figure_count--;
+                }
+        }
+```
+Let's search for the next target within the iterator
+```
+        target_index = iteratorAPI->getNextFigure(&figure_iterator);
+    }
+```
+All figures in radius were checked or all usages of spell was spent, we finish the SHIELDWALL GROUP spell
+```
+    spellAPI->setEffectDone(_this, spell_index, 0);
+```
+Finally, let's release the memory which we allocated for iterator
+    iteratorAPI->disposeFigureIterator(figure_iterator);
+}
+```
 
 
 
