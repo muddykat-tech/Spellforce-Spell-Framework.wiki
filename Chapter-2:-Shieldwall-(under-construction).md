@@ -1,6 +1,6 @@
-In this chapter you'll find an explanation how to create an AoE spell providing bonus modifier to the armor rating of creatures belonging to the same faction as the spellcaster in a given radius. The chapter is written under assumption that you're already familiar with the concepts explained in Chapter 1 and Chapter 0, so we won't stop over a mod initialization or spell handlers. If you have any questions, please refer back to the previous chapters for clarification.
+In this chapter you'll find an explanation how to create an AoE spell providing bonus modifier to the armor rating of creatures belonging to the same faction as the spellcaster in a given radius. The chapter is written under assumption that you're already familiar with the concepts explained in Chapter 1 and Chapter 0, so we won't stop over a mod initialization or spell handlers.
 
-Cheat sheet
+Cheat sheet:
 
 1. Before the start
 2. Making AoE spell (working with iterators)
