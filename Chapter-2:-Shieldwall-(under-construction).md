@@ -174,15 +174,13 @@ We've got spell center coordinates. We pull spell radius from spell parameters s
 ```
 The spell radius is measured in the same units as the spell range. Let's say that 15 is big enough for it.
 
-Let's apply the visual effect using all data we collected above (cast center, targets rectangle stored in hit_area). 
+Let's apply the visual effect using all data we collected above: cast center and hit_area as a rectangle encompassing targets within. Worth of mention, that we also used empty (having {0,0} vertices) rectangle in the previous chapter. It was called aux_data, and probably you wondered why did we need that at all.
 
 ```
     spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitWorld, &unused, &relative_data, _this->OpaqueClass->current_step, 0x19, &hit_area);
 ```
 
-Worth of mention, that we also used empty (having {0,0} vertices) targets rectangle called aux_data in the previous chapter.
-
-The visual effect is applied. Let's move to apply actual buffs to figure now.
+The visual effect is applied. It's time to move to applying buff to figure's armor now.
 
 
 ### Working with iterator
@@ -192,10 +190,23 @@ The Spellforce provides internal methods to work with areas of effect. Those met
 
 ```
     CGdFigureIterator figure_iterator;
+```
+We declared an iterator. Let's initialize it with `setupFigureIterator` function of `iteratorAPI`.
+```
     iteratorAPI->setupFigureIterator(&figure_iterator, _this);
-    // we set iterator area as a circle of specific radius (defined in spell data) with the spellcaster being at its center
+```
+Let's assign iterator area. We use `iteratorSetArea` function for this. We pass it iterator variable, center of the spell and spell radius which we loaded from game files before. 
+```
     iteratorAPI->iteratorSetArea(&figure_iterator, &cast_center, spell_data.params[0]);
 ```
+
+The iterator is operational from now. Basically, it returns us an array of figures indices. We can navigate through the array using `iteratorAPI->getNextFigure` command which returns the next value in the array. It works somehow like that.
+
+`target_index = iteratorAPI->getNextFigure(&figure_iterator);`
+
+If there are no more figures in the area, `getNextFigure` will return 0. It means that the iterator has stopped working, and can be disposed. We'll return to it a bit later.
+
+On a side note, it seems like the iterator sorts figures in area in different order than from the nearest to the farthest. Testing indicates that iterator follows internal order of figures, cycling from the figure with the lowest figure_index to the figure with the highest figure_index.
 
 
 ## Using refresh handler
