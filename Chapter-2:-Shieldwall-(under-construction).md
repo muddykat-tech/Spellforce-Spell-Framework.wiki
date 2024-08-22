@@ -248,30 +248,29 @@ We keep checking figures in radius as long as we didn't exceed figures limit and
 ```
 We should check whether the figure we're going to apply effect to belongs to the spellcaster team, whether it's alive and whether it can be targeted with spells. 
 
-Notice we check those flags directly via respective structures rather than with API functions as we did in the previous chapter. Both ways are good.
+Notice we check two former flags directly via figure structure rather than with API functions as we did in the previous chapter. Both ways are good.
+```
         {
-            // we also can't apply the spell to target if the target is already affected with another instance of the spell
-            // checkCanApply triggers the refresh handler for a spell specified via its spell_index (SHIELDWALL GROUP in this case)
-            // if checkCanApply returns false, it means the SHIELDWALL already affects the target
             spell->target.entity_index = target_index;
-            // checkCanApply addresses the same spell which we're currently working with (SHIELDWALL GROUP)
-            // however, we have to know the index of the target which the iterator returned for us
-            // because we can't pass target index directly, we change target index within the spell itself
                 if (spellAPI->checkCanApply(_this, spell_index))
+```
+The checkCanApply function calls the refresh handler. This handler will be explained below, for now it's important to notice, that **checkCanApply** will return 0 if the target is currently affected by the Shieldwall effect, and 1 if it's currently unaffected. 
+
+We will need to use target_index in refresh handler to know what figure we're currently checking for being affected by the Shieldwall.
+
+The situation gets complicated, because the target index is a local variable of the current effect handler and we wouldn't be able to access it within the refresh handler. However, because we pass the same spell which triggered the effect handler to the refresh handler, we could deliver target_index within this spell. 
+
+Let's finalize our AoE cycle before moving to the refresh handler logic.
+```
                 {
-                    // checkCanApply returned 1 here, so we add the spell to a long validated target
-                    // to do this, we declare structures for source and target to trigger another component (wrapped as its own spell) within the AoE spell
+
                     SF_CGdTargetData source = {spell->source.entity_type, source_index, {0, 0}};
                     SF_CGdTargetData target = {spell->source.entity_type, target_index, {0, 0}};
-                    // we apply SHIELDWALL spell to a single specific target (the spellcaster)
-                    // we have equated a source and a target in this case
-                    // spell_data.params[3] stands for SHIELDWALL spell data id which we're going to apply to the target
-                    // _this->OpaqueClass->current_step stands for the spell starting tick (meaning game ticks, not spell tick)
-                    // it's unknown what's the last parameter is standing for
-                    spellAPI->addSpell(_this, spell_data.params[3], _this->OpaqueClass->current_step, &source, &target, 0);
 
-                    // we spent one usage of the spell, hence we decrease the possible limit by one
-                    // but if we applied the spell to a spellcaster, let's give it for free
+                    spellAPI->addSpell(_this, spell_data.params[3], _this->OpaqueClass->current_step, &source, &target, 0);
+```
+We spent one usage of the spell, hence we decrease the possible limit by one.
+```
                     figure_count--;
                 }
         }
