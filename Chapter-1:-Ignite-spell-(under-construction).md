@@ -37,7 +37,7 @@ Therminology:
 - Spell Data -- data of the specific instance of Spell Type, like Fireburst level 1.
 - Spell Job -- ID of logic behind the spell. Most of the time it is unique, but few spells share internal logic, for example all Summon-type spells, elemental waves and buff/debuff auras share logic ID behind the scene.
 
-To make our custom spell work properly, we need to assign it unique Spell Type and Spell Job which wouldn't conflict with previously reserved values. The reserved values for Spell Type are 1 to 0xf1 (241), new Spell Type should start with 0xf2 (242). Reserved Spell Job values go from 1 to 0xa5 (165), thus new Spell Job might start with 0xa6 (166). In this Chapter we'll use numbers 0xf2 and 0xa6 for Spell Type and Spell Job of our custom spell respectively.
+To make our custom spell work properly, we need to assign it unique Spell Type and Spell Job which wouldn't conflict with previously reserved values. The reserved values for Spell Type are 1 to 0xf1 (241), new Spell Type should start with 0xf2 (242). Reserved Spell Job values go from 1 to 0xa6 (166), thus new Spell Job might start with 0xa7 (167). In this Chapter we'll use numbers 0xf2 and 0xa7 for Spell Type and Spell Job of our custom spell respectively.
 
 ## Adding spell to GameData.cff
 
