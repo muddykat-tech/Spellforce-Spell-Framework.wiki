@@ -3,7 +3,21 @@ In this chapter you'll find an explanation how to create an AoE spell providing 
 Cheat sheet:
 
 1. Before the start
+
+1. 1. Reserve two numbers for new Spell Types
+
+1. 2. Reserve two numbers for new Spell Jobs
+
+1. 3. Add Spell Types to GameData.cff
+
+1. 4. Create new spells corresponding to new Spell Types.
+
 2. Implementing AoE logic
+
+2. 1. Initialize the Iterator. 
+
+2.2. Use the Iterator to retrieve all figure_indices in given radius.
+
 3. Preventing a spell from stacking (using refresh handler)
 4. Modifying a figure's statistic
 
@@ -156,7 +170,7 @@ We loaded spell data. Let's add visuals to spell.
 ```
     // we declare structure for relative position of visual effect
     SF_CGdTargetData relative_data;
-    relative_data.position = {_this->active_spell_list[spell_index].source.position.X, _this->active_spell_list[spell_index].source.position.Y};
+    figureAPI->getPosition(_this->SF_CGdFigure, &relative_data.position, source_index);
     relative_data.entity_type = 4;
     relative_data.entity_index = 0;
     uint32_t unused;
