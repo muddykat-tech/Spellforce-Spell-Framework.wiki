@@ -357,7 +357,7 @@ If the `toolboxAPI->hasSpellOnIt` returns TRUE, it means that the target is affe
 return 0;
 }
 ```
-However, if `toolboxAPI->hasSpellOnIt`returned FALSE, it means the target is currently unaffected. We can add the individual Shieldwall spell to it.
+However, if `toolboxAPI->hasSpellOnIt` returns FALSE, it means the target is currently unaffected. We can add the individual Shieldwall spell to it.
 ```
 else
 {
@@ -401,12 +401,98 @@ int __thiscall shield_wall_group_refresh_handler(SF_CGdSpell *_this, uint16_t sp
 
 
 ## Implementing the individual Shieldwall logic
-### Adding percentile modifier to creature statistics
+
+Speaking from the perspective of code, the individual Shieldwall spell isn't very different from the Ignite spell from the previous chapter. It's called by the Spell Type handler. It's logic is implemented within the Spell Effect handler. It uses the Spell End handler as backup exit. Let's make the Spell type handler first.
+
+```
+void __thiscall shield_wall_type_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    // we associate spell type with a spell job
+    _this->active_spell_list[spell_index].spell_job = SHIELD_WALL_JOB;
+    spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
+    // SPELL_STAT_MUL_MODIFIER will store a percentage by which the target's armor was increased
+    // the percentage will be individual for every figure depending on its previous armor rating
+    spellAPI->setXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER, 0);
+}
+```
+
+This looks familiar. However, the spell got new XData key **SPELL_STAT_MUL_MODIFIER**. We will use this key to know how many the spell affected the target's armor class, and to know how many we should substract from it when the spell ends. **SPELL_STAT_MUL_MODIFIER** is a percentile value stored as an integer. It means this calculates percents from 1 too 100 instead of 0 to 1.
+
+The SPELL_TICK_COUNT_AUX is also going to be used in a different way. Before the spell lasted for a specified amount of ticks, every tick lasted for specified amount of time. Currently, we don't need that many ticks. We will use only tick 0 to mark the spell beginning, and tick 1 to mark the spell end.
+
+### Modifying a figure's statistic
+
+It's time to proceed to Spell Effect handler.
+
+```
+void __thiscall shield_wall_effect_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+
+    //the SHIELDWALL spell is directly applied to a figure
+    //we get the target index of affected figure
+    //however, it's worth of mentioning, that the source_index would return the index of a figure which casted SHIELDWALL GROUP (initial component implementing AoE logic of the spell) in case we want to do something with a caster
+
+    uint16_t target_index = spell->target.entity_index;
+```
+
+Let's add the ticks counter.
+
+```
+    uint32_t current_tick = spellAPI->getXData(_this, spell_index, SPELL_TICK_COUNT_AUX);
+    spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
+```
+
+We get the current tick (should be 0 when the effect is called the first time), and increase the amount of ticks passed by one. The next time the Spell Effect handler is triggered, it will be considered to be ending (technically, in this lazy implementation it will count ticks from 0 to 2). 
+
+Let's load spell data from GameData.cff.
+
+```
+    SF_CGdResourceSpell spell_data;
+    spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
+```
+And let's immediately pull ticks interval (spell duration) from there.
+
+```
+    uint16_t ticks_interval = spell_data.params[1];
+```
+
+We initialized ticks timer and spell data. The algorithm will be similar to how we applied persistent effect in Ignite spell, but not the same. 
+
+For example, we don't check for target flags like alive, targetable, belonging to the same team with the spellcaster, because we've already checked for them within the Shieldwall Group effect which is supposed to be the only way to trigger the Shieldwall spell over a single target.
+
+```
+    if (current_tick == 0)
+```
+This is the first tick. Within this tick, we're going to add bonus modifier to a target's armor and then make the spell to wait for specified amount of time.
+
+```
+    {
+        uint16_t recalc_value = spell_data.params[0];
+```
+First let's know the bonus modifier value. We pull it from spell data. It should be percentile value expressed in range from 1 to 100.
+
+```
+        figureAPI->addBonusMultToStatistic(_this->SF_CGdFigure, ARMOR, target_index, recalc_value);
+```
+We apply the stored bonus to figure's statistic.
+        spellAPI->setXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER, recalc_value);
+```
+
+We record modifier directly within the spell, to remove the same percentage when the spell ends
+
+Then we disable the spell from being triggered for a specified number of internal game ticks. This time correspond with the tick interval set in milliseconds in game data.
+```
+        _this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
+        return;
+    }
+```
 
 
 
 
 
-## Modifying a figure's statistic
+
+
 
 The full source code of this example is available [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/examples/shield_wall/shield_wall.cpp).
