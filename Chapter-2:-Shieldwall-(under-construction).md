@@ -1,4 +1,4 @@
-In this chapter you'll find an explanation how to create an AoE spell providing bonus modifier to the armor rating of creatures belonging to the same faction as the spellcaster in a given radius. The chapter is written under assumption that you're already familiar with the concepts explained in Chapter 1, so we won't stop over a mod initialization or spell handlers. If you have any questions, please refer back to the previous chapter for clarification.
+In this chapter you'll find an explanation how to create an AoE spell providing bonus modifier to the armor rating of creatures belonging to the same faction as the spellcaster in a given radius. The chapter is written under assumption that you're already familiar with the concepts explained in Chapter 1 and Chapter 0, so we won't stop over a mod initialization or spell handlers. If you have any questions, please refer back to the previous chapters for clarification.
 
 Cheat sheet
 
@@ -11,9 +11,9 @@ Cheat sheet
 
 The Shieldwall affects specific amount of figures around the spellcaster. Those figures must belong to the same team as the spellcaster. The spell adds a percentile modifier to target's armor rating. The effect lasts for certain amount of time specified in milliseconds.  The spell can't affect the targets which are already under its effect.
 
-From an engine perspective, the Shieldwall will be made of two independent spells. Those spells are governed each by their own spell type. The first part (let's call it Shieldwall Group) will implement the spell activation. The Shieldwall Group should be linked to the scroll which the character uses in order to cast a spell. This part will implement AoE mechanism of the spell. The first spell will cease to exist immediately after individual effects are applied to targets.
+From an engine perspective, the Shieldwall will be made of two independent spells. Those spells are governed each by their own spell type. The first part will implement the spell activation. Let's call this part the Shieldwall Group The Shieldwall Group should be linked to the scroll which the character uses in order to cast a spell. This part will implement AoE mechanism of the spell. The first spell will cease to exist immediately after individual effects are applied to targets.
 
-The second part will control the individual effect of the Shieldwall. It will apply a buff to figure's armor rating, and remove this buff after specified amount of time passes. This tutorial shows how to design a spell which can't be re-applied again to the same target until its effect expired. However, it's possible to implement it in another way. The spell could be made to reset its duration if it's casted to a figure which is being under the effect of Shieldwall already.
+The second part will control the individual instances of the Shieldwall. Let's call this spell simply Shieldwall. It will apply a buff to figure's armor rating, and remove this buff after specified amount of time passes. This tutorial shows how to design a spell which can't be re-applied again to the same target until its effect expired. However, it's possible to implement it in another way. The spell could be made to reset its duration if it's casted to a figure which is being under the effect of Shieldwall already.
 
 This tutorial will use two new spell types (0xf3 = 243, 0xf4 = 244), and two new spell job numbers (0xaa = 170, 0xab = 171) in order to avoid interference with other examples. However, this isn't obligatory requirement. Feel free to work with new spells in a way which fits you personally. Also, if you have completed Chapter 0, you might re-link the Shieldwall spell (its first component) to a scroll which you have created before. It doesn't really matter in this case, and it will significantly shorten the preparations, because this scroll already exists and already equipped to your character.
 
@@ -29,7 +29,7 @@ The Shieldwall Group spell should have all parameters set like this. Spell radiu
 
 The linked spell ID is the ID of the individual Shieldwall spell (usually, +1 of Shieldwall group ID).
 
-The Shieldwall individual spell should look like this.
+The individual Shieldwall spell should look like this.
 
 ![image](https://github.com/user-attachments/assets/f5fdc91d-10e7-4602-b637-371af3447568)
 
@@ -38,6 +38,20 @@ The Shieldwall individual spell should look like this.
 
 
 # Code part
+
+
+## Initial declarations
+
+This part offers a little new to what we know already. You should include `sfsf.h` and other libraries (stdio, windows) to your module. It's necessary declare pointers to the Spellforce framework and functions groups to acces them later.  However, we're going to use two new Spell Types and Spell Jobs simultaneously. We're also going to use them a bit more extensively in order to properly simulate spell refresh behaviour. Let's define Spell Types and Spell Jobs with macros.
+
+```
+#define SHIELD_WALL_GROUP_LINE 0xf3
+#define SHIELD_WALL_GROUP_JOB 0xaa
+#define SHIELD_WALL_LINE 0xf4
+#define SHIELD_WALL_JOB 0xab
+```
+
+## Initialization
 ## Making AoE spell
 ## Using refresh handler
 ## Modifying a figure's statistic
