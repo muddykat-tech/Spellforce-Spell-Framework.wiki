@@ -361,10 +361,12 @@ The refresh handler is declared in the following way:
 
 ```
 int __thiscall shield_wall_group_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
 if () // we'll implement the specific condition which prevents from being applied later
 return 0;
 else // if we don't meet this condition, we're free to apply the spell to a target
 return 1;
+}
 ```
 
 Let's declare usual spell pointer and also spell_data to pull spell parameters from game files.
