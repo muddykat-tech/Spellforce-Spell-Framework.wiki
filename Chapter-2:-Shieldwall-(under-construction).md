@@ -20,7 +20,9 @@ In this chapter you'll find an explanation on how to create an AoE spell that wi
 
 ### Preventing a spell from stacking (using a refresh handler)
 3.1. Add the function 'checkCanApply' into the spell effect handler
+
 3.2. Within the refresh handler add a check for whether the figure has an active spell on it
+
 3.3. Prevent a spell from being applied to a target if the refresh handler returned that the target is already affected by the specific spell
 
 ### Modifying a figure's statistic
