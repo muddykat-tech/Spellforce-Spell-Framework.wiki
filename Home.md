@@ -15,4 +15,4 @@ Sorry for the inconvenience
 
 [Chapter 2: Shieldwall spell (AoE bonus to armor rating of controlled units)](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-2:-Shieldwall-(under-construction))
 
-[Chapter 3: Interference spell (Reducing damage from incoming spells and alternating vanilla spells behavior)](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-2:-Interference-(under-construction))
+[Chapter 3: Interference spell (Reducing damage from incoming spells and alternating vanilla spells behavior)](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-3:-Interference-(under-construction))
