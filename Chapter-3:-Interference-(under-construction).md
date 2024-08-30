@@ -11,3 +11,7 @@ Alternating interfering vanilla spells.
 # Deal damage handler
 
 # Alternating vanilla spells
+
+# Common refresh handler
+
+# Refactoring Shieldwall into single spell type
