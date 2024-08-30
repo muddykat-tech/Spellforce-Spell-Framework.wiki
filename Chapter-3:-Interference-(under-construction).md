@@ -2,6 +2,10 @@ Cheatsheet
 
 Before you start.
 
+* You should create a new Spell Type for the Interference spell in _GameData.cff_.
+* You should create at least one spell using the new Spell Type.
+* You should link the new spell to an existing scroll or create the new spell scroll for this.
+
 Deal damage handler.
 
 Alternating interfering vanilla spells.
@@ -12,13 +16,23 @@ Refactoring Shieldwall into a single spell
 
 # Before you start.
 
+
 * You should create a new Spell Type for the Interference spell in _GameData.cff_.
 * You should create at least one spell using the new Spell Type.
 * You should link the new spell to an existing scroll or create the new spell scroll for this.
+* You should check for vanilla spell types interfering with effect the Interference provides (Patronize and Shelter).
+* You should check for those spells spell jobs as well. 
+
+You should create new spell matching the reserved Spell Type. It would use two parameters: duration (milliseconds) and resistance (percentage).
+
+![image](https://github.com/user-attachments/assets/a7ff6f74-96c2-4d23-a36d-1724f133014e)
 
 
+# Code part
 
-# Deal damage handler
+## Spell Effect handler
+
+## Deal Damage handler
 
 Damage handler will be able to get triggered only if you raise the flag CHECK SPELLS BEFORE JOB in Spell Effect handler. It can be done in the following way `_this->SF_CGdFigure->figures[source_index].flags |= F_CHECK_SPELLS_BEFORE_JOB;`
 
@@ -29,8 +43,10 @@ FigureTryClearCheckSpellsBeforeJob2(_this, spell_index);
 FigureClearCheckSpellsBeforeCheckBattle(_this, spell_index, 0);
 ```
 
-# Alternating vanilla spells
+## Implementing refresh handler
 
-# Implementing refresh handler
+## Alternating vanilla spells
 
-# Refactoring Shieldwall into a single spell
+
+
+## Refactoring Shieldwall into a single spell
