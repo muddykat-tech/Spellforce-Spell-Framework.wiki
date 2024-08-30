@@ -20,8 +20,9 @@ Refactoring Shieldwall into a single spell
 * You should create a new Spell Type for the Interference spell in _GameData.cff_.
 * You should create at least one spell using the new Spell Type.
 * You should link the new spell to an existing scroll or create the new spell scroll for this.
-* You should check for vanilla spell types interfering with effect the Interference provides (Patronize and Shelter).
-* You should check for those spells spell jobs as well. 
+
+* You should check for vanilla Spell Types interfering with the effect the Interference provides (Patronize and Shelter).
+* You should check for those spells Spell Jobs as well (existing Spell Jobs are stored [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/registry/sf_spelleffect_registry.cpp)). 
 
 You should create new spell matching the reserved Spell Type. It would use two parameters: duration (milliseconds) and resistance (percentage).
 
