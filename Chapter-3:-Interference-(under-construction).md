@@ -2,7 +2,7 @@ In this chapter we'll learn how to create an Interference spell. The Interferenc
 
 # Cheatsheet
 
-Before you start.
+1. Before you start.
 
 * You should create a new Spell Type for the Interference spell in _GameData.cff_.
 * You should create at least one spell using the new Spell Type.
@@ -24,7 +24,7 @@ Refactoring Shieldwall into a single spell
 * You should link the new spell to an existing scroll or create the new spell scroll for this.
 
 * You should check for vanilla Spell Types interfering with the effect the Interference provides (Patronize and Shelter).
-* You should check for those spells Spell Jobs as well (existing Spell Jobs are stored [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/registry/sf_spelleffect_registry.cpp)). 
+* You should check for those spells Spell Jobs as well (existing Spell Jobs are listed [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/registry/sf_spelleffect_registry.cpp)). 
 
 You should create new spell matching the reserved Spell Type. It would use two parameters: duration (milliseconds) and resistance (percentage).
 
@@ -32,6 +32,8 @@ You should create new spell matching the reserved Spell Type. It would use two p
 
 
 # Code part
+
+## Initialization
 
 ## Spell Effect handler
 
