@@ -1,4 +1,4 @@
-In this chapter we'll learn how to create an Interference spell. In this chapter we'll introduce the new type of handler - Damage Deal handler. Also, we will introduce how to work with vanilla spells to prevent them from conflict with the custom spell. The Interference will protect a target from damage directly done with spells during its duration. The logic of Interference is supposed to overlap effects of vanilla spells such as Patronize and Shelter. We'll show how to rewrite specific sections of mentioned spells to make their behavior compatible with Interference.
+In this chapter we'll learn how to create an Interference spell. In this chapter we'll introduce the new type of handler - Damage Deal handler. Also, we will introduce how to work with vanilla spells to prevent them from conflict with the custom spell. The Interference will protect a target from damage directly done with spells during its duration. The logic of Interference is supposed to overlap effects of vanilla spells such as Patronize and Shelter. We'll show how to rewrite specific sections of vanilla spells to ensure the mutual compatibility with the new spell.
 
 # Cheatsheet
 
