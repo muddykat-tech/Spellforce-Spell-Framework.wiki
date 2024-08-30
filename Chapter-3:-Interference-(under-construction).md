@@ -8,9 +8,15 @@ Alternating interfering vanilla spells.
 
 Implementing refresh handler
 
-Refactoring Shieldwall into single spell type
+Refactoring Shieldwall into a single spell
 
 # Before you start.
+
+* You should create a new Spell Type for the Interference spell in _GameData.cff_.
+* You should create at least one spell using the new Spell Type.
+* You should link the new spell to an existing scroll or create the new spell scroll for this.
+
+
 
 # Deal damage handler
 
@@ -27,4 +33,4 @@ FigureClearCheckSpellsBeforeCheckBattle(_this, spell_index, 0);
 
 # Implementing refresh handler
 
-# Refactoring Shieldwall into single spell type
+# Refactoring Shieldwall into a single spell
