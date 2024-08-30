@@ -35,7 +35,7 @@ You should create new spell matching the reserved Spell Type. It would use two p
 
 ## Initialization
 
-## Spell Effect handler
+## Spell effect
 
 ## Deal Damage handler
 
