@@ -35,7 +35,7 @@ You should create new spell matching the reserved Spell Type. It would use two p
 
 ## Initialization
 
-The mod initialization remains similar to how we did that in previous chapters. It's recommended to declare macros for vanilla spells which we're going to work with. The Spell Type values should be checked within _GameData.cff_. The Spell Job values can be obtained from internal API files [here (registry/sf_spelleffect_registry.cpp)] (https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/registry/sf_spelleffect_registry.cpp).
+The mod initialization remains similar to itself in the previous chapters. For this chapter we recommended declaring macros for vanilla spells which we're going to work with. The Spell Type values should be checked within _GameData.cff_. The Spell Job values can be obtained from internal API files [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/registry/sf_spelleffect_registry.cpp) (internal/registry/sf_spelleffect_registry.cpp).
 
 ```
 #define PATRONIZE_LINE 0x96 // 150
@@ -43,6 +43,31 @@ The mod initialization remains similar to how we did that in previous chapters. 
 #define PATRONIZE_JOB 0x6b // 107
 #define SHELTER_JOB 0x6f   // 111
 ```
+You should register the Spell Type, Spell Effect, Spell Refresh and Spell End handlers. Notice, that we will use the same Refresh handler for custom spell and for vanilla spells interfering with it.
+
+Also, we will use new type of handler: Deal Damage handler. Unlike other handlers, it's not called on spell cast. It will be triggered whenever the creature(s) which is affected with the custom spell is damaged. It gets the damage and allows us to modify it. Then we should return the modified damage, and the game engine will handle the new value as usual. The Deal Damage handler is declared in the following way:
+
+```registrationAPI->linkDealDamageHandler(interference_spell, &interference_deal_damage_handler, SpellDamagePhase::PRE);```
+
+There is a new argument SpellDamagePhase. This argument is a flag which determines at what moment the Deal Damage Handler will snap up the damage to a creature. The framework provides three possible phases. `PRE` means the initial damage before it was modified in any way. `default` stands for the damage after it was changed by other spells. `post` stands for the final damage value after it was changed by other spells, creature innate resistances and creature's armor.
+
+
+The Interference provides the similar effect as the Patronize and the Shelter spells from vanilla game. We have to prevent custom and vanilla effects from stacking. The Patronize and the Shelter blind towards the Interference effect by default. We can alternate them by replacing some of their handlers like the Spell Refresh handler. It's worth of noting that ideally it would be possible to alternate the spells by simply replacing their Refresh handlers. However, due to the bug in original code we can't do it that simple. We have to modify their Spell Effect handlers as well to make the custom Refresh handlers working.
+
+The Spellforce framework will trigger the replacements instead of original handlers whenever the triggering events occur. You don't have to replace other handlers like the Spell Type handler. They will continue to work as usual, we shouldn't touch them.
+
+
+```
+    SFSpell *patronize_spell = registrationAPI->registerSpell(PATRONIZE_LINE);
+    registrationAPI->linkEffectHandler(patronize_spell, PATRONIZE_JOB, &patronize_effect_handler);
+    registrationAPI->linkRefreshHandler(patronize_spell, &interference_patronize_shelter_refresh_handler);
+
+    SFSpell *shelter_spell = registrationAPI->registerSpell(SHELTER_LINE);
+    registrationAPI->linkEffectHandler(shelter_spell, SHELTER_JOB, &shelter_effect_handler);
+    registrationAPI->linkRefreshHandler(shelter_spell, &interference_patronize_shelter_refresh_handler);
+```
+
+
 
 ## Spell effect
 
