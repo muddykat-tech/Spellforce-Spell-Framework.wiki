@@ -88,6 +88,7 @@ The tick 0 will:
 * Refresh the spell (remove the previous instance of interference, effectively renewing the spell duration; remove the vanilla spells Patronize and Shelter).
 * Add visual effect on activation
 * Raise the flag `F_CHECK_SPELLS_BEFORE_JOB` to activate the Deal Damage handler for the figure affected with the spell.
+* Raise the flag `F_CHECK_SPELLS_BEFORE_BATTLE`
 * Disable the spell effect from being triggered until specified amount of time passes.
 
 The tick 1 will:
@@ -117,7 +118,14 @@ We should add the flag to the figure which would make it possible to trigger the
 _this->SF_CGdFigure->figures[source_index].flags |= F_CHECK_SPELLS_BEFORE_JOB;
 ```
 
-Let's also add visuals to the spell.
+We also should add the flag F_CHECK_SPELL_BEFORE_BATTLE to the spell for the optimization purposes. This flag is added to the spell itself instead of figure.
+
+```
+_this->active_spell_list[spell_index].flags |= 2;
+```
+
+
+Let's spawn the visual effect for the spell.
 
 ```
             SF_CGdTargetData relative_data;
