@@ -49,7 +49,7 @@ Also, we will use new type of handler: Deal Damage handler. Unlike other handler
 
 ```registrationAPI->linkDealDamageHandler(interference_spell, &interference_deal_damage_handler, SpellDamagePhase::PRE);```
 
-There is a new argument SpellDamagePhase. This argument is a flag which determines at what moment the Deal Damage Handler will snap up the damage to a creature. The framework provides three possible phases. `PRE` stands for the initial damage before it was modified in any way. `default` stands for the damage after it was changed by other spells. `post` stands for the final damage value after it was changed by other spells, creature innate resistances and creature's armor.
+There is a new argument SpellDamagePhase. This argument is a flag which determines at what moment the Deal Damage Handler will snap up the damage to a creature. The framework provides three possible phases. `PRE` stands for the initial damage before it was modified in any way. `default` stands for the damage after it was changed by other spells. `post` stands for the final damage value after it was changed by other spells, creature's innate resistances and creature's armor.
 
 
 The Interference provides the similar effect as the Patronize and the Shelter spells from vanilla game. We have to prevent custom and vanilla effects from stacking. The Patronize and the Shelter blind towards the Interference effect by default. We can alternate them by replacing some of their handlers like the Spell Refresh handler. It's worth of noting that ideally it would be possible to alternate the spells by simply replacing their Refresh handlers. However, due to the bug in original code we can't do it that simple. We have to modify their Spell Effect handlers as well to make the custom Refresh handlers working.
@@ -154,16 +154,51 @@ And then we end the spell with `setEffectDone()`.
 
 ## Deal Damage handler
 
-Damage handler will be able to get triggered only if you raise the flag CHECK SPELLS BEFORE JOB in Spell Effect handler. It can be done in the following way `_this->SF_CGdFigure->figures[source_index].flags |= F_CHECK_SPELLS_BEFORE_JOB;`
-
-You shouldn't forget turning this flag down when the effect ends (in tick 1 of Spell Effect handler) for the sake of optimization.
+The Deal Damage handler is triggered when a figure is damaged, provided this figure is currently under the effect of the spell linked to this handler and the creature has the flag CheckSpellsBeforeJob set to ***TRUE***.  The Deal Damage handler snaps up the damage and its parameters like source/type, allows us to modify it and then returns the new value to the game engine which applies it to the creature as usual. This handler is declared in the following way:
 
 ```
-FigureTryClearCheckSpellsBeforeJob2(_this, spell_index);
-FigureClearCheckSpellsBeforeCheckBattle(_this, spell_index, 0);
+uint16_t __thiscall interference_deal_damage_handler(SF_CGdFigureToolbox *_toolbox, uint16_t source, uint16_t target,
+                                                     uint16_t current_damage, uint16_t is_spell_damage, uint32_t is_ranged_damage, uint16_t spell_id)
+{
+return current_damage;
+}
 ```
+
+It gives us quite a lot parameters. The `*_toolbox` provides an address to the toolbox of a figure which got damaged. The `source` gives us the index of a figure or an object which damaged our figure. The `current_damage` returns the amount of damage taken during a specific phase (PRE, default, post). Quick reminder: 
+
+* `PRE` stands for the initial damage before it was modified in any way. 
+* `default` stands for the damage after it was changed by other spells. 
+* `post` stands for the final damage value after it was changed by other spells, creature innate resistances and creature's armor.
+
+Booleans 'is_spell_damage' and 'is_ranged_damage' show whether the damage was dealt in ranged combat, or with a spell. The `spell_id` returns as the spell ID of the spell which is linked with the Deal Damage handler. Notice that for some reasons it returns us the Spell ID instead of Spell Index as all other handlers do. The Spell ID corresponds to spell data number within _GameData.cff_. For example, following the order those chapters were written, the Spell ID for the Interference will be 3551.
+
+It's important to mention, that the Deal Damage handler must always return some value, otherwise the creature will get invulnerable to the damage for the spell duration (or damage goes overflow, which isn't what we want either). 
+
+The Interference should reduce only the damage coming from the spells. Let's check for this and if it's true, reduce the damage by a percentage stated within spell parameters. If the check didn't pass, let's just return the full damage. The full function will take this form:
+
+```
+uint16_t __thiscall interference_deal_damage_handler(SF_CGdFigureToolbox *_toolbox, uint16_t source, uint16_t target,
+                                                     uint16_t current_damage, uint16_t is_spell_damage, uint32_t is_ranged_damage, uint16_t spell_id)
+{
+
+    if (is_spell_damage)
+    {
+        SF_CGdResourceSpell spell_data;
+        spellAPI->getResourceSpellData(_toolbox->CGdResource, &spell_data, spell_id);
+        current_damage += -(uint16_t)((current_damage * spell_data.params[1]) / 100);
+        return current_damage;
+    }
+    return current_damage;
+}
+```
+
+If the damage comes from the spell, it will be reduced by a percentage loaded from spell parameters. 
+
+In all other cases (damage was ranged, or neither ranged, nor spell) the handler will return the full damage. The handler is ready. It's quite simple, but it can be expanded to anything your imagination might come with. You can check for inspiration examples of reverse-engineered vanilla Deal Damage handlers in API source code [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/handlers/sf_spelldamage_handlers.cpp).
 
 ## Implementing refresh handler
+
+The Interference spell shouldn't stack neither with itself, nor with the vanilla spells such as the Patronize or the Shelter. The Interference will cancel the effect of the latter two, and renew the its own duration (by clearing the previous instance of itself). Because we're planning to use the same handler for all three spells (the custom and the two of vanilla), the Refresh handler will be split into three separate scenarios corresponding to the each of spells which called the Refresh handler.
 
 ## Alternating vanilla spells
 
