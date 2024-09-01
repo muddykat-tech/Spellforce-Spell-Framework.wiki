@@ -70,7 +70,7 @@ The Spellforce framework will trigger the replacements instead of original handl
     registrationAPI->linkRefreshHandler(shelter_spell, &interference_patronize_shelter_refresh_handler);
 ```
 
-You also should declare the Spell Type handler for the Interference. There is nothing new in it: linking the spell with Spell Job, and initializing the starting tick.
+You also should declare the Spell Type handler for the Interference. There is nothing unusual in it. You should link the spell with Spell Job, and initialize the starting tick.
 
 ```
 void __thiscall interference_type_handler(SF_CGdSpell *_this, uint16_t spell_index)
