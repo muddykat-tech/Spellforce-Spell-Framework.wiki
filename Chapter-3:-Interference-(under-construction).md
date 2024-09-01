@@ -83,6 +83,7 @@ We are used that the spell logic is implemented within the Spell Effect handler.
 
 The tick 0 will:
 * Refresh the spell (remove the previous instance of interference, effectively renewing the spell duration; remove the vanilla spells Patronize and Shelter).
+* Add visual effect on activation
 * Raise the flag `F_CHECK_SPELLS_BEFORE_JOB` to activate the Deal Damage handler for the figure affected with the spell.
 * Disable the spell effect from being triggered until specified amount of time passes.
 
