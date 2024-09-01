@@ -91,6 +91,67 @@ The tick 1 will:
 * Clear flags over a figure affected with the spell for the sake of optimization.
 * Finish the spell and remove it from the list of the active spells.
 
+
+The tick counter can be initialized in a way like this:
+```
+    uint32_t current_tick = spellAPI->getXData(_this, spell_index, SPELL_TICK_COUNT_AUX);
+    spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
+```
+
+Within the tick 0 let's initiate the refresh. You remember that it's called with the function `checkCanApply()` which might return 1 or 0. For the Interference it will always return 1, because either the spell hasn't existed yet or would get removed as part of the Refresh handler.
+
+```
+    if (current_tick == 0)
+    // spell start
+    {
+        if (spellAPI->checkCanApply(_this, spell_index))
+        {
+```
+
+We should add the flag to the figure which would make it possible to trigger the Deal Damage handler when the figure is damaged.
+
+```
+_this->SF_CGdFigure->figures[source_index].flags |= F_CHECK_SPELLS_BEFORE_JOB;
+```
+
+Let's also add visuals to the spell.
+
+```
+            SF_CGdTargetData relative_data;
+            relative_data.position = {0, 0};
+            relative_data.entity_type = 1;
+            relative_data.entity_index = source_index;
+            uint32_t unused;
+
+            SF_Rectangle aux_data;
+            aux_data.partA = 0;
+            aux_data.partB = 0;
+
+            spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0x5, &aux_data);
+```
+
+Everything necessary is done. We should pull the spell duration from spell data struct.  After we did this, let's disable the spell for a certain amount of in-game ticks to prevent it from triggering until the spell duration passes. 
+
+```
+uint16_t ticks_interval = spell_data.params[0];
+_this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
+```
+
+The tick 1 will be even shorter than this:
+
+```
+    else
+    {
+        spellAPI->figTryClrCHkSPlBfrJob2(_this, spell_index);
+        spellAPI->figClrChkSplBfrChkBattle(_this, spell_index, 0);
+        spellAPI->setEffectDone(_this, spell_index, 0);
+    }
+```
+
+We clear flags from the figure. It will become invisible for specific type of checks as long as it's not affected with another spell which logic requires on those checks.
+
+And then we end the spell with `setEffectDone()`.
+
 ## Deal Damage handler
 
 Damage handler will be able to get triggered only if you raise the flag CHECK SPELLS BEFORE JOB in Spell Effect handler. It can be done in the following way `_this->SF_CGdFigure->figures[source_index].flags |= F_CHECK_SPELLS_BEFORE_JOB;`
