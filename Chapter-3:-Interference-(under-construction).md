@@ -35,6 +35,15 @@ You should create new spell matching the reserved Spell Type. It would use two p
 
 ## Initialization
 
+The mod initialization remains similar to how we did that in previous chapters. It's recommended to declare macros for vanilla spells which we're going to work with. The Spell Type values should be checked within _GameData.cff_. The Spell Job values can be obtained from internal API files [here (registry/sf_spelleffect_registry.cpp)] (https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/registry/sf_spelleffect_registry.cpp).
+
+```
+#define PATRONIZE_LINE 0x96 // 150
+#define SHELTER_LINE 0x9A   // 154
+#define PATRONIZE_JOB 0x6b // 107
+#define SHELTER_JOB 0x6f   // 111
+```
+
 ## Spell effect
 
 ## Deal Damage handler
@@ -60,7 +69,7 @@ FigureClearCheckSpellsBeforeCheckBattle(_this, spell_index, 0);
 
 ## BONUS: Refactoring the Shieldwall into a single spell
 
-You have noticed that the Patronize spell is an area spell, though it's implemented as a single spell instead of two interrelated spells. This is how most of vanilla AoE spells are made. It's less flexible than the implementation we used in the Chapter 2, but it provides virtually the same effect. We suggest to take a look into how the Shieldwall could be alternated to work on the basis of the single Spell Type. 
+You have noticed that the Patronize spell is an area spell, though it's implemented as a single spell instead of two interrelated spells. This is how most of vanilla AoE spells are made. This way of providing area buffs is less flexible than the implementation we used in the Chapter 2, but it provides virtually the same effect. We suggest to take a look into how the Shieldwall could be alternated to work on the basis of the single Spell Type. 
 
 This subsection is highly optional - feel free to skip it, if you feel that you understood the general idea behind that. However, it's important to mention that the Shieldwall refresh handler adheres to a bit more complicated logic than the Patronize one. The Shieldwall isn't refreshed when it's applied to the same target. It affects new untouched units in area instead of renewing the duration of the spell over and over the same units. Within this subsection we will explain how to transfer those nuances intact.
 
