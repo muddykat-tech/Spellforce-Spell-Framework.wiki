@@ -215,6 +215,14 @@ The Interference spell shouldn't stack neither with itself, nor with the vanilla
 
 In this chapter we'll show how to make the common handler for all three spells (the custom and the two of vanilla). The Refresh handler will be split into three separate scenarios corresponding to the each of spells, and only one will be called at a time. 
 
+The algorithm will be this:
+
+1. Check for presence of every of three spells over a target.
+2. Return **0** if there is any spell with higher importance than the spell we're casting currently.
+3. Remove all spells with lesser importance than the spell we're casting currently.
+4. Remove the previous instance of the spell we're casting currently, if there is any.
+5. Return **1** if the refresh check wasn't interrupted at the step 2.
+
 ## Alternating vanilla spells
 
 ### Remaking the Shelter
