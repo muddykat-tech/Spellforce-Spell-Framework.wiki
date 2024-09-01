@@ -52,11 +52,20 @@ FigureClearCheckSpellsBeforeCheckBattle(_this, spell_index, 0);
 
 ## Alternating vanilla spells
 
+### Remaking the Shelter
+
+### Remaking the Patronize
 
 
-## Refactoring Shieldwall into a single spell
 
-You should create new spell or adapt existing one to new logic. It must include all four parameters which were stored across different spells before: spell radius, figures amount, bonus modifier percentage, spell duration. The new spell data will look like this:
+## BONUS: Refactoring the Shieldwall into a single spell
+
+You have noticed that the Patronize spell is an area spell, though it's implemented as a single spell instead of two interrelated spells. This is how most of vanilla AoE spells are made. It's less flexible than the implementation we used in the Chapter 2, but it provides virtually the same effect. We suggest to take a look into how the Shieldwall could be alternated to work on the basis of the single Spell Type. 
+
+This subsection is highly optional - feel free to skip it, if you feel that you understood the general idea behind that. However, it's important to mention that the Shieldwall refresh handler adheres to a bit more complicated logic than the Patronize one. The Shieldwall isn't refreshed when it's applied to the same target. It affects new untouched units in area instead of renewing the duration of the spell over and over the same units. Within this subsection we will explain how to transfer those nuances intact.
+
+Before you begin the refactoring, you should create new spell or adapt existing one to have all parameters necessary. It must provide parameters which were stored across different spells before: spell radius, figures amount, bonus modifier percentage, spell duration. The new spell data will look like this:
 
 ![image](https://github.com/user-attachments/assets/a147eca3-fd01-42a7-9d92-e97802420b17)
 
+The source code of this implementation can be downloaded [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/shield_wall/shield_wall_bonus.cpp).
