@@ -18,6 +18,9 @@ Refactoring Shieldwall into a single spell
 
 # Before you start.
 
+The Interference is a defensive spell. It reduces the damage coming from other spells by a percentage. It lasts for duration specified in spell parameters. It can be refreshed with recast (the old instance will be cleared, and the new will remain). Because the Interference provides the powerful defensive effect, it will be incompatible with the Patronize and the Shelter vanilla spells which provide bonus to the target's resistances. The Interference will clear any instances of the Patronize or the Shelter when it's casted.
+
+We will change the refresh behavior of the Patronize and the Shelter spells as well. The Patronize will refresh itself on recast, and will get cancelled with other two spells. The Shelter will refresh itself, and clear any instances of the Patronize on the target. In its turn, it will get cancelled by the Interference when it's casted.
 
 * You should create a new Spell Type for the Interference spell in _GameData.cff_.
 * You should create at least one spell using the new Spell Type.
