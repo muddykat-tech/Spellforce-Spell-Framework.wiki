@@ -95,7 +95,7 @@ The tick 1 will:
 * Clear flags over a figure affected with the spell for the sake of optimization.
 * Finish the spell and remove it from the list of the active spells.
 
-
+### The tick 0
 The tick counter can be initialized in a way like this:
 ```
     uint32_t current_tick = spellAPI->getXData(_this, spell_index, SPELL_TICK_COUNT_AUX);
@@ -148,6 +148,7 @@ uint16_t ticks_interval = spell_data.params[0];
 _this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
 ```
 
+### The tick 1
 The tick 1 will be even shorter than this:
 
 ```
