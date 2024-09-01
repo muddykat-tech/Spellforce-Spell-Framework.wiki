@@ -217,11 +217,12 @@ In this chapter we'll show how to make the common handler for all three spells (
 
 The algorithm will be this:
 
+0. Find out which spell triggered the refresh handler (presumed we're using the single handler for all three spells).
 1. Check for presence of every of three spells over a target.
-2. Return **0** if there is any spell with higher importance than the spell we're casting currently.
-3. Remove all spells with lesser importance than the spell we're casting currently.
-4. Remove the previous instance of the spell we're casting currently, if there is any.
-5. Return **1** if the refresh check wasn't interrupted at the step 2.
+1. 1. Return 0 if there is any spell with higher importance than the spell we're casting currently.
+1. 2. Remove all spells with lesser importance than the spell we're casting currently.
+1. 3. If check shows there is already an instance of the same spell, remove it.
+2. Return 1, (would happen only if the refresh check wasn't interrupted above).
 
 ## Alternating vanilla spells
 
