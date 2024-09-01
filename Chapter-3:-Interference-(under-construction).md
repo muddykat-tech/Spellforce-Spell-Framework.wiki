@@ -58,4 +58,5 @@ FigureClearCheckSpellsBeforeCheckBattle(_this, spell_index, 0);
 
 You should create new spell or adapt existing one to new logic. It must include all four parameters which were stored across different spells before: spell radius, figures amount, bonus modifier percentage, spell duration. The new spell data will look like this:
 
-![image](https://github.com/user-attachments/assets/15f294ff-4aac-4c61-89a4-df51c873210b)
+![image](https://github.com/user-attachments/assets/a147eca3-fd01-42a7-9d92-e97802420b17)
+
