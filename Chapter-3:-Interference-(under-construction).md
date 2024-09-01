@@ -67,9 +67,28 @@ The Spellforce framework will trigger the replacements instead of original handl
     registrationAPI->linkRefreshHandler(shelter_spell, &interference_patronize_shelter_refresh_handler);
 ```
 
+You also should declare the Spell Type handler for the Interference. There is nothing new in it: linking the spell with Spell Job, and initializing the starting tick.
 
+```
+void __thiscall interference_type_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    _this->active_spell_list[spell_index].spell_job = INTERFERENCE_JOB;
+    spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
+}
+```
 
 ## Spell effect
+
+We are used that the spell logic is implemented within the Spell Effect handler. However, it's going to be other way for the Interference. We will implement only spell duration timer within the Spell Effect handler (usual current_tick 0 -> current_tick 1 switcher).
+
+The tick 0 will:
+* Refresh the spell (remove the previous instance of interference, effectively renewing the spell duration; remove the vanilla spells Patronize and Shelter).
+* Raise the flag `F_CHECK_SPELLS_BEFORE_JOB` to activate the Deal Damage handler for the figure affected with the spell.
+* Disable the spell effect from being triggered until specified amount of time passes.
+
+The tick 1 will:
+* Clear flags over a figure affected with the spell for the sake of optimization.
+* Finish the spell and remove it from the list of the active spells.
 
 ## Deal Damage handler
 
