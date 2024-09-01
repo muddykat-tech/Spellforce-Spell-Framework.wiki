@@ -198,7 +198,9 @@ In all other cases (damage was ranged, or neither ranged, nor spell) the handler
 
 ## Implementing refresh handler
 
-The Interference spell shouldn't stack neither with itself, nor with the vanilla spells such as the Patronize or the Shelter. The Interference will cancel the effect of the latter two, and renew the its own duration (by clearing the previous instance of itself). Because we're planning to use the same handler for all three spells (the custom and the two of vanilla), the Refresh handler will be split into three separate scenarios corresponding to the each of spells which called the Refresh handler.
+The Interference spell shouldn't stack neither with itself, nor with the vanilla spells such as the Patronize or the Shelter. The Interference will cancel the effect of the latter two, and renew the its own duration (by clearing the previous instance of itself). It's possible to implement this behavior in different ways: with using the same handler for all three spells, or making the individual handlers for each of the spells.
+
+In this chapter we'll show how to make the common handler for all three spells (the custom and the two of vanilla). The Refresh handler will be split into three separate scenarios corresponding to the each of spells, and only one will be called at a time. 
 
 ## Alternating vanilla spells
 
