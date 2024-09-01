@@ -194,7 +194,9 @@ uint16_t __thiscall interference_deal_damage_handler(SF_CGdFigureToolbox *_toolb
 
 If the damage comes from the spell, it will be reduced by a percentage loaded from spell parameters. 
 
-In all other cases (damage was ranged, or neither ranged, nor spell) the handler will return the full damage. The handler is ready. It's quite simple, but it can be expanded to anything your imagination might come with. You can check for inspiration examples of reverse-engineered vanilla Deal Damage handlers in API source code [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/handlers/sf_spelldamage_handlers.cpp).
+In all other cases (damage was ranged, or neither ranged, nor spell) the handler will return the full damage. 
+
+Since that moment, the handler is ready. It's quite simple, but it can be expanded to anything your imagination might come with. You can check for inspiration examples of reverse-engineered vanilla Deal Damage handlers in API source code [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/handlers/sf_spelldamage_handlers.cpp).
 
 ## Implementing refresh handler
 
