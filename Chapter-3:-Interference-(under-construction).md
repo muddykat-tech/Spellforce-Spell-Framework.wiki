@@ -46,7 +46,7 @@ The mod initialization remains similar to itself in the previous chapters. For t
 #define PATRONIZE_JOB 0x6b // 107
 #define SHELTER_JOB 0x6f   // 111
 ```
-You should register the Spell Type, Spell Effect, Spell Refresh and Spell End handlers. Notice, that we will use the same Refresh handler for custom spell and for vanilla spells interfering with it.
+You should register the Spell Type, Spell Effect, Spell Refresh and Spell End handlers. Notice, that we will use the same refresh handler for custom spell and for vanilla spells interfering with it.
 
 Also, we will use new type of handler: Deal Damage handler. Unlike other handlers, it's not called on spell cast. It will be triggered whenever the creature(s) which is affected with the custom spell is damaged. It gets the damage and allows us to modify it. Then we should return the modified damage, and the game engine will handle the new value as usual. The Deal Damage handler is declared in the following way:
 
@@ -55,7 +55,7 @@ Also, we will use new type of handler: Deal Damage handler. Unlike other handler
 There is a new argument SpellDamagePhase. This argument is a flag which determines at what moment the Deal Damage Handler will snap up the damage to a creature. The framework provides three possible phases. `PRE` stands for the initial damage before it was modified in any way. `default` stands for the damage after it was changed by other spells. `post` stands for the final damage value after it was changed by other spells, creature's innate resistances and creature's armor.
 
 
-The Interference provides the similar effect as the Patronize and the Shelter spells from vanilla game. We have to prevent custom and vanilla effects from stacking. The Patronize and the Shelter blind towards the Interference effect by default. We can alternate them by replacing some of their handlers like the Spell Refresh handler. It's worth of noting that ideally it would be possible to alternate the spells by simply replacing their Refresh handlers. However, due to the bug in original code we can't do it that simple. We have to modify their Spell Effect handlers as well to make the custom Refresh handlers working.
+The Interference provides the similar effect as the Patronize and the Shelter spells from vanilla game. We have to prevent custom and vanilla effects from stacking. The Patronize and the Shelter blind towards the Interference effect by default. We can alternate them by replacing some of their handlers like the Spell Refresh handler. It's worth of noting that ideally it would be possible to alternate the spells by simply replacing their refresh handlers. However, due to the bug in original code we can't do it that simple. We have to modify their Spell Effect handlers as well to make the custom refresh handlers working.
 
 The Spellforce framework will trigger the replacements instead of original handlers whenever the triggering events occur. You don't have to replace other handlers like the Spell Type handler. They will continue to work as usual, we shouldn't touch them.
 
@@ -102,7 +102,7 @@ The tick counter can be initialized in a way like this:
     spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
 ```
 
-Within the tick 0 let's initiate the refresh. You remember that it's called with the function `checkCanApply()` which might return 1 or 0. For the Interference it will always return 1, because either the spell hasn't existed yet or would get removed as part of the Refresh handler.
+Within the tick 0 let's initiate the refresh. You remember that it's called with the function `checkCanApply()` which might return 1 or 0. For the Interference it will always return 1, because either the spell hasn't existed yet or would get removed as part of the refresh handler.
 
 ```
     if (current_tick == 0)
@@ -147,6 +147,7 @@ Everything necessary is done. We should pull the spell duration from spell data 
 uint16_t ticks_interval = spell_data.params[0];
 _this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
 ```
+
 
 ### The tick 1
 The tick 1 will be even shorter than this:
@@ -214,7 +215,7 @@ Since that moment, the handler is ready. It's quite simple, but it can be expand
 
 The Interference spell shouldn't stack neither with itself, nor with the vanilla spells such as the Patronize or the Shelter. The Interference will cancel the effect of the latter two, and renew the its own duration (by clearing the previous instance of itself). It's possible to implement this behavior in different ways: with using the same handler for all three spells, or making the individual handlers for each of the spells.
 
-In this chapter we'll show how to make the common handler for all three spells (the custom and the two of vanilla). The Refresh handler will be split into three separate scenarios corresponding to the each of spells, and only one will be called at a time. 
+In this chapter we'll show how to make the common handler for all three spells (the custom and the two of vanilla). The refresh handler will be split into three separate scenarios corresponding to the each of spells, and only one will be called at a time. 
 
 The main algorithm will be this:
 
@@ -225,9 +226,58 @@ The main algorithm will be this:
 4. If check shows there is already an instance of the same spell, remove it.
 5. Return 1 (would happen only if the refresh check wasn't interrupted above).
 
+
+First of all, we should make a check to find out which spell we're casting currently.
+
+```
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+
+    uint8_t scenario = 0;
+
+    if (spell->spell_job == INTERFERENCE_JOB)
+        scenario = 1;
+
+    if (spell->spell_job == PATRONIZE_JOB)
+        scenario = 2;
+
+    if (spell->spell_job == SHELTER_JOB)
+        scenario = 3;
+```
+
+We know which spell we're currently working with. We suggest to start implementing the refresh handler backwards, because the Shelter spell provides the best showcase. The Shelter is blocked with the Interference, but it removes the Patronize, and it refreshes itself.
+
+```
+if (scenario == 1) // THE INTERFERENCE
+{
+// do something
+}
+// do something
+else if (scenario == 3) // THE SHELTER
+{
+}
+```
+
+
+
 ## Alternating vanilla spells
 
 ### Remaking the Shelter
+
+Also, if 'checkCanApply' returned false, we should stop the spell. Of course, it would automatically end during the next game tick (because if the refresh check returned false, we didn't prolong the spell living time with `to_do_count`), but let's keep it tidy.
+
+```
+    if (current_tick == 0)
+    // spell start
+    {
+        if (spellAPI->checkCanApply(_this, spell_index))
+          {
+            // tick 0 implementation
+          }
+        else
+          {
+          }
+
+```
 
 ### Remaking the Patronize
 
