@@ -263,10 +263,63 @@ else if (scenario == 3)
 {
         if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, INTERFERENCE_LINE))
         {
-            return 0; // we interrupt the handler
+            return 0;
         }
-}
 ```
+
+If there is the Interference spell already, we return false to `checkCanApply` and immediately interrupt the handler. There is nothing we need to get from it anymore.
+
+```
+
+Let's move on to the Patronize spell.
+
+```
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, PATRONIZE_LINE))
+        {
+            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, spell->target.entity_index, PATRONIZE_LINE, 0);
+            ClearPatronizeInArea(_this, pruned_spell_index);
+            }
+        }
+```
+We don't return anything after we registered the Patronize, because this spell doesn't interrupt the Shelter, and we haven't checked for all three spells yet.
+
+Finally, we have to refresh the Shelter itself if there are two instances of it. The Shelter makes interesting case, because it was applied to a target on cast even before it triggered the refresh handler. It means that the function `hasSpellOnit` called for the Shelter will always return true, even if there is only one instance of the Shelter. In such case we don't have to to remove the Shelter from a target, of course. 
+
+```
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, SHELTER_LINE))
+        {
+```
+
+Let's make an additional check to compare spell indexes of the spell which triggered the refresh handler and of the spell which we access get with `toolboxAPI->getSpellIndexOfType`.
+
+```
+            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, SHELTER_LINE, spell_index);
+```
+
+Please, note, that this function ignores the spell with the same index as the number passed for the last argument. If there is no another Shelter active over the target, this function will return 0. 
+
+If we want this function to make no exceptions, we should pass 0 to the last argument. `getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, SHELTER_LINE, 0)`.
+
+If indexes match, we should do nothing. However, if the function returned another spell index than we currently know, we should end that spell.
+
+```
+            if (spell_index != pruned_spell_index)
+            {
+                spellAPI->removeDLLNode(_this, pruned_spell_index);
+                spellAPI->setEffectDone(_this, pruned_spell_index, 0);
+            }
+        }
+```
+
+Since we've made checks for all three spells, and the Shelter wasn't interrupted with anything, let's return 1 for `checkCanApply`.
+
+```
+        return 1;
+    }
+```
+
+The refresh block for Shelter is complete.
+
 
 
 
