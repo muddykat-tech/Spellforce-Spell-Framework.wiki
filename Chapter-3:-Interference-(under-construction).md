@@ -244,7 +244,7 @@ First of all, we should make a check to find out which spell we're casting curre
         scenario = 3;
 ```
 
-We know which spell we're currently working with. We suggest to start implementing the refresh handler backwards, because the Shelter spell provides the best showcase. The Shelter is blocked with the Interference, but it removes the Patronize, and it refreshes itself.
+We know which spell we're currently working with. We'll show how to implement the refresh handler backwards. We'll do it in this way, because the Shelter spell provides the best showcase. It is blocked with the Interference, but it removes the Patronize, and it refreshes itself.
 
 ```
 if (scenario == 1) // THE INTERFERENCE
@@ -254,6 +254,17 @@ if (scenario == 1) // THE INTERFERENCE
 // do something
 else if (scenario == 3) // THE SHELTER
 {
+}
+```
+It makes the most sense to begin with checking for the Interference, because if there is the Interference over the target, it will interrupt the Shelter from being applied immediately, and we won't need to continue checking for other spells.
+
+```
+else if (scenario == 3)
+{
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, INTERFERENCE_LINE))
+        {
+            return 0; // we interrupt the handler
+        }
 }
 ```
 
