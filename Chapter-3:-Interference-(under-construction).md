@@ -267,9 +267,7 @@ else if (scenario == 3)
         }
 ```
 
-If there is the Interference spell already, we return false to `checkCanApply` and immediately interrupt the handler. There is nothing we need to get from it anymore.
-
-```
+If there is the Interference spell already, we return false to `checkCanApply` and immediately interrupt the handler. There is nothing we need to check for anymore.
 
 Let's move on to the Patronize spell.
 
