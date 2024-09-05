@@ -243,10 +243,13 @@ First of all, we should make a check to find out which spell we're casting curre
     if (spell->spell_job == SHELTER_JOB)
         scenario = 3;
 ```
+### Interference
 
-### Shelter refresh
+### Patronize
 
-We know which spell we're currently working with. We'll show how to implement the refresh handler backwards. We'll do it in this way, because the Shelter spell provides the best showcase. It is blocked with the Interference, but it removes the Patronize, and it refreshes itself.
+### Shelter
+
+Let's implement the latest of the handlers. The Shelter is going to be blocked with the Interference, but it's going to remove the Patronize, and it's going to refresh itself. This block will utilize all types of checks we used above.
 
 ```
 if (scenario == 1) // THE INTERFERENCE
