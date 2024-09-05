@@ -244,6 +244,8 @@ First of all, we should make a check to find out which spell we're casting curre
         scenario = 3;
 ```
 
+### Shelter refresh
+
 We know which spell we're currently working with. We'll show how to implement the refresh handler backwards. We'll do it in this way, because the Shelter spell provides the best showcase. It is blocked with the Interference, but it removes the Patronize, and it refreshes itself.
 
 ```
