@@ -281,7 +281,6 @@ Let's move on to the Patronize spell.
         {
             uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, spell->target.entity_index, PATRONIZE_LINE, 0);
             ClearPatronizeInArea(_this, pruned_spell_index);
-            }
         }
 ```
 We don't return anything after we registered the Patronize, because this spell doesn't interrupt the Shelter, and we haven't checked for all three spells yet.
