@@ -257,9 +257,10 @@ The Interference will refresh itself (remove the old instance to let the new exi
 ```
 
 
-Let's check for the Patronize. Because it's an AoE spell, we'll use additional function to terminate it over a source and over other targets. We will describe this function below. It will have `setEffectDone` and `removeDLLNode` encapsulated into it, so we can omit them here.
+Let's check for the Patronize. Because it's an AoE spell, it requires a few additional checks to remove it from all affected targets - it's better to roll them up into a function. We will describe this function in another section below. This function will have `setEffectDone` and `removeDLLNode` encapsulated within it, so we can omit them here.
+
 ```
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, PATRONIZE_LINE))
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, PATRONIZE_LINE))
         {
             uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, spell->target.entity_index, PATRONIZE_LINE, 0);
             ClearPatronizeInArea(_this, pruned_spell_index);
