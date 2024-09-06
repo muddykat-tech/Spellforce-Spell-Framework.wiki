@@ -37,9 +37,11 @@ Refactoring Shieldwall into a single spell
 
 # Before you start.
 
-The Interference is a defensive spell. It reduces the damage coming from other spells by a percentage. It lasts for duration specified in spell parameters. It can be refreshed with recast (the old instance will be cleared, and the new will remain). Because the Interference provides the powerful defensive effect, it will be incompatible with the Patronize and the Shelter vanilla spells which provide bonus to the target's resistances. The Interference will clear any instances of the Patronize or the Shelter when it's casted.
+The Interference is a protective spell. It reduces the damage coming from other spells by a percentage. It lasts for certain duration which we specify within spell parameters. The Interference can be refreshed with recast (we renew the duration with removing the previous instance of a spell). Because the Interference provides the powerful defensive effect, it will be incompatible with the Patronize and the Shelter vanilla spells which provide bonus to the target's resistance to spells. When the Interference is casted, it removes any instances of the Patronize or the Shelter.
 
 We will change the refresh behavior of the Patronize and the Shelter spells as well. The Patronize will refresh itself on recast, and will get cancelled with other two spells. The Shelter will refresh itself, and clear any instances of the Patronize on the target. In its turn, it will get cancelled by the Interference when it's casted.
+
+Before you start working on your code, we recommend that you complete the following steps:
 
 * You should create a new Spell Type for the Interference spell in _GameData.cff_.
 * You should create at least one spell using the new Spell Type.
@@ -57,7 +59,7 @@ You should create new spell matching the reserved Spell Type. It would use two p
 
 ## Initialization
 
-The mod initialization remains similar to itself in the previous chapters. For this chapter we recommended declaring macros for vanilla spells which we're going to work with. The Spell Type values should be checked within _GameData.cff_. The Spell Job values can be obtained from internal API files [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/registry/sf_spelleffect_registry.cpp) (internal/registry/sf_spelleffect_registry.cpp).
+The mod initialization remains similar to how it was done in the previous chapters. For this chapter we recommended declaring macros for vanilla spells which we're going to work with. The Spell Type values should be checked within _GameData.cff_. The Spell Job values can be obtained from internal API files [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/registry/sf_spelleffect_registry.cpp) (internal/registry/sf_spelleffect_registry.cpp).
 
 ```
 #define PATRONIZE_LINE 0x96 // 150
