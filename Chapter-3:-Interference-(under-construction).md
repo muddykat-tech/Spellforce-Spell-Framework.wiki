@@ -2,23 +2,22 @@ In this chapter we'll learn how to create an Interference spell. The Interferenc
 
 # Cheatsheet
 
-1. Before you start
-
+**1. Before you start**
 * You should create a new Spell Type for the Interference spell in _GameData.cff_.
 * You should create at least one spell using the new Spell Type.
 * You should link the new spell to an existing scroll or create the new spell scroll for this.
 
-2. Deal damage handler
+**2. Deal damage handler**
 * Reduce damage for all occurrences with is_spell_damage being true.
 * Return the full damage for all other cases.
 
-3. Implementing refresh handler
+**3. Implementing refresh handler**
 * Check for all three spells over a target.
 * Make the handler return false, if at least one of spells present blocks the spell triggering the refresh handler.
 * Remove all other spells, except for the spell triggering the refresh handler.
 * Make the handler return true.
 
-Alternating vanilla spells
+**4. Alternating vanilla spells**
 * Rewrite spell duration logic for the Shelter.
 * Trigger the refresh handler within the tick 0.
 
@@ -29,13 +28,13 @@ Alternating vanilla spells
 * Extend the same spell with addSpellToFigure to valid targets.
 * Make a function to remove spell from all affected targets on its expiration.
 
-Refactoring Shieldwall into a single spell
+**5. Refactoring the Shieldwall into a single spell**
 * Create spell duration logic for the Shieldwall group.
 * Change the refresh handler to check for the single Spell Type.
 * Extend the same spell with addSpellToFigure to valid targets instead of adding a new spell to them.
 * Make a function to remove spell from all affected targets on its expiration.
 
-# Before you start.
+# Before you start
 
 The Interference is a protective spell. It reduces the damage coming from other spells by a percentage. It lasts for certain duration which we specify within spell parameters. The Interference can be refreshed with recast (we renew the duration with removing the previous instance of a spell). Because the Interference provides the powerful defensive effect, it will be incompatible with the Patronize and the Shelter vanilla spells which provide bonus to the target's resistance to spells. When the Interference is casted, it removes any instances of the Patronize or the Shelter.
 
