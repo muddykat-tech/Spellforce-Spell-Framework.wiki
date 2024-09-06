@@ -308,6 +308,7 @@ All checks are done. We removed all other spells. We cleared the previous instan
 
 ```
 return 1;
+}
 ```
 
 ### Patronize
@@ -317,6 +318,8 @@ The Patronize introduces a new option. The Interference couldn't be blocked by a
 First let's check for the false cases. Please note, that because the Patronize is AoE spell, and is checked individually for the spellcaster and for the targets around, we use target index instead of source index. We assign the target.entity_index within the Patronize effect handler according to what an iterator provides us with.
 
 ```
+else if (scenario == 2)
+
         if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, INTERFERENCE_LINE))
         {
             return 0;
@@ -370,23 +373,14 @@ It's important to note, that the `removeSpellFromList` function doesn't terminat
 If the refresh handler wasn't interrupted to two checks above, let's signalize to `checkCanApply` that the spell can be applied to the target. 
 ```
 return 1;
+}
 ```
 We should do this in both cases: the target wasn't affected with any spell, or we successfully removed the previous instance of the Patronize from the target either.
 
 ### Shelter
 
-Let's implement the latest of the handlers. The Shelter is going to be blocked with the Interference, but it's going to remove the Patronize, and it's going to refresh itself. This block will utilize all types of checks we used above.
+Let's implement the latest of the handlers. The Shelter is going to be a mix of what we've done for the Interference and the Patronize refresh checks. The Shelter is supposed to be blocked with the Interference. In its turn it will remove the Patronize and the previous instance of itself.
 
-```
-if (scenario == 1) // THE INTERFERENCE
-{
-// do something
-}
-// do something
-else if (scenario == 3) // THE SHELTER
-{
-}
-```
 It makes the most sense to begin with checking for the Interference, because if there is the Interference over the target, it will interrupt the Shelter from being applied immediately, and we won't need to continue checking for other spells.
 
 ```
@@ -397,61 +391,54 @@ else if (scenario == 3)
             return 0;
         }
 ```
-
-If there is the Interference spell already, we return false to `checkCanApply` and immediately interrupt the handler. There is nothing we need to check for anymore.
-
-Let's move on to the Patronize spell.
-
+If there is the Patronize affecting the target, let's remove it from the spellcaster and from all targets affected with this instance of Patronize. 
 ```
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, PATRONIZE_LINE))
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, PATRONIZE_LINE))
         {
-            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, spell->target.entity_index, PATRONIZE_LINE, 0);
+            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, PATRONIZE_LINE, 0);
             ClearPatronizeInArea(_this, pruned_spell_index);
         }
 ```
-We don't return anything after we registered the Patronize, because this spell doesn't interrupt the Shelter, and we haven't checked for all three spells yet.
 
-Finally, we have to refresh the Shelter itself if there are two instances of it. The Shelter makes interesting case, because it was applied to a target on cast even before it triggered the refresh handler. It means that the function `hasSpellOnit` called for the Shelter will always return true, even if there is only one instance of the Shelter. In such case we don't have to to remove the Shelter from a target, of course. 
+As a homework, you could try to implement the check which will find out whether the Patronize over the target is the primary or the secondary. We should terminate only primary spells with `ClearPatronizeInArea`. The secondary effects should be detached with the `removeSpellFromList` function.
+
+To make this check, you'll need to access `&_this->active_spell_list` with another variable than spell_index. This check can be extended to the Interference as well, to the part which removes the Patronize from the target.
+
+Finally, we have to check for whether there are more than one instance of the Shelter, and if that's true, remove the old instance. It's done in the same way we did it to the Interference and to the Patronize.
 
 ```
         if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, SHELTER_LINE))
+```
+
+We check for the spell.
+
+```
         {
-```
-
-Let's make an additional check to compare spell indexes of the spell which triggered the refresh handler and of the spell which we access get with `toolboxAPI->getSpellIndexOfType`.
-
-```
             uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, SHELTER_LINE, spell_index);
 ```
-
-Please, note, that this function ignores the spell with the same index as the number passed for the last argument. If there is no another Shelter active over the target, this function will return 0. 
-
-If we want this function to make no exceptions, we should pass 0 to the last argument. `getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, SHELTER_LINE, 0)`.
-
-If indexes match, we should do nothing. However, if the function returned another spell index than we currently know, we should end that spell.
+We get the index of the Shelter, telling the method to ignore the spell which triggered the refresh handler. If the method returns value other than 0, it means there are more than one instance of the Shelter. 
 
 ```
-            if (spell_index != pruned_spell_index)
-            {
-                spellAPI->removeDLLNode(_this, pruned_spell_index);
-                spellAPI->setEffectDone(_this, pruned_spell_index, 0);
-            }
-        }
+            if (spell_index != pruned_spell_index && pruned_spell_index != 0)
+```
+If conditions are met, we remove the previous instance using the index which we got with the `getSpellIndexofType` function.
+                {
+                    spellAPI->removeDLLNode(_this, pruned_spell_index);
+                    spellAPI->setEffectDone(_this, pruned_spell_index, 0);
+                }
 ```
 
-Since we've made checks for all three spells, and the Shelter wasn't interrupted with anything, let's return 1 for `checkCanApply`.
+
+Since we've made checks for all three spells, and the Shelter wasn't interrupted with anything, let's return true for `checkCanApply`.
 
 ```
         return 1;
     }
 ```
 
-The refresh block for Shelter is complete.
-
-
-
-
 ## Alternating vanilla spells
+
+Sadly, it's not enough to rewrite the refresh handlers for the vanilla spells. As it stands for now, due to a bug in the vanilla code, the custom refresh handlers won't be automatically hooked on. We have to manually trigger them within the Spell Effect handlers. It means we also have to rewrite the default Spell Effect handlers for the Patronize and the Shelter.
 
 ### Remaking the Shelter
 
