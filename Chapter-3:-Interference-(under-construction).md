@@ -245,7 +245,7 @@ First of all, we should make a check to find out which spell we're casting curre
 ```
 ### Interference
 
-The Interference will refresh itself (remove the old instance to let the new exist, effectively renewing the spell duration). The Interference will remove all other spells, either the Shelter of the Patronize.
+The Interference will refresh itself (remove the old instance to let the new exist, effectively renewing the spell duration). The Interference will remove all other spells, either the Shelter or the Patronize.
 
 Let's check for whether a target is affected with the Shelter. We will do it with `hasSpellOnIt` function of figure toolbox functions group. This function returns the result as boolean value. This function requires the Spell Type ID to identify a spell. Luckily, we declared the Spell Type ID in macros above.
 
