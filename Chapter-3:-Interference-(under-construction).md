@@ -245,6 +245,23 @@ First of all, we should make a check to find out which spell we're casting curre
 ```
 ### Interference
 
+The Interference will refresh itself (remove the old instance to let the new exist, effectively renewing the spell duration). The Interference will remove all other spells, either the Shelter of the Patronize.
+
+```
+    if (scenario == 1)
+    {
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, INTERFERENCE_LINE))
+        {
+            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, INTERFERENCE_LINE, spell_index);
+            if (spell_index != pruned_spell_index)
+            {
+                spellAPI->removeDLLNode(_this, pruned_spell_index);
+                spellAPI->setEffectDone(_this, pruned_spell_index, 0);
+                logger->logInfo("INTERFERENCE WAS REFRESHED");
+            }
+        }
+```
+
 ### Patronize
 
 ### Shelter
