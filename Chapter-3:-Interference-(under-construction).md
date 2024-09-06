@@ -437,11 +437,15 @@ Since we've made checks for all three spells, and the Shelter wasn't interrupted
     }
 ```
 
+The refresh header is complete. 
+
 ## Alternating vanilla spells
 
-Sadly, it's not enough to rewrite the refresh handlers for the vanilla spells. As it stands for now, due to a bug in the vanilla code, the custom refresh handlers won't be automatically hooked on. We have to manually trigger them within the Spell Effect handlers. It means we also have to rewrite the default Spell Effect handlers for the Patronize and the Shelter.
+Sadly, it's not enough to rewrite the refresh handlers for the vanilla spells. As it stands for now, due to a bug in the vanilla code, the custom refresh handlers won't be called automatically when the vanilla spells are casted. We have to manually trigger them within the Spell Effect handlers. It means we also have to rewrite the default Spell Effect handlers for the Patronize and the Shelter.
 
 ### Remaking the Shelter
+
+We have to remake the Spell Effect from the scratch. There are good news for us: the Shelter is automatically taken in account for resistances calculation. We don't need to rewrite any other blocks of code. However, we'll have to implement the usual stuff like visual effects, spell duration and resolving the refresh handler situations.
 
 Also, if 'checkCanApply' returned false, we should stop the spell. Of course, it would automatically end during the next game tick (because if the refresh check returned false, we didn't prolong the spell living time with `to_do_count`), but let's keep it tidy.
 
@@ -461,6 +465,7 @@ Also, if 'checkCanApply' returned false, we should stop the spell. Of course, it
 
 ### Remaking the Patronize
 
+In comparison to the Shelter, it will be considerably more difficult to rewrite the Patronize, because the latter is an AoE spell. It gets even worse, because the Patronize is implemented with a single Spell Type unlike the Shieldwall AoE which we made during the previous chapter.
 
 
 ## BONUS: Refactoring the Shieldwall into a single spell
