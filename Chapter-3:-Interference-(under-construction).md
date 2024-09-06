@@ -248,6 +248,25 @@ First of all, we should make a check to find out which spell we're casting curre
 The Interference will refresh itself (remove the old instance to let the new exist, effectively renewing the spell duration). The Interference will remove all other spells, either the Shelter of the Patronize.
 
 ```
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, SHELTER_LINE))
+        {
+            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, SHELTER_LINE, 0);
+            spellAPI->removeDLLNode(_this, pruned_spell_index);
+            spellAPI->setEffectDone(_this, pruned_spell_index, 0);
+        }
+```
+
+
+Let's check for the Patronize. Because it's an AoE spell, we'll use additional function to terminate it over a source and over other targets. We will describe this function below. It will have `setEffectDone` and `removeDLLNode` encapsulated into it, so we can omit them here.
+```
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, PATRONIZE_LINE))
+        {
+            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, spell->target.entity_index, PATRONIZE_LINE, 0);
+            ClearPatronizeInArea(_this, pruned_spell_index);
+        }
+```
+
+```
     if (scenario == 1)
     {
         if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, INTERFERENCE_LINE))
