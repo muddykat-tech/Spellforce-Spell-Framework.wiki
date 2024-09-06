@@ -465,7 +465,7 @@ Also, if 'checkCanApply' returned false, we should stop the spell. Of course, it
 
 ### Remaking the Patronize
 
-In comparison to the Shelter, it will be considerably more difficult to rewrite the Patronize, because the latter is an AoE spell. It gets even worse, because the Patronize is implemented with a single Spell Type unlike the Shieldwall AoE which we made during the previous chapter.
+In comparison to the Shelter, it will be considerably more difficult to emulate Patronize, because it is an AoE spell. It gets even worse, because unlike the Shieldwall AoE which we made during the previous chapter, the Patronize must be implemented with a single Spell Type as, it was made in vanilla.  
 
 
 ## BONUS: Refactoring the Shieldwall into a single spell
