@@ -367,11 +367,11 @@ If we're going to refresh the Patronize over another target than the spellcaster
 
 It's important to note, that the `removeSpellFromList` function doesn't terminate the spell overall. It only removes it from the list of the spells affecting the target. It will be explained how to use this function in more details below.
 
-If the refresh handler wasn't interrupted to two checks above, let's signalize to `checkCanApply` that the spell can be applied to the target. We should do this in both cases: the target wasn't affected with any spell, or we successfully removed the previous instance of the Patronize from the target.
-
+If the refresh handler wasn't interrupted to two checks above, let's signalize to `checkCanApply` that the spell can be applied to the target. 
 ```
 return 1;
 ```
+We should do this in both cases: the target wasn't affected with any spell, or we successfully removed the previous instance of the Patronize from the target either.
 
 ### Shelter
 
