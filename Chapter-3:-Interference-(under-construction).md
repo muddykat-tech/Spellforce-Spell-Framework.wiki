@@ -2,19 +2,38 @@ In this chapter we'll learn how to create an Interference spell. The Interferenc
 
 # Cheatsheet
 
-1. Before you start.
+1. Before you start
 
 * You should create a new Spell Type for the Interference spell in _GameData.cff_.
 * You should create at least one spell using the new Spell Type.
 * You should link the new spell to an existing scroll or create the new spell scroll for this.
 
-Deal damage handler.
+2. Deal damage handler
+* Reduce damage for all occurrences with is_spell_damage being true.
+* Return the full damage for all other cases.
 
-Alternating interfering vanilla spells.
+3. Implementing refresh handler
+* Check for all three spells over a target.
+* Make the handler return false, if at least one of spells present blocks the spell triggering the refresh handler.
+* Remove all other spells, except for the spell triggering the refresh handler.
+* Make the handler return true.
 
-Implementing refresh handler
+Alternating vanilla spells
+* Rewrite spell duration logic for the Shelter.
+* Trigger the refresh handler within the tick 0.
+
+* Rewrite spell duration logic for the Patronize
+* Trigger the refresh handler for the spellcaster within the tick 0.
+* Make an iterator to scan targets in area.
+* Trigger the refresh handler for correct targets in area.
+* Extend the same spell with addSpellToFigure to valid targets.
+* Make a function to remove spell from all affected targets on its expiration.
 
 Refactoring Shieldwall into a single spell
+* Create spell duration logic for the Shieldwall group.
+* Change the refresh handler to check for the single Spell Type.
+* Extend the same spell with addSpellToFigure to valid targets instead of adding a new spell to them.
+* Make a function to remove spell from all affected targets on its expiration.
 
 # Before you start.
 
