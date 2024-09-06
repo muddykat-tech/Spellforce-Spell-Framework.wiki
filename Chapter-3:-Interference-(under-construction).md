@@ -292,7 +292,10 @@ The refresh check for the Interference will be more complicated. The problem is 
 ```
 We trigger `getSpellIndexOfType` and pass spell_index as the last argument to make sure this function won't return the spell_index of the spell which triggered the refresh handler.
 
-However, let's add some more safety to it. Let's allow to remove the Interference instance only if its spell index doesn't match with the spell index we found with `getSpellIndexOfType` and if it's not equal to 0 (0 means there was no other instance than the instance which triggered the refresh handler).
+However, let's add some more safety to it. Let's allow to remove the Interference instance only if its spell index doesn't match with the spell index we found with `getSpellIndexOfType`.
+
+Also, let's not forget to check whether pruned_spell_index was assigned 0. In our case 0 would mean there was no other Interference instance than the instance which triggered the refresh handler.
+```
             if (spell_index != pruned_spell_index && pruned_spell_index != 0)
             {
                 spellAPI->removeDLLNode(_this, pruned_spell_index);
@@ -301,13 +304,74 @@ However, let's add some more safety to it. Let's allow to remove the Interferenc
         }
 ```
 
-All checks are done. We removed all other spells. We removed the previous instance of the Interference or protected the current instance from being accidentally removed. Let's signalize for the `checkCanApply` that the new spell can be applied to the target freely.
+All checks are done. We removed all other spells. We cleared the previous instance of the Interference or protected the current instance from being accidentally removed. Let's signalize for the `checkCanApply` that the new spell can be applied to the target freely.
 
 ```
 return 1;
 ```
 
 ### Patronize
+
+The Patronize introduces a new option. The Interference couldn't be blocked by anything, its refresh handler would always return true. Unlike it, the Patronize would be blocked with the Interference and the Shelter. The Patronize would return true only if the target wasn't affected with other spells, or if the Patronize refreshed itself.
+
+First let's check for the false cases. Please note, that because the Patronize is AoE spell, and is checked individually for the spellcaster and for the targets around, we use target index instead of source index. We assign the target.entity_index within the Patronize effect handler according to what an iterator provides us with.
+
+```
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, INTERFERENCE_LINE))
+        {
+            return 0;
+        }
+```
+
+We return false if there is an active Interference over the target. The Patronize won't be applied to a target and presumably would stop itself within its own Spell Effect handler.
+
+The same check is used for the Shelter spell.
+
+```
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, SHELTER_LINE))
+        {
+            return 0;
+        }
+```
+
+We should immediately interrupt the refresh handler if some spell blocks the Patronize. We won't need any of checks below, because the Patronize can't be applied to a target. The `checkCanApply` would get false. 
+
+This means that the AoE iterator would hop to the next target, or the spell will be terminated in case the target was the spellcaster. Those checks will be implemented within the Spell Effect handler, we don't have to touch them now.
+
+The Patronize can refresh itself. It works almost the same as the Interference. Let's check whether the Patronize we're removing is not the same as the Patronize which we're trying to add.
+
+```
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, PATRONIZE_LINE))
+        {
+            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, spell->target.entity_index, PATRONIZE_LINE, spell_index);
+            if (spell_index != pruned_spell_index && pruned_spell_index != 0)
+```
+
+However, here comes the ramification. If we refresh the instance of Patronize over the spellcaster, we should remove this instance of Patronize from all other targets affected with AoE. Let's check for this.
+
+```
+                if (source_index == spell->target.entity_index)
+                    {
+                        ClearPatronizeInArea(_this, pruned_spell_index);
+                    }
+```
+
+If we're going to refresh the Patronize over another target than the spellcaster, we should remove the Patronize instance only from the target for which the refresh check was triggered specifically. We can do it with the `toolboxAPI->removeSpellFromList` function. 
+
+```
+                else
+                    {
+                        toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, target_index, spell_index);
+                    }
+```
+
+It's important to note, that the `removeSpellFromList` function doesn't terminate the spell overall. It only removes it from the list of the spells affecting the target. It will be explained how to use this function in more details below.
+
+If the refresh handler wasn't interrupted to two checks above, let's signalize to `checkCanApply` that the spell can be applied to the target. We should do this in both cases: the target wasn't affected with any spell, or we successfully removed the previous instance of the Patronize from the target.
+
+```
+return 1;
+```
 
 ### Shelter
 
