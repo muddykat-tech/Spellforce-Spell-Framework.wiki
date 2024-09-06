@@ -422,6 +422,7 @@ We get the index of the Shelter, telling the method to ignore the spell which tr
             if (spell_index != pruned_spell_index && pruned_spell_index != 0)
 ```
 If conditions are met, we remove the previous instance using the index which we got with the `getSpellIndexofType` function.
+```
                 {
                     spellAPI->removeDLLNode(_this, pruned_spell_index);
                     spellAPI->setEffectDone(_this, pruned_spell_index, 0);
