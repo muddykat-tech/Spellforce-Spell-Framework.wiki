@@ -467,8 +467,60 @@ Sadly, it's not enough to rewrite the refresh handlers for the vanilla spells. A
 
 We have to remake the Spell Effect from the scratch. There are good news for us: the Shelter is automatically taken in account for resistances calculation. We don't need to rewrite any other blocks of code. However, we'll have to implement the usual stuff like visual effects, spell duration and resolving the refresh handler situations.
 
-Also, if 'checkCanApply' returned false, we should stop the spell. Of course, it would automatically end during the next game tick (because if the refresh check returned false, we didn't prolong the spell living time with `to_do_count`), but let's keep it tidy.
+```
+void __thiscall shelter_effect_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+    uint16_t source_index = _this->active_spell_list[spell_index].source.entity_index;
 
+    uint32_t current_tick = spellAPI->getXData(_this, spell_index, SPELL_TICK_COUNT_AUX);
+    spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
+
+    if (current_tick == 0)
+```
+
+Before we apply the effect of the spell to a target, we should check whether we're allowed to do so. Let's trigger the refresh handler and let's see what it decides.
+
+```
+if (spellAPI->checkCanApply(_this, spell_index))
+{
+```
+
+If the refresh handler returned true, we can add the spell to a target. Basically, it's already applied, we just don't stop it now. We apply visuals and then make the spell wait for its duration.
+
+```
+            SF_CGdResourceSpell spell_data;
+            spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
+
+            SF_CGdTargetData relative_data;
+            relative_data.position = {0, 0};
+            relative_data.entity_type = 1;
+            relative_data.entity_index = source_index;
+            uint32_t unused;
+
+            SF_Rectangle aux_data;
+            aux_data.partA = 0;
+            aux_data.partB = 0;
+
+            spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0x96, &aux_data);
+```
+We add visuals. The Shelter visual effect is supposed to be seen over a target as long as the spell remains active. To do so, we must have four parameters set properly.
+
+* entity_type for relative_data should be set to 1
+* entity_index for relative_data should correspond to the target (source) index
+* within `addVisualEffect` effect descriptor should be set to 'kGdEffectSpellHitTarget' 
+* within `addVisualEffect` effect duration should be set to 0x96
+
+Those parameters set properly will make the visual effect persistent over the target.
+
+After that, we should prevent the next spell tick from being triggered until the spell duration expires. We're already familiar how to do this.
+
+```
+            uint16_t ticks_interval = spell_data.params[0];
+            _this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
+```
+
+In case 'checkCanApply' returned false, we should stop the spell. 
 ```
     if (current_tick == 0)
     // spell start
@@ -479,9 +531,22 @@ Also, if 'checkCanApply' returned false, we should stop the spell. Of course, it
           }
         else
           {
+            spellAPI->removeDLLNode(_this, spell_index);
+            spellAPI->setEffectDone(_this, spell_index, 0);
           }
+```
+
+And we should stop the spell again when tick 1 comes.
 
 ```
+    else
+    {
+        spellAPI->setEffectDone(_this, spell_index, 0); // we end a spell
+    }
+}
+```
+
+The spell logic for Shelter is complete. We don't have to implement any other handlers, it's effect will be taken in account automatically when resists are calculated.
 
 ### Remaking the Patronize
 
