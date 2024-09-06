@@ -247,17 +247,33 @@ First of all, we should make a check to find out which spell we're casting curre
 
 The Interference will refresh itself (remove the old instance to let the new exist, effectively renewing the spell duration). The Interference will remove all other spells, either the Shelter of the Patronize.
 
+Let's check for whether a target is affected with the Shelter. We will do it with `hasSpellOnIt` function of figure toolbox functions group. This function returns the result as boolean value. This function requires the Spell Type ID to identify a spell. Luckily, we declared the Spell Type ID in macros above.
+
 ```
+if (scenario == 1)
+  {
         if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, SHELTER_LINE))
         {
+```
+If `hasSpellOnIt` returned, we must remove the Shelter from the target. To do this, let's get spell_index of the Shelter with `toolboxAPI->getSpellIndexOfType`. 
+
+```
             uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, SHELTER_LINE, 0);
+```
+This function checks the list of spells currently active over the target, and returns the spell index of the first spell which Spell Type matches with the Spell Type which we passed as an argument (SHELTER_LINE). It's important to notice that if there are more than two instances of the same spell, it would return only the first of them. If there are no corresponding spells, the function would return 0.
+
+The last argument shows the spell_index of the spell which should be ignored even if this spell matches the conditions. Usually, we will pass spell_index here, but here we're searching for the Shelter since 0 as a precaution.
+
+We've got the spell index of the Shelter spell. Let's terminate it in the same way we end the spell within Spell End handler.
+
+```
             spellAPI->removeDLLNode(_this, pruned_spell_index);
             spellAPI->setEffectDone(_this, pruned_spell_index, 0);
         }
 ```
 
 
-Let's check for the Patronize. Because it's an AoE spell, it requires a few additional checks to remove it from all affected targets - it's better to roll them up into a function. We will describe this function in another section below. This function will have `setEffectDone` and `removeDLLNode` encapsulated within it, so we can omit them here.
+Because the Patronize is also lesser spell comparing to the Interference, the algorithm will be almost the same as it was for the Shelter. The only difference is because it's an AoE spell, it requires additional checks to remove it from the source and from all targets which benefited from the same instance of the Patronize. We will roll up all checks into a separate function `ClearPatronizeInArea`. This function will have `setEffectDone` and `removeDLLNode` encapsulated within it, so we can omit them here.
 
 ```
         if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, PATRONIZE_LINE))
@@ -267,19 +283,28 @@ Let's check for the Patronize. Because it's an AoE spell, it requires a few addi
         }
 ```
 
+The refresh check for the Interference will be more complicated. The problem is the Interference is considered as applied to the source since the moment it was casted, even before the refresh handler was triggered. It means that the new spell will always target itself for removal, unless we add some precaution to it.
+
 ```
-    if (scenario == 1)
-    {
         if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, INTERFERENCE_LINE))
         {
             uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, INTERFERENCE_LINE, spell_index);
-            if (spell_index != pruned_spell_index)
+```
+We trigger `getSpellIndexOfType` and pass spell_index as the last argument to make sure this function won't return the spell_index of the spell which triggered the refresh handler.
+
+However, let's add some more safety to it. Let's allow to remove the Interference instance only if its spell index doesn't match with the spell index we found with `getSpellIndexOfType` and if it's not equal to 0 (0 means there was no other instance than the instance which triggered the refresh handler).
+            if (spell_index != pruned_spell_index && pruned_spell_index != 0)
             {
                 spellAPI->removeDLLNode(_this, pruned_spell_index);
                 spellAPI->setEffectDone(_this, pruned_spell_index, 0);
-                logger->logInfo("INTERFERENCE WAS REFRESHED");
             }
         }
+```
+
+All checks are done. We removed all other spells. We removed the previous instance of the Interference or protected the current instance from being accidentally removed. Let's signalize for the `checkCanApply` that the new spell can be applied to the target freely.
+
+```
+return 1;
 ```
 
 ### Patronize
