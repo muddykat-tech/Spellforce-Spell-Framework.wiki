@@ -13,8 +13,8 @@ In this chapter we'll learn how to create an Interference spell. The Interferenc
 
 **3. Implementing refresh handler**
 * Check for all three spells over a target.
-* Make the handler return false, if at least one of spells present blocks the spell triggering the refresh handler.
-* Remove all other spells, except for the spell triggering the refresh handler.
+* Make the handler return false, if at least one of spells over a target blocks the spell which triggered the refresh handler.
+* Remove all other spells, except for the spell which triggered the refresh handler.
 * Make the handler return true.
 
 **4. Alternating vanilla spells**
