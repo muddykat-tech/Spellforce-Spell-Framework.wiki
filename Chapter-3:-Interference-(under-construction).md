@@ -550,7 +550,39 @@ The spell logic for Shelter is complete. We don't have to implement any other ha
 
 ### Remaking the Patronize
 
-In comparison to the Shelter, it will be considerably more difficult to emulate Patronize, because it is an AoE spell. It gets even worse, because unlike the Shieldwall AoE which we made during the previous chapter, the Patronize must be implemented with a single Spell Type as, it was made in vanilla.  
+In comparison to the Shelter, it will be considerably more difficult to emulate Patronize, because it is an AoE spell. It gets even worse, because unlike the Shieldwall AoE which we made during the previous chapter, the Patronize must be implemented with a single Spell Type as, it was made in vanilla.
+
+First of all, let's make a frame for a usual persistent spell which provides buffs to an ally.  
+
+```
+void __thiscall patronize_effect_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+    uint16_t source_index = _this->active_spell_list[spell_index].source.entity_index;
+
+    uint32_t current_tick = spellAPI->getXData(_this, spell_index, SPELL_TICK_COUNT_AUX);
+    spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
+
+    SF_CGdResourceSpell spell_data;
+    spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
+
+    if (current_tick == 0)
+    {
+        if (spellAPI->checkCanApply(_this, spell_index))
+        {
+           // implement tick 0 functions
+        }
+        else
+        {
+           spellAPI->setEffectDone(_this, spell_index, 0);
+        }
+    else
+    {
+        ClearPatronizeInArea(_this, spell_index); // because we end the spell in tick 1, we have to stop it over all affected targets
+    }
+```
+
+
 
 
 ## BONUS: Refactoring the Shieldwall into a single spell
