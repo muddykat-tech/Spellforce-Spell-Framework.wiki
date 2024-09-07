@@ -595,10 +595,11 @@ We check whether the Patronize can be applied to the source. It's very important
 
 Technically speaking, we don't check for whether the spell can be applied. It's already applied. We check for whether it should be removed due to being blocked by other spells the Interference or the Shelter. If the refresh handler returns false, we skip the part with the iterator, and immediately finish the spell. We implemented this part above.
 
-If there are no other spells, or if there was another instance of the Patronize, the refresh handler would return true. If there was another instance, it will be removed (from the source and from all affected targets).
+If there are no other spells, or if there was another instance of the Patronize, the refresh handler would return true. If there was another instance, it will be removed (from the source and from all targets which were affected with that).
 
+Because the spell is automatically applied, we should add the visuals to the target.
 
-
+```
             SF_CGdResourceSpell spell_data;
             spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
 
@@ -609,7 +610,7 @@ If there are no other spells, or if there was another instance of the Patronize,
             figureAPI->getPosition(_this->SF_CGdFigure, &cast_center, source_index);
 
             SF_CGdTargetData relative_data;
-            figureAPI->getPosition(_this->SF_CGdFigure, &relative_data.position, source_index);
+            relative_data.position = {0, 0};
             relative_data.entity_type = 1;
             relative_data.entity_index = source_index;
             uint32_t unused;
@@ -617,11 +618,109 @@ If there are no other spells, or if there was another instance of the Patronize,
             SF_Rectangle hit_area;
             spellAPI->getTargetsRectangle(_this, &hit_area, spell_index, spell_data.params[0], &cast_center);
 
-            spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0x96, &hit_area);
+            spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0x25, &hit_area);
+
+            hit_area.pathA = 0;
+            hit_area.pathB = 0;
+           spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0x96, &hit_area);
+```
+
+We have to apply the visual effect twice. The first will be AoE effect sprawling to all targets in radius. The second one will be a persistent effect showing that the source is currently affected with the Patronize.
+
+Now we should get to the iterator part. There is nothing new since you have implemented the Shieldwall. Let's setup the iterator and skip the source index as our target, if the iterator returns it first.
+
+```
+            CGdFigureIterator figure_iterator;
+            iteratorAPI->setupFigureIterator(&figure_iterator, _this);
+            iteratorAPI->iteratorSetArea(&figure_iterator, &cast_center, effect_radius);
+
+            uint16_t target_index = iteratorAPI->getNextFigure(&figure_iterator);
+            while (target_index == source_index)
+            {
+                target_index = iteratorAPI->getNextFigure(&figure_iterator);
+            }
+```
+
+Let's make an iterator loop.
+
+```
+while (figure_count != 0 && target_index != 0)
+{
+    // if target is valid
+    {
+    // extending the spell to a target
+    }
+target_index = iteratorAPI->getNextFigure(&figure_iterator);
+}
+```
+
+The loop is ready in broad strokes. Let's proceed to the gist of it and run checks for a given target.
+
+```
+while (figure_count != 0 && target_index != 0)
+{
+                if (((int16_t)(_this->SF_CGdFigure->figures[target_index].owner) == (int16_t)(_this->SF_CGdFigure->figures[source_index].owner)) &&
+                    (((uint8_t)(_this->SF_CGdFigure->figures[target_index].flags) & 0xa) == 0) &&
+                    (toolboxAPI->isTargetable(_this->SF_CGdFigureToolBox, target_index)))
+                    {
+                    spell->target.entity_index = target_index;
+                    if (spellAPI->checkCanApply(_this, spell_index))
+                       {
+```
+
+We check for target flags, pass a new `target_index` into the spell to make the refresh handler know of the specific target, and then check for whether the spell can be applied to the target.
+
+If all checks were successful, let's apply the spell to the target. Unlike the Shieldwall Group, we won't start a new spell unique to the target. It's possible to extend the current spell to the target instead. It can be done with the `toolboxAPI->addSpellToFigure` function. The game will consider the spell as simultaneously affecting a group of targets instead of one.
+
+```
+                    if (spellAPI->checkCanApply(_this, spell_index))
+                       {
+                             toolboxAPI->addSpellToFigure(_this->SF_CGdFigureToolBox, target_index, spell_index);
+```
+
+However, this function affects only game's internal behavior (for example, `hasSpellOnIt` would return true for a checks over the target) and the target's UI. We have to add the visual effect to the target manually.
+
+```
+                        SF_CGdTargetData relative_data;
+                        relative_data.position = {0, 0};
+                        relative_data.entity_type = 1; // 1 stands for individual figure
+                        relative_data.entity_index = target_index;
+                        uint32_t unused;
+
+                        SF_Rectangle aux_data;
+                        aux_data.partA = 0;
+                        aux_data.partB = 0;
+
+                        spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0x96, &aux_data);
+```
+If the Patronize relied on Spell Effect handler to implement its spell logic, we'd also have to manually implement this logic within the iterator loop. For example, with the Shieldwall we'd have to modify armor rating of every affected target. However, the Patronize doesn't require that. We need only to extend the spell and add visuals to every affected target individually.
+
+We did everything we had to. Let's reduce the figures amount by one.
+
+```
+figure_count--;
+}
 ```
 
 
+With that, the iterator loop is finished. Let's dispose of the iterator and prevent the spell from being triggered until spell duration passes with `to_do_count` function.
 
+```
+            iteratorAPI->disposeFigureIterator(figure_iterator);
+
+            uint16_t ticks_interval = spell_data.params[0];
+            _this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
+```
+
+The spell is almost ready. However, there is one function to implement yet. `ClearPatronizeInArea` which ends the spell for the spellcaster and removes the spell from all targets which were affected with this the very specific instance.
+
+The function can be declared in the following way:
+
+```
+void ClearPatronizeInArea(SF_CGdSpell *_this, uint16_t spell_index)
+```
+
+We need to pass only the global spell object and the spell index to it.
 
 
 
