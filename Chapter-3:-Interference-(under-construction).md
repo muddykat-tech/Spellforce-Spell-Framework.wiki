@@ -333,9 +333,9 @@ return 1;
 
 ### Patronize
 
-The Patronize introduces a new option. The Interference couldn't be blocked by anything, its refresh handler would always return true. Unlike it, the Patronize would be blocked with the Interference and the Shelter. The Patronize would return true only if the target wasn't affected with other spells, or if the Patronize refreshed itself.
+The Patronize introduces a new option. The Interference couldn't be blocked by anything, its refresh handler would always return true. Unlike that, the Patronize can be prevented from being applied with other spells. The Shelter and the Interference would block it.  It would be able to return true, only if the target isn't affected with anything, or if the Patronize refreshed itself.
 
-First let's check for the false cases. Please note, that because the Patronize is AoE spell, and is checked individually for the spellcaster and for the targets around, we use target index instead of source index. We assign the target.entity_index within the Patronize effect handler according to what an iterator provides us with.
+Let's check for the cases returning false first. Please note, that because the Patronize is AoE spell, and is checked individually for the spellcaster and for the targets around, we use target index instead of source index. We assign the target.entity_index within the Patronize effect handler according to what an iterator provides us with.
 
 ```
 else if (scenario == 2)
