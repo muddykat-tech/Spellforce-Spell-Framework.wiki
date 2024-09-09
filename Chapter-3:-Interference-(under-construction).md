@@ -751,11 +751,11 @@ The loop is finished. Now we should stop the spell as the whole. We could do thi
     spellAPI->setEffectDone(_this, spell_index, 0);
 ```
 
-With that, The Interference mod is completed and ready to be used. The vanilla spells are adapted to the custom spells. They are fully operation imitating the vanilla behavior except for the refresh part (vanilla Patronize and Shelter can be stacked with each other).  
+With that, The Interference mod is completed and ready to be used. The vanilla spells are adapted to the custom spells. They are fully operation imitating the vanilla behavior except for the refresh part (vanilla Patronize and Shelter can be stacked with each other). 
 
-The source code of this example can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/interference/interference.cpp).
+The source code for this chapter can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/interference/interference.cpp).
 
-Also, if you would like to know how to recreate the Shieldwall with a single Spell Type instead of two, feel free to delve into the section below. 
+If you would like to know how to rework the Shieldwall with a single Spell Type instead of two, feel free to delve into the section below. 
 
 
 ## BONUS: Refactoring the Shieldwall into a single spell
