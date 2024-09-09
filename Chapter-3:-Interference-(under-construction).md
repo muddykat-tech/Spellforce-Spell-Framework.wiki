@@ -384,7 +384,7 @@ If we're going to refresh the Patronize over another target than the spellcaster
 ```
                 else
                     {
-                        toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, target_index, spell_index);
+                        toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, spell->target.entity_index, spell_index);
                     }
 ```
 
@@ -620,8 +620,8 @@ Because the spell is automatically applied, we should add the visuals to the tar
 
             spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0x25, &hit_area);
 
-            hit_area.pathA = 0;
-            hit_area.pathB = 0;
+            hit_area.partA = 0;
+            hit_area.partB = 0;
            spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0x96, &hit_area);
 ```
 
