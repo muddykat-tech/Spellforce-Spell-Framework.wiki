@@ -722,11 +722,45 @@ void ClearPatronizeInArea(SF_CGdSpell *_this, uint16_t spell_index)
 
 We need to pass only the global spell object and the spell index to it.
 
+The function will run a loop to check for targets affected with the Patronize spell. It's important to mention, that we can't do it with the iterator. The targets might move too far away from the spellcaster to be registered with spell radius check. Vanilla code solves this issue with checking every figure in the figures list. We will do the same.
+
+```
+void ClearPatronizeInArea(SF_CGdSpell *_this, uint16_t spell_index)
+{
+for (uint16_t target_index = 0; target_index <= _this->SF_CGdFigure->max_used; target_index++)
+```
+We scan figures from zero to the latest. We can get the current amount of figures in use from global object (_this) with `SF_CGdFigure->max_used` property.
+
+```
+    {
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, PATRONIZE_LINE) &&
+            (figureAPI->getSpellJobStartNode(_this->SF_CGdFigure, target_index) != 0))
+```
+We check every figure for whether it's currently affected with the spell belonging to the Patronize Spell Type. Also, we add another check for safety to know whether there are still active spell nodes over a target.
+```
+                {
+                    toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, target_index, spell_index);
+                }
+    }
+```
+If the figure is affected, we remove the spell from it. It might be proper to implement the check whether the instance registered and the instance we're removing are the same, but we can omit this check. The function will remove only the specific spell_index, and won't touch anything other.
+
+The loop is finished. Now we should stop the spell as the whole. We could do this within the specific handlers, but it's easier do it right here to spare us from redundant copy-paste.
+```
+    spellAPI->removeDLLNode(_this, spell_index);
+    spellAPI->setEffectDone(_this, spell_index, 0);
+```
+
+With that, The Interference mod is completed and ready to be used. The vanilla spells are adapted to the custom spells. They are fully operation imitating the vanilla behavior except for the refresh part (vanilla Patronize and Shelter can be stacked with each other).  
+
+The source code of this example can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/interference/interference.cpp).
+
+Also, if you would like to know how to recreate the Shieldwall with a single Spell Type instead of two, feel free to delve into the section below. 
 
 
 ## BONUS: Refactoring the Shieldwall into a single spell
 
-You have noticed that the Patronize spell is an area spell, though it's implemented as a single spell instead of two interrelated spells. This is how most of vanilla AoE spells are made. This way of providing area buffs is less flexible than the implementation we used in the Chapter 2, but it provides virtually the same effect. We suggest to take a look into how the Shieldwall could be alternated to work on the basis of the single Spell Type. 
+You have noticed that the Patronize spell is an area spell, though it's implemented as a single spell instead of two interrelated spells. This is the way the most of vanilla AoE spells are made. This way of making AoE spells is less flexible than the implementation we used in the Chapter 2, though in the end it provides virtually the same effect. We suggest to take a look into how the Shieldwall could be alternated to work on the basis of the single Spell Type. 
 
 This subsection is highly optional - feel free to skip it, if you feel that you understood the general idea behind that. However, it's important to mention that the Shieldwall refresh handler adheres to a bit more complicated logic than the Patronize one. The Shieldwall isn't refreshed when it's applied to the same target. It affects new untouched units in area instead of renewing the duration of the spell over and over the same units. Within this subsection we will explain how to transfer those nuances intact.
 
