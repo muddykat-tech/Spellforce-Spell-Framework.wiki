@@ -755,7 +755,7 @@ With that, The Interference mod is completed and ready to be used. The vanilla s
 
 The source code for this chapter can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/interference/interference.cpp).
 
-If you would like to know how to rework the Shieldwall with a single Spell Type instead of two, feel free to delve into the section below. 
+If you would like to know how to rework the Shieldwall in a single Spell Type instead of two, feel free to delve into the section below. 
 
 
 ## BONUS: Refactoring the Shieldwall into a single spell
