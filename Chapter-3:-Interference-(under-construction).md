@@ -794,13 +794,25 @@ void __thiscall shield_wall_universal_type_handler(SF_CGdSpell *_this, uint16_t 
 }
 ```
 
-The Spell Effect handler will have slightly different structure than it had before. Because the Shieldwall can be used indefinitely over an area, it won't be stopped if refresh handler returns false. It will simply skip all affected targets, and keep searching for other targets in radius. The general algorithm of spell will be this:
+The Spell Effect handler will have slightly different structure than it had before. Because the Shieldwall can be used indefinitely over an area, it won't be stopped if refresh handler returns false. It will simply skip all affected targets, and keep searching for other targets in radius. The general algorithm will be this:
+
+**Any tick:**
 
 1. Initialize ticks counter (get current tick, add plus one to amount of ticks passed).
-2. 1. Tick 0: apply spell to all valid targets in radius.
-2. 2. Tick 0: stop the spell from being triggered for the spell duration.
-3. 1. Tick 1: remove the spell from all affected targets.
-3. 2. Tick 2: terminate the spell.
+
+**Tick 0:**
+
+1. Apply spell to the source, if the source isn't affected yet.
+
+2. Apply spell to all valid targets in radius.
+
+3. Stop the spell from being triggered for the spell duration.
+
+**Tick 1:**
+
+1. Remove the spell from all affected targets.
+
+2. Terminate the spell.
 
 Let's make ticks counter initialization.
 
