@@ -783,5 +783,15 @@ Because we're going to use only a single Spell Type, the module initialization s
     registrationAPI->linkEndHandler(shield_wall_universal_spell, &shield_wall_universal_end_handler);
 ```
 
+The Spell Type handler must include the mandatory step for every Spell Type handler - linking the Spell Type to the respective Spell Job. Then, you should initialize the ticks counter and the value which within which we will save the bonus percentage to the targets' armor rating.
+
+```
+void __thiscall shield_wall_universal_type_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    _this->active_spell_list[spell_index].spell_job = SHIELD_WALL_UNIVERSAL_JOB;
+    spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
+    spellAPI->setXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER, 0);
+}
+```
 
 The source code of this implementation can be downloaded [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/shield_wall/shield_wall_bonus.cpp).
