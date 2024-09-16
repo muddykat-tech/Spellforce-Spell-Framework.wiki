@@ -783,7 +783,7 @@ Because we're going to use only a single Spell Type, the module initialization s
     registrationAPI->linkEndHandler(shield_wall_universal_spell, &shield_wall_universal_end_handler);
 ```
 
-The Spell Type handler must include the mandatory step for every Spell Type handler - linking the Spell Type to the respective Spell Job. Then, you should initialize the ticks counter and the value which within which we will save the bonus percentage to the targets' armor rating.
+The Spell Type handler remains unchanged. You should link the Spell Type with the respective Spell Job (mandatory step for any Spell Type handler). You should initialize two XData keys: one for ticks counter, and another to save the bonus modifier value directly within the spell.
 
 ```
 void __thiscall shield_wall_universal_type_handler(SF_CGdSpell *_this, uint16_t spell_index)
@@ -792,6 +792,37 @@ void __thiscall shield_wall_universal_type_handler(SF_CGdSpell *_this, uint16_t 
     spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
     spellAPI->setXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER, 0);
 }
+```
+
+The Spell Effect handler will have slightly different structure than it had before. Because the Shieldwall can be used indefinitely over an area, it won't be stopped if refresh handler returns false. It will simply skip all affected targets, and keep searching for other targets in radius. The general algorithm of spell will be this:
+
+1. Initialize ticks counter (get current tick, add plus one to amount of ticks passed).
+2. 1. Tick 0: apply spell to all valid targets in radius.
+2. 2. Tick 0: stop the spell from being triggered for the spell duration.
+3. 1. Tick 1: remove the spell from all affected targets.
+3. 2. Tick 2: terminate the spell.
+
+Let's make ticks counter initialization.
+
+```
+void __thiscall shield_wall_universal_effect_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+    uint16_t source_index = _this->active_spell_list[spell_index].source.entity_index;
+    uint32_t current_tick = spellAPI->getXData(_this, spell_index, SPELL_TICK_COUNT_AUX);
+    spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
+```
+
+Let's implement the tick 0.
+
+```
+    if (current_tick == 0)
+        {
+            SF_CGdResourceSpell spell_data;
+            spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
+
+            uint8_t recalc_value = spell_data.params[2];
+            spellAPI->setXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER, recalc_value);
 ```
 
 The source code of this implementation can be downloaded [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/shield_wall/shield_wall_bonus.cpp).
