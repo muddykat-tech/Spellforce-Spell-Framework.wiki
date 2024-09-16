@@ -814,7 +814,7 @@ The Spell Effect handler will have slightly different structure than it had befo
 
 2. Terminate the spell.
 
-Let's make ticks counter initialization.
+The Spell Effect handler begins like this. We get the spell pointer and update the ticks counter.
 
 ```
 void __thiscall shield_wall_universal_effect_handler(SF_CGdSpell *_this, uint16_t spell_index)
@@ -825,13 +825,15 @@ void __thiscall shield_wall_universal_effect_handler(SF_CGdSpell *_this, uint16_
     spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
 ```
 
-Let's implement the tick 0.
+That's everything we needed in general. Let's proceed to the specific things we have to perform during the ticks.
 
 ```
     if (current_tick == 0)
         {
             SF_CGdResourceSpell spell_data;
             spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
+
+            uint16_t source_index = _this->active_spell_list[spell_index].source.entity_index;
 
             uint8_t recalc_value = spell_data.params[2];
             spellAPI->setXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER, recalc_value);
