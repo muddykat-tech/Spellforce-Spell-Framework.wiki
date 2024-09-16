@@ -768,4 +768,27 @@ Before you begin the refactoring, you should create new spell or adapt existing 
 
 ![image](https://github.com/user-attachments/assets/a147eca3-fd01-42a7-9d92-e97802420b17)
 
+When the spell data is prepared, let's move on to the code.  The initial steps contain nothing new. You should include the framework API, make the macros for Spell Type and Spell Job IDs of the new spell. Declare pointers to the framework methods.  Declare all three main functions: DLL loading, registering the module and the module initialization. 
+
+Because we're going to use only a single Spell Type, the module initialization should register only the four handlers in total: Spell Type, Effect, Refresh and Spell End.
+
+```
+/*
+storing pointers to the framework methods and structures for convenience
+*/
+    SFSpell *shield_wall_universal_spell = registrationAPI->registerSpell(SHIELD_WALL_UNIVERSAL_LINE);
+    registrationAPI->linkTypeHandler(shield_wall_universal_spell, &shield_wall_universal_type_handler);
+    registrationAPI->linkEffectHandler(shield_wall_universal_spell, SHIELD_WALL_UNIVERSAL_JOB, &shield_wall_universal_effect_handler);
+    registrationAPI->linkRefreshHandler(shield_wall_universal_spell, &shield_wall_universal_refresh_handler);
+    registrationAPI->linkEndHandler(shield_wall_universal_spell, &shield_wall_universal_end_handler);
+```
+
+```
+    SFSpell *shield_wall_universal_spell = registrationAPI->registerSpell(SHIELD_WALL_UNIVERSAL_LINE);
+    registrationAPI->linkTypeHandler(shield_wall_universal_spell, &shield_wall_universal_type_handler);
+    registrationAPI->linkEffectHandler(shield_wall_universal_spell, SHIELD_WALL_UNIVERSAL_JOB, &shield_wall_universal_effect_handler);
+    registrationAPI->linkRefreshHandler(shield_wall_universal_spell, &shield_wall_universal_refresh_handler);
+    registrationAPI->linkEndHandler(shield_wall_universal_spell, &shield_wall_universal_end_handler);
+```
+
 The source code of this implementation can be downloaded [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/shield_wall/shield_wall_bonus.cpp).
