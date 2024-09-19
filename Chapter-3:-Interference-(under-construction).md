@@ -862,9 +862,164 @@ Though, if `spell_index_current` gets assigned with the value other than 0, it m
             }
 ```
 
-However, we don't terminate the spell right now, because it still might be applied to other creatures in the specific radius around the spellcaster. 
+However, we don't terminate the spell right now, because it still might be applied to other creatures in the specific radius around the spellcaster.
 
+Let's apply visuals to show that the spell affected the area.
 
+```
+        SF_Rectangle hit_area;
+        SF_Coord cast_center;
+        figureAPI->getPosition(_this->SF_CGdFigure, &cast_center, source_index);
+        SF_CGdTargetData relative_data;
+        figureAPI->getPosition(_this->SF_CGdFigure, &relative_data.position, source_index);
+        relative_data.entity_type = 4;
+        relative_data.entity_index = 0;
+        uint32_t unused;
+        spellAPI->getTargetsRectangle(_this, &hit_area, spell_index, spell_data.params[0], &cast_center);
+        spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitWorld, &unused, &relative_data, _this->OpaqueClass->current_step, 0x19, &hit_area);
 
+```
+
+The visual part is done (it requires additional editing of game files to add the persistent visual effect to targets under shieldwall spell, so we skip that step here). Let's proceed to the iterator.
+
+```
+        CGdFigureIterator figure_iterator;
+        iteratorAPI->setupFigureIterator(&figure_iterator, _this);
+        iteratorAPI->iteratorSetArea(&figure_iterator, &cast_center, spell_data.params[0]);
+        uint16_t target_index = iteratorAPI->getNextFigure(&figure_iterator);
+        if (target_index == source_index)
+            {
+                target_index = iteratorAPI->getNextFigure(&figure_iterator);
+            }
+        uint16_t figure_count = spell_data.params[1];
+```
+
+We declared an iterator, and ensured that it won't return the source figure index, since we have already applied spell logic to the spellcaster above for free.
+
+The iterator loop is made in a usual way. We keep scanning for valid targets as long as iterator returns us targets in area, and as long as the spell still has the free usages. We check for whether the target which the iterator returned is valid for the spell (it belongs to the spellcaster's player, it's alive, it's targetable). If the target is valid, we trigger the refresh handler to check whether the target is unaffected with Shieldwall yet.
+
+```
+        while (target_index != 0 && figure_count != 0)
+            {
+            if (((int16_t)(_this->SF_CGdFigure->figures[target_index].owner) == (int16_t)(_this->SF_CGdFigure->figures[source_index].owner)) &&
+                (((uint8_t)(_this->SF_CGdFigure->figures[target_index].flags) & 0xa) == 0) &&
+                (toolboxAPI->isTargetable(_this->SF_CGdFigureToolBox, target_index)))
+                {
+                spell->target.entity_index = target_index;
+                    if (spellAPI->checkCanApply(_this, spell_index))
+```
+If the target meets all condition, we extend the spell to it and apply the spell logic. Because we use only a single spell to emulate Shieldwall's logic, we add the same instance of the spell with toolbox function `addSpellToFigure` instead of starting a new spell with `addSpell` function of spellAPI.
+```
+                        {
+                            toolboxAPI->addSpellToFigure(_this->SF_CGdFigureToolBox, target_index, spell_index);
+                            figureAPI->addBonusMultToStatistic(_this->SF_CGdFigure, ARMOR, target_index, recalc_value);
+```
+
+After we extended the spell and modified target's statistic, we reduce the figures count by one and move to the next target in iterator.
+
+```
+                            figure_count--;
+                        }
+                }
+                target_index = iteratorAPI->getNextFigure(&figure_iterator);
+            }
+```
+
+When the iterator loop was stopped for either of reasons, we finalize the tick 0. We dispose of the iterator. Then, we stop the Spell Effect handler from being triggered until the spell duration passes.
+
+```
+            iteratorAPI->disposeFigureIterator(figure_iterator);
+
+            uint16_t ticks_interval = spell_data.params[3];
+            _this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
+        }
+```
+
+The tick 1 will clear the spell from the source, and from all targets which were affected with that. In the same manner as persisent AoE vanilla spells do it, we'll have to run a loop through all figures in the map and check whether they're affected with the Shieldwall spell which spell index matches the spell index of the spell which triggered the Tick 1 of Spell Effect handler.
+
+```
+ else
+        {
+            uint16_t recalc_value = spellAPI->getXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER);
+```
+
+Because we've saved bonus percentage directly within the spell, we can access it directly instead of loading this value from game data again. We should do it before the loop, because this value is the same for all targets affected (and the spellcaster as well).
+
+```
+            for (uint16_t target_index = 0; target_index <= _this->SF_CGdFigure->max_used; target_index++)
+                {
+                    uint16_t spell_index_current = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, target_index, SHIELD_WALL_UNIVERSAL_LINE, spell_index);
+                        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, SHIELD_WALL_UNIVERSAL_LINE))
+                            if (spell_index_current == 0)
+```
+
+We get the spell index of the Shieldwall over a target. We make sure to make the function skip the spell index of the current spell. We check whether the target is affected with any instance of the Shieldwall with `hasSpellOnIt` function.
+
+If `hasSpellOnIt` returns true and `getSpellIndexOfType` returns 0, the target is affected with the Shieldwall instance which spell index matches the spell index we're supposed to remove. We remove the spell from the target, and remove the bonus armor percentage from target's statistic.
+
+```
+                                {
+                                    toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, target_index, spell_index);
+                                    figureAPI->addBonusMultToStatistic(_this->SF_CGdFigure, ARMOR, target_index, -recalc_value);
+                                }
+                }
+```
+
+When the spell was removed from every affected target, we stop it.
+
+```
+        spellAPI->removeDLLNode(_this, spell_index);
+        spellAPI->setEffectDone(_this, spell_index, 0);
+        }
+}
+```
+
+As you might see, the tick 1 resembles the function `ClearPatronizeInArea` which we designed to clear the Patronize instances from targets in area. We don't encapsulate this algorithm into a separate function, because we're not planning to trigger it with other spells. We have to copy it additionally to Spell End handler only.
+
+```
+void __thiscall shield_wall_universal_end_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+
+    uint16_t recalc_value = spellAPI->getXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER);
+
+    for (uint16_t target_index = 0; target_index <= _this->SF_CGdFigure->max_used; target_index++)
+        {
+            uint16_t spell_index_current = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, target_index, SHIELD_WALL_UNIVERSAL_LINE, spell_index);
+            if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, SHIELD_WALL_UNIVERSAL_LINE))
+                if (spell_index_current == 0)
+                                {
+                                    toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, target_index, spell_index);
+                                    figureAPI->addBonusMultToStatistic(_this->SF_CGdFigure, ARMOR, target_index, -recalc_value);
+                                }
+        }
+    spellAPI->removeDLLNode(_this, spell_index);
+    spellAPI->setEffectDone(_this, spell_index, 0);
+}
+```
+
+We have to implement the Spell Refresh handler as well, because we trigger it with 'checkCanApply' within the tick 0 of the Spell Effect handler. Because the spell is supposed to be blocked by previous instance of itself, the Refresh handler algorithm will be very simple. It would be triggered only for AoE return true or false only. 
+
+The nuanced check for whether this is the first or the second instance of the Shieldwall is necessary for the spellcaster only, so we did wise when implemented it directly within the Spell Effect handler. 
+
+```
+int __thiscall shield_wall_universal_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+
+    uint16_t target_index = spell->target.entity_index;
+
+    if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, SHIELD_WALL_UNIVERSAL_LINE))
+        {
+            return 0;
+        }
+    else
+        {
+            return 1;
+        }
+}
+```
+
+The single Spell Type Shieldwall is complete. It can be compiled and used. Please note, in this chapter it uses the other Spell Type value than the original Shieldwall, however, you could choose any value you would like to.
 
 The source code of this implementation can be downloaded [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/shield_wall/shield_wall_bonus.cpp).
