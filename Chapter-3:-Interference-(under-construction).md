@@ -908,7 +908,7 @@ The iterator loop is made in a usual way. We keep scanning for valid targets as 
                 spell->target.entity_index = target_index;
                     if (spellAPI->checkCanApply(_this, spell_index))
 ```
-If the target meets all condition, we extend the spell to it and apply the spell logic. Because we use only a single spell to emulate Shieldwall's logic, we add the same instance of the spell with toolbox function `addSpellToFigure` instead of starting a new spell with `addSpell` function of spellAPI.
+If the target meets all conditions, we extend the spell to it and apply the spell logic. Because we use only a single spell to emulate Shieldwall's logic, we extend the same instance of the spell to the target, instead of starting completely new spell as we did in the Chapter 2.
 ```
                         {
                             toolboxAPI->addSpellToFigure(_this->SF_CGdFigureToolBox, target_index, spell_index);
