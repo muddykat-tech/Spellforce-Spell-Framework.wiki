@@ -1020,6 +1020,6 @@ int __thiscall shield_wall_universal_refresh_handler(SF_CGdSpell *_this, uint16_
 }
 ```
 
-The single Spell Type Shieldwall is complete. It can be compiled and used. Please note, in this chapter it uses the other Spell Type value than the original Shieldwall, however, you could choose any value you would like to.
+The single Spell Type Shieldwall is complete. It can be compiled and used. Please note, within the scope of this chapter, it's written to use the other Spell Type value than the original Shieldwall. However, for purpose of speeding up the testing process, you could choose any value you would like to.
 
 The source code of this implementation can be downloaded [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/shield_wall/shield_wall_bonus.cpp).
