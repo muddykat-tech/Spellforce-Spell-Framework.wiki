@@ -46,8 +46,7 @@ Before you start working on your code, we recommend that you complete the follow
 * You should create at least one spell using the new Spell Type.
 * You should link the new spell to an existing scroll or create the new spell scroll for this.
 
-* You should check for vanilla Spell Types interfering with the effect the Interference provides (Patronize and Shelter).
-* You should check for those spells Spell Jobs as well (existing Spell Jobs are listed [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/registry/sf_spelleffect_registry.cpp)). 
+* You should write down Spell Jobs of interfering vanilla spells (the Shelter and the Patronize) as macros (existing Spell Jobs are listed [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/registry/sf_spelleffect_registry.cpp)). 
 
 You should create new spell matching the reserved Spell Type. It would use two parameters: duration (milliseconds) and resistance (percentage).
 
@@ -58,11 +57,11 @@ You should create new spell matching the reserved Spell Type. It would use two p
 
 ## Initialization
 
-The mod initialization remains similar to how it was done in the previous chapters. For this chapter we recommended declaring macros for vanilla spells which we're going to work with. The Spell Type values should be checked within _GameData.cff_. The Spell Job values can be obtained from internal API files [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/registry/sf_spelleffect_registry.cpp) (internal/registry/sf_spelleffect_registry.cpp).
+The mod initialization remains similar to how it was done in the previous chapters. We declare macros for the custom spell's Spell Type and Spell Job. We also should declare macros for interfering vanilla spells such as the Shelter and the Patronize. We don't need to declare macros for respective Spell Types, we should do this only for Spell Jobs. Vanilla Spell Types can be accessed with `kGdSpellLine<Spell Type Name>`. For given spells this method will look like  `kGdSpellLineAbilityShelter` and `kGdSpellLineAbilityPatronize` respectively.
+
+No such option exists for Spell Job yet. The Spell Job values can be obtained from internal API files [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/registry/sf_spelleffect_registry.cpp) (internal/registry/sf_spelleffect_registry.cpp).
 
 ```
-#define PATRONIZE_LINE 0x96 // 150
-#define SHELTER_LINE 0x9A   // 154
 #define PATRONIZE_JOB 0x6b // 107
 #define SHELTER_JOB 0x6f   // 111
 ```
