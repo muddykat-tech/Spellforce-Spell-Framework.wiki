@@ -57,7 +57,7 @@ You should create new spell matching the reserved Spell Type. It would use two p
 
 ## Initialization
 
-The mod initialization remains similar to how it was done in the previous chapters. We declare macros for the custom spell's Spell Type and Spell Job. We also should declare macros for interfering vanilla spells such as the Shelter and the Patronize. We don't need to declare macros for respective Spell Types, we should do this only for Spell Jobs. Vanilla Spell Types can be accessed with `kGdSpellLine<Spell Type Name>`. For given spells this method will look like  `kGdSpellLineAbilityShelter` and `kGdSpellLineAbilityPatronize` respectively.
+The mod initialization remains similar to how it was done in the previous chapters. We declare macros for the custom spell's Spell Type and Spell Job. We also should declare macros for interfering vanilla spells such as the Shelter and the Patronize. We don't need to declare macros for respective Spell Types, we should do this only for Spell Jobs. Vanilla Spell Types can be accessed with `kGdSpellLine<Spell Type Name>` enum. For given spells enumerations will look like  `kGdSpellLineAbilityShelter` and `kGdSpellLineAbilityPatronize` respectively.
 
 No such option exists for Spell Job yet. The Spell Job values can be obtained from internal API files [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/registry/sf_spelleffect_registry.cpp) (internal/registry/sf_spelleffect_registry.cpp).
 
@@ -80,11 +80,11 @@ The Spellforce framework will trigger the replacements instead of original handl
 
 
 ```
-    SFSpell *patronize_spell = registrationAPI->registerSpell(PATRONIZE_LINE);
+    SFSpell *patronize_spell = registrationAPI->registerSpell(kGdSpellLineAbilityPatronize);
     registrationAPI->linkEffectHandler(patronize_spell, PATRONIZE_JOB, &patronize_effect_handler);
     registrationAPI->linkRefreshHandler(patronize_spell, &interference_patronize_shelter_refresh_handler);
 
-    SFSpell *shelter_spell = registrationAPI->registerSpell(SHELTER_LINE);
+    SFSpell *shelter_spell = registrationAPI->registerSpell(kGdSpellLineAbilityShelter);
     registrationAPI->linkEffectHandler(shelter_spell, SHELTER_JOB, &shelter_effect_handler);
     registrationAPI->linkRefreshHandler(shelter_spell, &interference_patronize_shelter_refresh_handler);
 ```
@@ -271,15 +271,15 @@ Let's check for whether a target is affected with the Shelter. We will do it wit
 ```
 if (scenario == 1)
   {
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, SHELTER_LINE))
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityShelter))
         {
 ```
 If `hasSpellOnIt` returned, we must remove the Shelter from the target. To do this, let's get spell_index of the Shelter with `toolboxAPI->getSpellIndexOfType`. 
 
 ```
-            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, SHELTER_LINE, 0);
+            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityShelter, 0);
 ```
-This function checks the list of spells currently active over the target, and returns the spell index of the first spell which Spell Type matches with the Spell Type which we passed as an argument (SHELTER_LINE). It's important to notice that if there are more than two instances of the same spell, it would return only the first of them. If there are no corresponding spells, the function would return 0.
+This function checks the list of spells currently active over the target, and returns the spell index of the first spell which Spell Type matches with the Spell Type which we passed as an argument (kGdSpellLineAbilityShelter). It's important to notice that if there are more than two instances of the same spell, it would return only the first of them. If there are no corresponding spells, the function would return 0.
 
 The last argument shows the spell_index of the spell which should be ignored even if this spell matches the conditions. Usually, we will pass spell_index here, but here we're searching for the Shelter since 0 as a precaution.
 
@@ -295,9 +295,9 @@ We've got the spell index of the Shelter spell. Let's terminate it in the same w
 Because the Patronize is also lesser spell comparing to the Interference, the algorithm will be almost the same as it was for the Shelter. The only difference is because it's an AoE spell, it requires additional checks to remove it from the source and from all targets which benefited from the same instance of the Patronize. We will roll up all checks into a separate function `ClearPatronizeInArea`. This function will have `setEffectDone` and `removeDLLNode` encapsulated within it, so we can omit them here.
 
 ```
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, PATRONIZE_LINE))
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityPatronize))
         {
-            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, spell->target.entity_index, PATRONIZE_LINE, 0);
+            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, spell->target.entity_index, kGdSpellLineAbilityPatronize, 0);
             ClearPatronizeInArea(_this, pruned_spell_index);
         }
 ```
@@ -350,7 +350,7 @@ We return false if there is an active Interference over the target. The Patroniz
 The same check is used for the Shelter spell.
 
 ```
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, SHELTER_LINE))
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, kGdSpellLineAbilityShelter))
         {
             return 0;
         }
@@ -363,9 +363,9 @@ This means that the AoE iterator would hop to the next target, or the spell will
 The Patronize can refresh itself. It works almost the same as the Interference. Let's check whether the Patronize we're removing is not the same as the Patronize which we're trying to add.
 
 ```
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, PATRONIZE_LINE))
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, kGdSpellLineAbilityPatronize))
         {
-            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, spell->target.entity_index, PATRONIZE_LINE, spell_index);
+            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, spell->target.entity_index, kGdSpellLineAbilityPatronize, spell_index);
             if (spell_index != pruned_spell_index && pruned_spell_index != 0)
 ```
 
@@ -412,9 +412,9 @@ else if (scenario == 3)
 ```
 If there is the Patronize affecting the target, let's remove it from the spellcaster and from all targets affected with this instance of Patronize. 
 ```
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, PATRONIZE_LINE))
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityPatronize))
         {
-            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, PATRONIZE_LINE, 0);
+            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityPatronize, 0);
             ClearPatronizeInArea(_this, pruned_spell_index);
         }
 ```
@@ -426,14 +426,14 @@ To make this check, you'll need to access `&_this->active_spell_list` with anoth
 Finally, we have to check for whether there are more than one instance of the Shelter, and if that's true, remove the old instance. It's done in the same way we did it to the Interference and to the Patronize.
 
 ```
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, SHELTER_LINE))
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityShelter))
 ```
 
 We check for the spell.
 
 ```
         {
-            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, SHELTER_LINE, spell_index);
+            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityShelter, spell_index);
 ```
 We get the index of the Shelter, telling the method to ignore the spell which triggered the refresh handler. If the method returns value other than 0, it means there are more than one instance of the Shelter. 
 
@@ -732,7 +732,7 @@ We scan figures from zero to the latest. We can get the current amount of figure
 
 ```
     {
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, PATRONIZE_LINE) &&
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, kGdSpellLineAbilityPatronize) &&
             (figureAPI->getSpellJobStartNode(_this->SF_CGdFigure, target_index) != 0))
 ```
 We check every figure for whether it's currently affected with the spell belonging to the Patronize Spell Type. Also, we add another check for safety to know whether there are still active spell nodes over a target.
