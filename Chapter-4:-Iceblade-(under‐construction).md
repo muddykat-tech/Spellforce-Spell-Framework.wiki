@@ -23,7 +23,7 @@
 
 # Bonus: Diagram of Hit Phases
 
-Because various abilities might modify the attack effect, the hits are resolved in a few steps. The crucial steps which drastically alternate the attack effect (for example, turn the hit into oneshot) are resolved earlier. Numerical bonuses (for example, weapon enchantments) are resolved the last. On Hit Handler can be configured to intercept the incoming damage during almost any phase.
+Because various abilities might modify a hit, the hits are resolved in a few steps. The crucial steps which drastically alternate the consequences of the hit (for example, turn the hit into oneshot) are resolved earlier. Numerical bonuses (for example, weapon enchantments) are resolved in the last turn. The On Hit Handler can be set to intercept the incoming damage during almost of any phases.
 
 ![image](https://github.com/user-attachments/assets/e3b4df54-b786-4802-89b0-59f2376adedc)
 
