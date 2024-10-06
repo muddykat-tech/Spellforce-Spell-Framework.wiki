@@ -11,7 +11,7 @@
 * Create Refresh Handler which prevents the spell from being stacked
 
 **3. On hit handler**
-* Return the damage unchanged if it's equal to 0 or to 0xf777 (instant kill by Critical Strikes)
+* Return the damage unchanged if it's equal to 0 or to 0xf777 (oneshot provided with Critical Strikes)
 * If damage is done in melee, subtract the specific percentage out of total damage
 * Modify this percentage with target's resistance to Ice 
 * Deal modified damage to a target with toolboxAPI
@@ -20,5 +20,12 @@
 # Before you start
 
 # Coding part
+
+# Bonus: Diagram of Hit Phases
+
+Because various abilities might modify the attack effect, the hits are resolved in a few steps. The crucial steps which drastically alternate the attack effect (for example, turn the hit into oneshot) are resolved earlier. Numerical bonuses (for example, weapon enchantments) are resolved the last. On Hit Handler can be configured to intercept the incoming damage during almost any phase.
+
+![image](https://github.com/user-attachments/assets/e3b4df54-b786-4802-89b0-59f2376adedc)
+
 
 The full source code of this example can be downloaded [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/iceblade/iceblade.cpp).
