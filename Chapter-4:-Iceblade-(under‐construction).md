@@ -19,6 +19,23 @@
 
 # Before you start
 
+The Iceblade will be an individual spell lasting for certain time. It converts a specified percentage of damage dealt by each of the caster's melee attacks into Ice damage, which might make attack more dangerous against enemies with high armor rating or with vulnerability to fire.
+
+Before you start working on your code, we recommend that you complete the following steps:
+
+* You should create a new Spell Type for the Iceblade spell in GameData.cff.
+
+* You should create at least one spell using the new Spell Type.
+
+* You should link the new spell to an existing scroll or create the new spell scroll for this.
+
+You should create new spell matching the reserved Spell Type. It's important to set the spell as belonging to Ice magic (assigning values 5, 2, 1 to all three fields in **Requirements 1** line respectively), because the game automatically determines depending on that what damage type the original damage will be converted to.
+
+The Iceblade has got only two parameters, the first for percentage of damage converted into ice (integer spanning from 1 to 100), the second for spell duration (milliseconds).
+
+![image](https://github.com/user-attachments/assets/cfcbeae9-f0d7-48d0-861e-91e5a716cd52)
+
+
 # Coding part
 
 # Bonus: Diagram of Hit Phases
