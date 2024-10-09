@@ -17,4 +17,4 @@ Sorry for the inconvenience
 
 [Chapter 3: Interference spell (Reducing damage from incoming spells & alternating vanilla spells)](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-3:-Interference-(under-construction))
 
-[Chapter 4: Iceblade spell (Converting damage into two types with On Hit handler)](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-4:-Iceblade-(under%E2%80%90construction))
+[Chapter 4: Iceblade spell (Converting damage into two types using On Hit handler)](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-4:-Iceblade-(under%E2%80%90construction))
