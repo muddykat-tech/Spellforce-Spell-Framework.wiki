@@ -33,8 +33,7 @@ You should create new spell matching the reserved Spell Type. It's important to 
 
 The Iceblade has got only two parameters, the first for percentage of damage converted into ice (integer spanning from 1 to 100), the second for spell duration (milliseconds).
 
-![image](https://github.com/user-attachments/assets/cfcbeae9-f0d7-48d0-861e-91e5a716cd52)
-
+![image](https://github.com/user-attachments/assets/65c7c9a1-a5ef-4a29-b5e4-486df2ace523)
 
 # Coding part
 
