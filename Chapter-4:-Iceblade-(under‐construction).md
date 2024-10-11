@@ -86,7 +86,7 @@ The spell employing the On Hit handler works in the manner similar to the Deal D
 2. We raise the flag `F_CHECK_SPELLS_BEFORE_JOB` for the figure (the caster). The On Hit handler won't work without this flag.
 3. We raise the flag `F_CHECK_SPELLS_BEFORE_JOB2` for the spell. This isn't obligatory, but it's helpful for the sake of optimization.
 4. We add the visual effect to the spellcaster which will last as long as the spell is active (sadly the visual effect will be visible only if we edit lua scripts in proper way, but we still have to provide this part of code).
-5. We disable the spell from being triggered for certain amount of in-game ticks with editing the `_this->active_spell_list[spell_index].to_do_count` property. The amount of in-game ticks is obtained from spell data (loaded from _GameData.cff_).
+5. We disable the spell from being triggered for certain amount of in-game ticks with `to_do_count` trick. We load the spell duration specified in milliseconds from _GameData.cff_ and divide it by 100 to make it match the corresponding amount of in-game ticks. 
 
 **Tick 1:**
 
