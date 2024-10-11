@@ -158,9 +158,24 @@ In advance, feel free to skip this part if you feel you have already grapsed the
 
 The core problem is that the spell is considered as applied to the spellcaster since the moment it was casted. It means that the target becomes considered as being affected the Iceblade by game engine even _before_ the Refresh handler was triggered. We have to distinct between the old instance (if there is any) and between the new instance (we mean the instance which triggered the Refresh handler).
 
-We can easily do this using spell indexes. The Refresh handler gives us the spell index of the spell which triggered the refresh check. We can also run a check to get the index of a spell with the given type (ICEBLADE) which is currently affecting the target. Moreover, we can force this check to omit the specific index. In case it finds the index we told it to skip and not other suitable index, it would 0 instead.
+We can easily do this using spell indexes. The Refresh handler gives us the spell index of the spell which triggered the refresh check. We can also run a check to get the index of a spell with the given type (ICEBLADE) which is currently affecting the target. Moreover, we can force this check to omit the specific index. In case it finds the index we told it to skip and not other suitable index, it would return 0 instead.
+
+```
+uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, ICEBLADE_LINE, spell_index);
+```
 
 Hence, we should run a check. If we get some other spell index than the index we got with the Refresh handler, we should clear flags from the target and terminate that spell. 
+
+```
+    if (pruned_spell_index != 0)
+    // if there is an old instance, we must remove this to make a space for new one
+    {
+        spellAPI->figTryClrCHkSPlBfrJob2(_this, pruned_spell_index);
+        spellAPI->figClrChkSplBfrChkBattle(_this, pruned_spell_index, 0);
+        spellAPI->removeDLLNode(_this, pruned_spell_index);
+        spellAPI->setEffectDone(_this, pruned_spell_index, 0);
+    }
+```
 
 Regardless of whether we removed the old instance or not, we should make the Refresh handler return true, because the target is clean (now).
 
