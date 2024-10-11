@@ -39,15 +39,42 @@ The Iceblade has got only two parameters, the first for percentage of damage con
 
 ## Initialization
 
-## Common handlers
+The initialization follows virtually the same template as before. You should make the initial declarations (announce global variables for the framework structures, make macros for custom Spell Type and Spell Job) and create three main functions such as `DllMain`, `RegisterMod` and `InitModule`. The spell is going to employ the five handlers at total. Four of them are well-known to us from the previous chapters. The fifth will be On Hit handler.
 
-### Spell Type
+The On Hit handler is triggered whenever the target affected with a spell employing this handler attacks an enemy or alternatively gets hit by the enemy. The On Hit handler is used as part of vanilla abilities and spells such as Trueshot, Berserk, Critical Hits, Assistance and some others. This handler intercepts the damage before it's dealt and allows us to modify it. Then the handler returns the damage and game engine processes the new value according to usual logic, for example, reduces damage by the armor rating and subtracts the final value from the enemy's health. 
 
-### Spell Effect
+The framework allows to intercept the damage at different phases of calculations. There are five phases in total, and six moments when we can intercept the incoming damage. These phases will be described in details in [the section below.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-4:-Iceblade-(under%E2%80%90construction)#bonus-diagram-of-hit-phases)   
 
-### Spell Refresh
+The section of `InitModule` function with handlers linking will look like this:
 
-### Spell End
+```
+    registrationAPI->linkTypeHandler(iceblade_spell, &iceblade_type_handler);
+    registrationAPI->linkEffectHandler(iceblade_spell, ICEBLADE_JOB, &iceblade_effect_handler);
+    registrationAPI->linkRefreshHandler(iceblade_spell, &iceblade_refresh_handler);
+    registrationAPI->linkOnHitHandler(iceblade_spell, &iceblade_onhit_handler, PHASE_4);
+    registrationAPI->linkEndHandler(iceblade_spell, &iceblade_end_handler);
+```
+
+The On Hit handler is registered with the `linkOnHitHandler` function of registration API. The last argument can take values from _PHASE_0_ to _PHASE_5_. We recommend to use the phase 4 or phase 5 for the Iceblade, because we want to bypass only armor rating with our spell. We don't want to interrupt the other spells which also affect the damage.
+
+The Spell Type handler will remain the same as for previous persistent spells we made. We must link the Spell Type with its Spell Job and initialize the XData key within the spell which controls spell ticks counter.
+
+```
+void __thiscall iceblade_type_handler(SF_CGdSpell *_this, uint16_t spell_index)`
+{
+    _this->active_spell_list[spell_index].spell_job = ICEBLADE_JOB;
+    spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
+}
+```
+
+
+## Common logic
+
+### Spell Effect handler
+
+### Spell Refresh handler
+
+### Spell End handler
 
 ## On Hit handler
 
