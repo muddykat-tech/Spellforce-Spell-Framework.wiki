@@ -37,6 +37,20 @@ The Iceblade has got only two parameters, the first for percentage of damage con
 
 # Coding part
 
+## Initialization
+
+## Common handlers
+
+### Spell Type
+
+### Spell Effect
+
+### Spell Refresh
+
+### Spell End
+
+## On Hit handler
+
 # Bonus: Diagram of Hit Phases
 
 Because various abilities might modify a hit, the hits are resolved in a few steps. The crucial steps which drastically alternate the consequences of the hit (for example, turn the hit into oneshot) are resolved earlier. Numerical bonuses (for example, weapon enchantments) are resolved in the last turn. The On Hit Handler can be set to intercept the incoming damage during almost of any phases.
