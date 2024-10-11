@@ -152,7 +152,54 @@ The Spell Effect handler will be complete with the tick 1 is finished. The code 
 
 ### Spell Refresh handler
 
+It won't be something new to tell that this framework operates under the idea that persistent custom spells shouldn't be allowed to being stacked one over another. The active instance should be replaced with the new one, or should prevent the new one from being applied to the affected target. The former is how we implemented the Interference in previous chapter. The latter is how we made the Shieldwall spell. Both of them are suitable for our purposes, but the former sounds more user-friendly and we'll go with that in this chapter. Good news that won't have to check for any other spells or abilities as we did with the Interference. Since the Iceblade logic is unique among other spells, we'll have to deal only with the Iceblade and only with that.
+
+In advance, feel free to skip this part if you feel you have already grapsed the idea behind this. Below we'll just recapitulate the same algorithm which we used for the Interference in the previous chapter.
+
+The core problem is that the spell is considered as applied to the spellcaster since the moment it was casted. It means that the target becomes considered as being affected the Iceblade by game engine even _before_ the Refresh handler was triggered. We have to distinct between the old instance (if there is any) and between the new instance (we mean the instance which triggered the Refresh handler).
+
+We can easily do this using spell indexes. The Refresh handler gives us the spell index of the spell which triggered the refresh check. We can also run a check to get the index of a spell with the given type (ICEBLADE) which is currently affecting the target. Moreover, we can force this check to omit the specific index. In case it finds the index we told it to skip and not other suitable index, it would 0 instead.
+
+Hence, we should run a check. If we get some other spell index than the index we got with the Refresh handler, we should clear flags from the target and terminate that spell. 
+
+Regardless of whether we removed the old instance or not, we should make the Refresh handler return true, because the target is clean (now).
+
+The full code will be short and it will look like this:
+
+```
+int __thiscall iceblade_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+    uint16_t source_index = spell->source.entity_index;
+
+    uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, ICEBLADE_LINE, spell_index);
+
+    if (pruned_spell_index != 0)
+    // if there is an old instance, we must remove this to make a space for new one
+    {
+        spellAPI->figTryClrCHkSPlBfrJob2(_this, pruned_spell_index);
+        spellAPI->figClrChkSplBfrChkBattle(_this, pruned_spell_index, 0);
+        spellAPI->removeDLLNode(_this, pruned_spell_index);
+        spellAPI->setEffectDone(_this, pruned_spell_index, 0);
+    }
+
+    return 1;
+}
+```
+
 ### Spell End handler
+
+The Spell End handler is even shorter. This is essentially the tick 1, reiterated separately for the cases where Spell Effect handler wasn't finished correctly for some reasons.
+
+```
+void __thiscall iceblade_end_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    spellAPI->figTryClrCHkSPlBfrJob2(_this, spell_index);
+    spellAPI->figClrChkSplBfrChkBattle(_this, spell_index, 0);
+    spellAPI->removeDLLNode(_this, spell_index);
+    spellAPI->setEffectDone(_this, spell_index, 0);
+}
+```
 
 ## On Hit handler
 
