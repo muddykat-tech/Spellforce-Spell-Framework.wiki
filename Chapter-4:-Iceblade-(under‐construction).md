@@ -72,11 +72,91 @@ void __thiscall iceblade_type_handler(SF_CGdSpell *_this, uint16_t spell_index)`
 
 ### Spell Effect handler
 
+The spell employing the On Hit handler works in the manner similar to the Deal Damage handler. Its main logic is contained within the On Hit handler. Its Spell Effect handler controls only spell duration and sets up the flags which allow the On Hit handler to be called by in-game events. It means that the Iceblade's Spell Effect handler will repeat the such of the Interference spell. Let's remember how it's done.
+
+
+**General:**
+
+1. We learn the current tick (can be 0 or 1)
+2. We increase the ticks passed by 1.
+
+**Tick 0:**
+
+1. We check whether the spell can be applied to the caster with `checkCanApply`. This triggers the Refresh handler, which removes the previous instance of the Iceblade. We make the spell refreshable on purpose, it means that the new instance would always override the old, effectively renewing the Iceblade duration.
+2. We raise the flag `F_CHECK_SPELLS_BEFORE_JOB` for the figure (the caster). The On Hit handler won't work without this flag.
+3. We raise the flag `F_CHECK_SPELLS_BEFORE_JOB2` for the spell. This isn't obligatory, but it's helpful for the sake of optimization.
+4. We add the visual effect to the spellcaster which will last as long as the spell is active (sadly the visual effect will be visible only if we edit lua scripts in proper way, but we still have to provide this part of code).
+5. We disable the spell from being triggered for certain amount of in-game ticks with editing the `_this->active_spell_list[spell_index].to_do_count` property. The amount of in-game ticks is obtained from spell data (loaded from _GameData.cff_).
+
+**Tick 1:**
+
+1. We put down the flag `F_CHECK_SPELLS_BEFORE_JOB`.
+2. We put down the flag `F_CHECK_SPELLS_BEFORE_JOB2`.
+3. We end the spell.
+
+
+The general section of the code will be this:
+
+```
+void __thiscall iceblade_effect_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+    uint32_t current_tick = spellAPI->getXData(_this, spell_index, SPELL_TICK_COUNT_AUX);
+    spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
+
+```
+The full tick 0 implementation will look like this:
+```
+    if (current_tick == 0)
+    {
+        if (spellAPI->checkCanApply(_this, spell_index))
+        {
+            SF_CGdResourceSpell spell_data;
+            spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
+
+            uint16_t source_index = _this->active_spell_list[spell_index].source.entity_index;
+
+            _this->SF_CGdFigure->figures[source_index].flags |= F_CHECK_SPELLS_BEFORE_JOB;
+            _this->active_spell_list[spell_index].flags |= CHECK_SPELLS_BEFORE_JOB2;
+
+            SF_CGdTargetData relative_data;
+            figureAPI->getPosition(_this->SF_CGdFigure, &relative_data.position, source_index);
+            relative_data.entity_type = 4;
+            relative_data.entity_index = 0;
+            uint32_t unused;
+
+            SF_Rectangle aux_data;
+            aux_data.partA = 0;
+            aux_data.partB = 0;
+            spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0, &aux_data);
+
+            uint16_t ticks_interval = spell_data.params[1];
+            _this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
+        }
+    }
+```
+
+The Spell Effect handler will be complete with the tick 1 is finished. The code for tick 1 will look like this:
+
+```
+    else
+    // the current_tick is 1
+    {
+        spellAPI->figTryClrCHkSPlBfrJob2(_this, spell_index);
+        spellAPI->figClrChkSplBfrChkBattle(_this, spell_index, 0);
+        spellAPI->removeDLLNode(_this, spell_index);
+        spellAPI->setEffectDone(_this, spell_index, 0);
+    }
+}
+```
+
 ### Spell Refresh handler
 
 ### Spell End handler
 
 ## On Hit handler
+
+# Bonus: Reflection of arrows (?)
 
 # Bonus: Diagram of Hit Phases
 
