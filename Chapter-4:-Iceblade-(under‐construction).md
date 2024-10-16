@@ -19,7 +19,7 @@
 
 # Before you start
 
-The Iceblade will be an individual spell lasting for certain time. It converts a specified percentage of damage dealt by each of the caster's melee attacks into Ice damage, which might make attack more dangerous against enemies with high armor rating or with Ice vulnerability.
+The Iceblade will be an individual spell lasting for certain time. It converts a specified percentage of damage dealt by each of the caster's melee attacks into ice damage, which might make attack more dangerous against enemies with high armor rating or with ice vulnerability.
 
 Before you start working on your code, we recommend that you complete the following steps:
 
@@ -149,7 +149,6 @@ The Spell Effect handler will be complete with the tick 1 is finished. The code 
 
 ```
     else
-    // the current_tick is 1
     {
         spellAPI->figTryClrCHkSPlBfrJob2(_this, spell_index);
         spellAPI->figClrChkSplBfrChkBattle(_this, spell_index, 0);
@@ -239,7 +238,7 @@ uint16_t __thiscall iceblade_onhit_handler(SF_CGdFigureJobs *_this, uint16_t sou
 
 When this handler gets triggered, it returns us the index of an attacking figure (source_index), the index of a figure getting hit (target_index) and amount of the damage intercepted at the given phase of damage calculations. Knowing these values, we can check whether the attack was melee and initialize the main logic of the spell, if this condition is met.
 
-Before we get to the main logic, it will be wise to cut off any blind valleys which make our spell redundant. In the case of the Iceblade there are possible two such situations. We may ignore the Iceblade if the attack dealt 0 damage, or when the attack was transformed into oneshot with Critical Strikes ability.
+Before we get to the main logic, it will be wise to cut off any blind alleys which make our spell redundant. In the case of the Iceblade there are two such situations possible. We may ignore the Iceblade if the attack dealt 0 damage, or when the attack was transformed into oneshot with Critical Strikes ability.
 
 The Critical Strikes employs its own On Hit handler as well, but it has higher priority than the Iceblade's one (at least, assuming you set handler's phase as 2 or 3 or more). The Critical Strikes turns an attack into oneshot by increasing its damage to insanely high value `0x7fff`. Hence, we can use this number to detect the Critical Strikes effect instead of inventing more complicated checks.
 
@@ -252,13 +251,15 @@ The interruption block will be short:
     }
 ```
 
-We got rid of the possible blind valleys, but here comes another problem. We don't know the Iceblade spell index directly from the handler. Unlike majority of other handlers we worked with, the On Hit handler global object `_this` belongs to `SF_CGdFigureJobs` type instead of `SF_CGdSpell`. This is rectifiable, but would require us remembering about some nuances when using familiar functions from other spells we made before.
+We cut down the blind alleys, but here comes another problem. Unlike as with the most of other handlers we worked with, we don't get the Iceblade spell index directly from the handler. It works as such, because the On Hit handler global object `_this` belongs to `SF_CGdFigureJobs` type instead of `SF_CGdSpell`. This is rectifiable, but would require us remembering about some nuances when using familiar functions from other spells we made before.
 
 To get the Iceblade index, we'd have to manually obtain it searching through the list of active spells over the source figure. 
 
-```uint16_t spell_index = toolboxAPI->getSpellIndexOfType(_this->CGdFigureToolBox, source_index, ICEBLADE_LINE, 0);```
+```
+uint16_t spell_index = toolboxAPI->getSpellIndexOfType(_this->CGdFigureToolBox, source_index, ICEBLADE_LINE, 0);
+```
 
-We learnt the spell index above. Knowing it, we we can load Spell Data from _GameData.cff_ and also obtain some spell identifiers such as id or job which we'll need later. 
+We learnt the spell index above. Knowing it, we we can load Spell Data from _GameData.cff_ and also obtain some spell identifiers such as Spell ID or Spell Job which we'll need later. 
 
 ```
     SF_GdSpell *spell = &_this->CGdSpell->active_spell_list[spell_index];
@@ -271,8 +272,78 @@ We learnt the spell index above. Knowing it, we we can load Spell Data from _Gam
     spellAPI->getResourceSpellData(_this->CGdResource, &spell_data, effect_info.spell_id);
 ```
 
+Now we have to check whether the attack triggering the handler was melee. To do so, we can use the new type called `action`. This type can store the action which is currently performed by the figure. 
 
+```
+    SF_SGtFigureAction action;
+    figureAPI->getTargetAction(_this->CGdFigure, &action, source_index);
+```
 
+Sadly, the function `isMeleeAttack` hasn't been made yet. We'd have to work with numbers defining action's type manually. The values `10000` and `0x2711` correspond to the melee attack.
+
+```
+    bool isMeleeAttack = 0;
+    if ((action.type == 10000) || (action.type == 0x2711))
+    {
+        isMeleeAttack = 1;
+    }
+```
+
+If the attack was melee, it's time to start dividing damage into two types in accordance with the spell description. 
+
+```
+    if (isMeleeAttack)
+    {
+```
+
+Before applying ice half of damage, we should mitigate it with the target's resistance to ice. The function which returns ice resistance is universal function named `getChanceToResistSpell`, we have employed it once in Chapter 1. The tricky moment is this function automatically determines which resistance it should obtain depending on the attacking spell main skill. In order to identify spell, this function accepts structure of `SF_SpellEffectInfo` type. Gladly, we've declared such structure and filled it with Spell ID and Spell Job above.
+
+```
+        uint16_t frost_resistance = spellAPI->getChanceToResistSpell(_this->CGdSpell->unkn2, source_index, target_index, effect_info);
+```
+
+We learnt the target's resistance. Let's convert the damage. We can do so in a following way: first we multiply the total damage by the specific percentage and store ice damage into local variable, because we'll need to use this value only within the On Hit handler. 
+
+```
+uint16_t ice_damage = uint16_t(damage * spell_data.params[0] / 100);
+```
+
+Then we reduce the total damage by the given value. In case the spell percentage is set higher than 100 for some reasons, we should prevent the physical damage going negative after conversion.  
+
+```
+        if (damage >= ice_damage)
+        {
+            damage -= ice_damage;
+        }
+        else
+        {
+            damage = 0;
+        }
+```
+
+Remember, that we deal ice damage directly within the handler. Though it won't be restrained with target's armor, it shouldn't be allowed to bypass anything. Before dealing ice damage, we should mitigate it with the target's resistance. 
+
+```
+ice_damage -= uint16_t((ice_damage * frost_resistance) / 100);
+```
+
+`DealDamage` of toolbox group requires us to give it a couple of arguments such as toolbox object, source and target indexes, amount of damage and also requires us to specify whether the damage comes from a spell. What the last two parameters are used for is currently unknown.
+
+To indicate that the damage we deal isn't physical, we should flag it as damage coming from the spell.
+
+```
+toolboxAPI->dealDamage(_this->CGdFigureToolBox, source_index, target_index, ice_damage, 1, 0, 0);
+}
+```
+
+Ice damage was applied to the target. Let's close this block and return physical damage to the game engine. We don't have to deal it manually, because the game engine will apply it automatically after finishing all subsequent calculations. Alternatively, this line would return the unchanged physical damage in case the attack wasn't melee.
+
+```
+return damage;
+}
+```
+
+With that the On Hit handler is finished, and the spell is complete.
 
 # Bonus: Reflection of arrows (?)
 
