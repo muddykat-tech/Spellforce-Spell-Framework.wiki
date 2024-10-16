@@ -19,7 +19,7 @@
 
 # Before you start
 
-The Iceblade will be an individual spell lasting for certain time. It converts a specified percentage of damage dealt by each of the caster's melee attacks into Ice damage, which might make attack more dangerous against enemies with high armor rating or with vulnerability to fire.
+The Iceblade will be an individual spell lasting for certain time. It converts a specified percentage of damage dealt by each of the caster's melee attacks into Ice damage, which might make attack more dangerous against enemies with high armor rating or with Ice vulnerability.
 
 Before you start working on your code, we recommend that you complete the following steps:
 
@@ -37,9 +37,18 @@ The Iceblade has got only two parameters, the first for percentage of damage con
 
 # Coding part
 
+From the coding perspective, damage will be divided into two types, physical and ice, in the following way. When the spellcaster under the Iceblade spell effect makes a melee attack:
+
+1. We split the damage value into physical and ice damage according to the percentage determined in Spell Data.
+2. We obtain the target's ice resistance and reduce the ice damage value accordingly.
+3. We apply ice damage to the target directly as part . We flag ice damage as spell damage.
+4. We make the On Hit handler return the physical damage and the game engine proceeds with the reduced value as usual (applies armor mitigation and removes the final value from the target's health). 
+
 ## Initialization
 
-The initialization follows virtually the same template as before. You should make the initial declarations (announce global variables for the framework structures, make macros for custom Spell Type and Spell Job) and create three main functions such as `DllMain`, `RegisterMod` and `InitModule`. The spell is going to employ the five handlers at total. Four of them are well-known to us from the previous chapters. The fifth will be On Hit handler.
+The initialization follows virtually the same template as before. You should make the initial declarations (announce global variables for the framework structures, make macros for custom Spell Type and Spell Job) and create three main functions such as `DllMain`, `RegisterMod` and `InitModule`. To ease the job, you could use the default spell template from the repository [here.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/template/spellforce_template.cpp)
+
+The spell is going to employ the five handlers at total. Four of them are well-known to us from the previous chapters. The fifth will be On Hit handler.
 
 The On Hit handler is triggered whenever the target affected with a spell employing this handler attacks an enemy or alternatively gets hit by the enemy. The On Hit handler is used as part of vanilla abilities and spells such as Trueshot, Berserk, Critical Hits, Assistance and some others. This handler intercepts the damage before it's dealt and allows us to modify it. Then the handler returns the damage and game engine processes the new value according to usual logic, for example, reduces damage by the armor rating and subtracts the final value from the enemy's health. 
 
@@ -177,7 +186,7 @@ Hence, we should run a check. If we get some other spell index than the index we
     }
 ```
 
-Regardless of whether we removed the old instance or not, we should make the Refresh handler return true, because the target is clean (now).
+Regardless of whether we removed the old instance or not, we should make the Refresh handler return true, because the target is clean.
 
 The full code will be short and it will look like this:
 
@@ -218,7 +227,19 @@ void __thiscall iceblade_end_handler(SF_CGdSpell *_this, uint16_t spell_index)
 
 ## On Hit handler
 
-The main spell logic of Iceblade will be implemented with a completely new handler - the On Hit handler. It was shortly explained in [Initialization paragraph](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-4:-Iceblade-(under%E2%80%90construction)#initialization), but let's get to it in more details.
+The main spell logic of Iceblade will be implemented with a completely new handler - the On Hit handler. It was shortly characterized in [Initialization paragraph](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-4:-Iceblade-(under%E2%80%90construction)#initialization), but let's explain it in more details.
+
+The On Hit handler gets triggered when the figure which is currently under the effect of a spell linked with this handler makes a hit. The handler intercepts damage dealt at certain point of damage calculations allowing us to modify the damage value according to the spell logic. When we did everything we need according to the spell logic, we return the damage value, and the game engine processes the modified value through all unfinished phases. The On Hit handler is somewhat similar to Deal Damage handler, **but it allows to intercept the damage value before it's actually applied to the target's statistics.**
+
+The On Hit handler is declared in the following way:
+
+```
+uint16_t __thiscall iceblade_onhit_handler(SF_CGdFigureJobs *_this, uint16_t source_index, uint16_t target_index, uint16_t damage)
+```
+
+When this handler gets triggered, it returns us the global object, the source index (index of the attacking figure), the target index (index of the figure being hit) and the damage value.
+
+
 
 # Bonus: Reflection of arrows (?)
 
