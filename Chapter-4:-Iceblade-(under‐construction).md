@@ -237,7 +237,40 @@ The On Hit handler is declared in the following way:
 uint16_t __thiscall iceblade_onhit_handler(SF_CGdFigureJobs *_this, uint16_t source_index, uint16_t target_index, uint16_t damage)
 ```
 
-When this handler gets triggered, it returns us the global object, the source index (index of the attacking figure), the target index (index of the figure being hit) and the damage value.
+When this handler gets triggered, it returns us the index of an attacking figure (source_index), the index of a figure getting hit (target_index) and amount of the damage intercepted at the given phase of damage calculations. Knowing these values, we can check whether the attack was melee and initialize the main logic of the spell, if this condition is met.
+
+Before we get to the main logic, it will be wise to cut off any blind valleys which make our spell redundant. In the case of the Iceblade there are possible two such situations. We may ignore the Iceblade if the attack dealt 0 damage, or when the attack was transformed into oneshot with Critical Strikes ability.
+
+The Critical Strikes employs its own On Hit handler as well, but it has higher priority than the Iceblade's one (at least, assuming you set handler's phase as 2 or 3 or more). The Critical Strikes turns an attack into oneshot by increasing its damage to insanely high value `0x7fff`. Hence, we can use this number to detect the Critical Strikes effect instead of inventing more complicated checks.
+
+The interruption block will be short:
+
+```
+    if (damage == 0 || damage == 0x7fff)
+    {
+        return damage;
+    }
+```
+
+We got rid of the possible blind valleys, but here comes another problem. We don't know the Iceblade spell index directly from the handler. Unlike majority of other handlers we worked with, the On Hit handler global object `_this` belongs to `SF_CGdFigureJobs` type instead of `SF_CGdSpell`. This is rectifiable, but would require us remembering about some nuances when using familiar functions from other spells we made before.
+
+To get the Iceblade index, we'd have to manually obtain it searching through the list of active spells over the source figure. 
+
+```uint16_t spell_index = toolboxAPI->getSpellIndexOfType(_this->CGdFigureToolBox, source_index, ICEBLADE_LINE, 0);```
+
+We learnt the spell index above. Knowing it, we we can load Spell Data from _GameData.cff_ and also obtain some spell identifiers such as id or job which we'll need later. 
+
+```
+    SF_GdSpell *spell = &_this->CGdSpell->active_spell_list[spell_index];
+
+    SF_SpellEffectInfo effect_info;
+    effect_info.spell_id = spell->spell_id;
+    effect_info.job_id = spell->spell_job;
+
+    SF_CGdResourceSpell spell_data;
+    spellAPI->getResourceSpellData(_this->CGdResource, &spell_data, effect_info.spell_id);
+```
+
 
 
 
@@ -245,7 +278,7 @@ When this handler gets triggered, it returns us the global object, the source in
 
 # Bonus: Diagram of Hit Phases
 
-Because various abilities might modify a hit, the hits are resolved in a few steps. The crucial steps which drastically alternate the consequences of the hit (for example, turn the hit into oneshot) are resolved earlier. Numerical bonuses (for example, weapon enchantments) are resolved in the last turn. The On Hit Handler can be set to intercept the incoming damage during almost of any phases.
+Because various abilities might modify a hit and we want them to not contradict each other, the hits are resolved in a few steps. The crucial steps which drastically alternate the consequences of the hit (for example, turn the hit into oneshot) are resolved earlier. Numerical bonuses (for example, weapon enchantments) are resolved in the last turn. The On Hit Handler can be set to intercept the incoming damage during almost of any phases.
 
 ![image](https://github.com/user-attachments/assets/e3b4df54-b786-4802-89b0-59f2376adedc)
 
