@@ -9,7 +9,7 @@ Sorry for the inconvenience
 
 ## How to:
 
-[Chapter 0: Build environment](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-0:-Build-environment-(under-construction))
+[Chapter 0: Build environment](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-0:-Build-environment)
 
 [Chapter 1: Ignite spell (persistent damage)](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-1:-Ignite-spell-(under-construction))
 
