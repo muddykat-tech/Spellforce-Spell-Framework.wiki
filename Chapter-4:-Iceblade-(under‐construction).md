@@ -343,7 +343,7 @@ return damage;
 }
 ```
 
-With that the On Hit handler is finished, and the spell is complete.
+With that line the On Hit handler is finished, and so is the spell. It is ready to be compiled and tested. However, this chapter isn't finished yet. We've prepared two bonus paragraphs for you to detail some unobvious nuances of On Hit handler.
 
 # Bonus: Reflection of arrows (?)
 
