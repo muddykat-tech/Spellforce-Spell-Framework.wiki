@@ -327,7 +327,7 @@ Remember, that we deal ice damage directly within the handler. Though it won't b
 ice_damage -= uint16_t((ice_damage * frost_resistance) / 100);
 ```
 
-`DealDamage` of toolbox group requires us to give it a couple of arguments such as toolbox object, source and target indexes, amount of damage and also requires us to specify whether the damage comes from a spell. What the last two parameters are used for is currently unknown.
+`DealDamage` of toolbox group requires us to give it a couple of arguments such as toolbox object, source and target indexes, amount of damage and also requires us to specify whether the damage comes from a spell and from a ranged or from melee attack. What the last parameter is used for is currently unknown.
 
 To indicate that the damage we deal isn't physical, we should flag it as damage coming from the spell.
 
