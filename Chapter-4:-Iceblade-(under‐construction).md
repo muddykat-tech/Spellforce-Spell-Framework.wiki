@@ -218,6 +218,8 @@ void __thiscall iceblade_end_handler(SF_CGdSpell *_this, uint16_t spell_index)
 
 ## On Hit handler
 
+The main spell logic of Iceblade will be implemented with a completely new handler - the On Hit handler. It was shortly explained in [Initialization paragraph](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-4:-Iceblade-(under%E2%80%90construction)#initialization), but let's get to it in more details.
+
 # Bonus: Reflection of arrows (?)
 
 # Bonus: Diagram of Hit Phases
