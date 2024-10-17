@@ -11,7 +11,7 @@
 * Create Refresh Handler which prevents the spell from being stacked
 
 **3. On Hit handler**
-* Return the damage unchanged if it's equal to 0 or to 0xf777 (oneshot provided with Critical Strikes)
+* Return the damage unchanged if it's equal to 0 or to 0xf777 (oneshot provided with Critical Hits)
 * If damage is done in melee, subtract the specific percentage out of total damage
 * Reduce the subtracted damage by a percentage equal to target's resistance to ice 
 * Deal modified damage to a target with toolboxAPI function
@@ -234,9 +234,9 @@ uint16_t __thiscall iceblade_onhit_handler(SF_CGdFigureJobs *_this, uint16_t sou
 
 When this handler gets triggered, it returns us the index of an attacking figure (source_index), the index of a figure getting hit (target_index) and amount of the damage intercepted at the given phase of damage calculations. Knowing these values, we can check whether the attack was melee and initialize the main logic of the spell, if this condition is met.
 
-Before we get to the main logic, it will be wise to cut off any blind alleys which make our spell redundant. In the case of the Iceblade there are two such situations possible. We may ignore the Iceblade if the attack dealt 0 damage, or when the attack was transformed into oneshot with Critical Strikes ability.
+Before we get to the main logic, it will be wise to cut off any blind alleys which make our spell redundant. In the case of the Iceblade there are two such situations possible. We may ignore the Iceblade if the attack dealt 0 damage, or when the attack was transformed into oneshot with Critical Hits ability.
 
-The Critical Strikes employs its own On Hit handler as well, but it has higher priority than the Iceblade's one (at least, assuming you set handler's phase as 2 or 3 or more). The Critical Strikes turns an attack into oneshot by increasing its damage to insanely high value `0x7fff`. Hence, we can use this number to detect the Critical Strikes effect instead of inventing more complicated checks.
+The Critical Hits employs its own On Hit handler as well, but it has higher priority than the Iceblade's one (at least, assuming you set handler's phase as 2 or 3 or more). The Critical Hits turns an attack into oneshot by increasing its damage to insanely high value `0x7fff`. Hence, we can use this number to detect the Critical Hits effect instead of inventing more complicated checks.
 
 The interruption block will be short:
 
