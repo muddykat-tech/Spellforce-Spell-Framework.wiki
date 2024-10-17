@@ -21,7 +21,7 @@ The SFSF mod is a dynamic-link library written in C++ language. To use the funct
 ## C++ compiler
 The mod requires to be compiled with all its dependencies in order to become functional. The framework API uses threading classes, which is missing from the default GCC setup for Windows. 
 
-**NB:** It's obligatory to use 32-bit compiler. Otherwise the compilation would result in an error "Failed to load mod library".
+**NB:** It's obligatory to use 32-bit compiler. Otherwise the compilation would result in an error `Failed to load mod library`.
 
 You could use [this version](https://github.com/niXman/mingw-builds-binaries) to save your time (select the latest version of gcc available, 32 bit architecture, win32-style threads, the latest revision possible, msvcrt runtime).
 
@@ -57,7 +57,7 @@ bin/example_spell.sfm: ${MOD_OBJ} | bin lib
 	${CC} -o "$@" ${MOD_OBJ} ${DLL_LDFLAGS}
 ```
 
-This template can be used to compile any mod using this framework. In order to adapt this makefile for your own code, you should replace `example_spell.cpp` with the name of source file of your mod. 
+This template can be used to compile any mod using this framework. In order to adjust this makefile for your own code, you should replace `example_spell.cpp` with the name of source file of your mod. 
 
 To alternate the mod output name, it's necessary to replace `example_spell.sfm` with the name of your mod in the lines `all: bin/example_spell.sfm` and `bin/example_spell.sfm: ${MOD_OBJ} | bin lib`
 
