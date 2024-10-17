@@ -5,12 +5,12 @@
 * You should create at least one spell using the new Spell Type.
 * You should link the new spell to an existing scroll or create the new spell scroll for this.
 
-**2. Implementing usual handlers**
+**2. Implementing common handlers**
 * Create Spell Type Handler which links Spell Type to respective Spell Job and initializes _tick count_ as 0
 * Create Spell Effect Handler which governs spell duration
 * Create Refresh Handler which prevents the spell from being stacked
 
-**3. On Hit Handler**
+**3. On Hit handler**
 * Return the damage unchanged if it's equal to 0 or to 0xf777 (oneshot provided with Critical Strikes)
 * If damage is done in melee, subtract the specific percentage out of total damage
 * Reduce the subtracted damage by a percentage equal to target's resistance to ice 
@@ -345,8 +345,21 @@ With that line the On Hit handler is finished, and so is the spell. It is ready 
 
 # Bonus: Diagram of Hit Phases
 
-Because various abilities might modify a hit and we want them to not contradict each other, the hits are resolved in a few steps. The crucial steps which drastically alternate the consequences of the hit (for example, turn the hit into oneshot) are resolved earlier. Numerical bonuses (for example, weapon enchantments) are resolved in the last turn. The On Hit Handler can be set to intercept the incoming damage during almost of any phases.
+Because various abilities might modify a hit and we want them to not contradict each other, the hits are resolved in a few steps. The crucial steps which drastically alternate the consequences of the hit (for example, turn the hit into oneshot) are resolved earlier. Numerical bonuses (for example, weapon enchantments) are resolved in the last turn. The On Hit handler can be set to intercept the incoming damage during almost any of phases. The phases are numbered from 0 to 5. The phases are named _priorities_ in the diagram below.
 
+Phase 0 corresponds to...
+
+Phase 1 corresponds to...
+
+Phase 2 corresponds to...
+
+Phase 3 corresponds to...
+
+Phase 4 corresponds to...
+
+Phase 5 corresponds to...
+
+### Diagram
 ![image](https://github.com/user-attachments/assets/e3b4df54-b786-4802-89b0-59f2376adedc)
 
 
