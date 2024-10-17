@@ -176,7 +176,6 @@ Hence, we should run a check. If we get some other spell index than the index we
 
 ```
     if (pruned_spell_index != 0)
-    // if there is an old instance, we must remove this to make a space for new one
     {
         spellAPI->figTryClrCHkSPlBfrJob2(_this, pruned_spell_index);
         spellAPI->figClrChkSplBfrChkBattle(_this, pruned_spell_index, 0);
@@ -196,16 +195,13 @@ int __thiscall iceblade_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index
     uint16_t source_index = spell->source.entity_index;
 
     uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, ICEBLADE_LINE, spell_index);
-
     if (pruned_spell_index != 0)
-    // if there is an old instance, we must remove this to make a space for new one
     {
         spellAPI->figTryClrCHkSPlBfrJob2(_this, pruned_spell_index);
         spellAPI->figClrChkSplBfrChkBattle(_this, pruned_spell_index, 0);
         spellAPI->removeDLLNode(_this, pruned_spell_index);
         spellAPI->setEffectDone(_this, pruned_spell_index, 0);
     }
-
     return 1;
 }
 ```
@@ -305,7 +301,7 @@ Before applying ice half of damage, we should mitigate it with the target's resi
 We learnt the target's resistance. Let's convert the damage. We can do so in a following way: first we multiply the total damage by the specific percentage and store ice damage into local variable, because we'll need to use this value only within the On Hit handler. 
 
 ```
-uint16_t ice_damage = uint16_t(damage * spell_data.params[0] / 100);
+        uint16_t ice_damage = uint16_t(damage * spell_data.params[0] / 100);
 ```
 
 Then we reduce the total damage by the given value. In case the spell percentage is set higher than 100 for some reasons, we should prevent the physical damage going negative after conversion.  
@@ -324,7 +320,7 @@ Then we reduce the total damage by the given value. In case the spell percentage
 Remember, that we deal ice damage directly within the handler. Though it won't be restrained with target's armor, it shouldn't be allowed to bypass anything. Before dealing ice damage, we should mitigate it with the target's resistance. 
 
 ```
-ice_damage -= uint16_t((ice_damage * frost_resistance) / 100);
+        ice_damage -= uint16_t((ice_damage * frost_resistance) / 100);
 ```
 
 `DealDamage` of toolbox group requires us to give it a couple of arguments such as toolbox object, source and target indexes, amount of damage and also requires us to specify whether the damage comes from a spell and from a ranged or from melee attack. What the last parameter is used for is currently unknown.
@@ -332,14 +328,14 @@ ice_damage -= uint16_t((ice_damage * frost_resistance) / 100);
 To indicate that the damage we deal isn't physical, we should flag it as damage coming from the spell.
 
 ```
-toolboxAPI->dealDamage(_this->CGdFigureToolBox, source_index, target_index, ice_damage, 1, 0, 0);
-}
+        toolboxAPI->dealDamage(_this->CGdFigureToolBox, source_index, target_index, ice_damage, 1, 0, 0);
+    }
 ```
 
 Ice damage was applied to the target. Let's close this block and return physical damage to the game engine. We don't have to deal it manually, because the game engine will apply it automatically after finishing all subsequent calculations. Alternatively, this line would return the unchanged physical damage in case the attack wasn't melee.
 
 ```
-return damage;
+    return damage;
 }
 ```
 
