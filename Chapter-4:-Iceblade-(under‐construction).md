@@ -345,7 +345,15 @@ With that line the On Hit handler is finished, and so is the spell. It is ready 
 
 # Bonus: Diagram of Hit Phases
 
-Because various abilities might modify a hit and we want them to not contradict each other, the hits are resolved in a few steps. The crucial steps which drastically alternate the consequences of the hit (for example, turn the hit into oneshot) are resolved earlier. Numerical bonuses (for example, weapon enchantments) are resolved in the last turn. The On Hit handler can be set to intercept the incoming damage during almost any of phases. The phases are numbered from 0 to 5. The phases are named _priorities_ in the diagram below.
+Because various abilities might modify a hit and we want them to not contradict each other, the hits are resolved in a few steps. The crucial steps which drastically alternate the consequences of the hit (for example, turn the hit into oneshot) are resolved earlier. Numerical bonuses (for example, weapon enchantments) are resolved in the last turn. 
+
+The On Hit handler can be set to intercept the incoming damage during almost any of phases. The phases are numbered from 0 to 5. The rule of thumb is that the On Hit handler gets triggered in between the previous phase and the phase it is assigned to. For example, the On Hit handler assigned to `PHASE_4` would be triggered before weapon enchantments are added into damage calculations.
+
+The phases are named _priorities_ in the diagram below. The diagram reflects the phases order, however, it lacks some nuances. We will explain them now.
+
+Before phase 0 the equipment sets effects work. For example, the _Critical hand-to-hand hits_ set triples original damage before it gets modified with the _Durability_ or split between two figures with the _Assistance_.
+
+We can make the On Hit handler work after equipment set effect is done with  `PHASE_0` when linking up the handler.
 
 Phase 0 corresponds to...
 
@@ -359,7 +367,6 @@ Phase 4 corresponds to...
 
 Phase 5 corresponds to...
 
-### Diagram
 ![image](https://github.com/user-attachments/assets/e3b4df54-b786-4802-89b0-59f2376adedc)
 
 
