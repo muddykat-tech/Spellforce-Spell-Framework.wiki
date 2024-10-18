@@ -349,6 +349,8 @@ Because various abilities might modify a hit and we want them to not contradict 
 
 The On Hit handler can be set to intercept the incoming damage during almost any of phases. The phases are numbered from 0 to 5. The rule of thumb is that the On Hit handler gets triggered in between the previous phase and the phase it is assigned to. For example, the On Hit handler assigned to `PHASE_4` would be triggered before weapon enchantments are added into damage calculations.
 
+The custom spells occupying the same phase with vanilla spells are always triggered before vanilla spells. If two spells of the same group (e. g. two custom spells or two vanilla spells) take place during the same phase, they take turns according to their IDs with smaller numbers coming before greater.
+
 The phases are named _priorities_ in the diagram below. The diagram reflects the phases order, however, it lacks some nuances. We will explain them now.
 
 Before phase 0 the equipment sets effects work. For example, the _Critical hand-to-hand hits_ set triples original damage before it gets modified with the _Durability_ or split between allied units with the _Assistance_.
