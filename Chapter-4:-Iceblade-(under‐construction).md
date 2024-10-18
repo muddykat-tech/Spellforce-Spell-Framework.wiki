@@ -357,8 +357,6 @@ The On Hit handler which is assigned `PHASE_0` would work after equipment set ef
 
 * **Phase 0** stands for spells which might increase or decrease damage amount such as Berserk, Durability and others. You might notice that though the Iceblade alternates damage, we didn't put it in in this phase. We did so, because the Iceblade doesn't change the damage amount. It only divides it into two types.
 
-Please, ignore what diagram says about equipment sets being handled after modifier spells, this information is a bit outdated.
-
 * **Phase 1** is left empty now. You could place the custom effect here to get ahead of other spells such as _Critical Hits_ or _Assistance_.
 
 * **Phase 2** stands for two abilities: _the Critical Hits_ and _the Asisstance_. If the _Critical Hits_ turns the attack into oneshot, the _Assistance_ On Hit handler would be technically triggered, but instead of distributing damage evenly between nearby allied units, it would do nothing (would return full damage, which would be applied to the initial target in the end).
