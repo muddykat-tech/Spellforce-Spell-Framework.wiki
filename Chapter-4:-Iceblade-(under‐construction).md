@@ -355,21 +355,21 @@ Before phase 0 the equipment sets effects work. For example, the _Critical hand-
 
 The On Hit handler which is assigned `PHASE_0` would work after equipment set effect is done.
 
-In Phase 0 the game checks whether the target is affected with spells which might increase or decrease damage value such as Berserk, Durability and others. You might notice that though the Iceblade alternates damage, we didn't put it in in this phase. We did so, because the Iceblade doesn't change the damage amount. It only divides it into two types.
+* **Phase 0** stands for spells which might increase or decrease damage amount such as Berserk, Durability and others. You might notice that though the Iceblade alternates damage, we didn't put it in in this phase. We did so, because the Iceblade doesn't change the damage amount. It only divides it into two types.
 
 Please, ignore what diagram says about equipment sets being handled after modifier spells, this information is a bit outdated.
 
-In Phase 1 the game checks whether the attack is supposed to become oneshot, because it's influenced with Critical Hits ability for example. 
+* **Phase 1** is left empty now. You could place the custom effect here to get ahead of other spells such as _Critical Hits_ or _Assistance_.
 
-In Phase 2 the game checks for whether the damage can be split between allied units with the _Assistance_. This check is made only if the attack wasn't turned into oneshot in the previous phase. Otherwise, it goes directly to the phase 3.
+* **Phase 2** stands for two abilities: _the Critical Hits_ and _the Asisstance_. If the _Critical Hits_ turns the attack into oneshot, the _Assistance_ On Hit handler would be technically triggered, but instead of distributing damage evenly between nearby allied units, it would do nothing (would return full damage, which would be applied to the initial target in the end).
 
-It's important to mention, that the custom spell which is assigned to `PHASE_2` is triggered before the _Assistance_, but only if attack wasn't made oneshot. Otherwise, both the custom spell and the _Assistance_ would be skipped.
+* **Phase 3** stands for the _Riposte_ ability check. The _Riposte_ can be applied only if the attack is melee. The custom spell is applied before the check for melee takes place.
 
-In Phase 3 the game checks for unit's special abilities and for whether the _Riposte_ ability can be applied. It can happen only if the attack is melee.
+* **Phase 4** stands for applying the weapon enchantments.
 
-Phase 4 corresponds to...
+* **Phase 5** is empty. You could place the custom On Hit handler here if you wish it to happen after vanilla logic is completed.
 
-Phase 5 corresponds to...
+* All units special abilities are applied after all phases are finished, namely after phase 5.
 
 ![image](https://github.com/user-attachments/assets/e3b4df54-b786-4802-89b0-59f2376adedc)
 
