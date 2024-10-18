@@ -351,17 +351,21 @@ The On Hit handler can be set to intercept the incoming damage during almost any
 
 The phases are named _priorities_ in the diagram below. The diagram reflects the phases order, however, it lacks some nuances. We will explain them now.
 
-Before phase 0 the equipment sets effects work. For example, the _Critical hand-to-hand hits_ set triples original damage before it gets modified with the _Durability_ or split between two figures with the _Assistance_.
+Before phase 0 the equipment sets effects work. For example, the _Critical hand-to-hand hits_ set triples original damage before it gets modified with the _Durability_ or split between allied units with the _Assistance_.
 
-We can make the On Hit handler work after equipment set effect is done with  `PHASE_0` when linking up the handler.
+The On Hit handler which is assigned `PHASE_0` would work after equipment set effect is done.
 
-Phase 0 corresponds to...
+In Phase 0 the game checks whether the target is affected with spells which might increase or decrease damage value such as Berserk, Durability and others. You might notice that though the Iceblade alternates damage, we didn't put it in in this phase. We did so, because the Iceblade doesn't change the damage amount. It only divides it into two types.
 
-Phase 1 corresponds to...
+Please, ignore what diagram says about equipment sets being handled after modifier spells, this information is a bit outdated.
 
-Phase 2 corresponds to...
+In Phase 1 the game checks whether the attack is supposed to become oneshot, because it's influenced with Critical Hits ability for example. 
 
-Phase 3 corresponds to...
+In Phase 2 the game checks for whether the damage can be split between allied units with the _Assistance_. This check is made only if the attack wasn't turned into oneshot in the previous phase. Otherwise, it goes directly to the phase 3.
+
+It's important to mention, that the custom spell which is assigned to `PHASE_2` is triggered before the _Assistance_, but only if attack wasn't made oneshot. Otherwise, both the custom spell and the _Assistance_ would be skipped.
+
+In Phase 3 the game checks for unit's special abilities and for whether the _Riposte_ ability can be applied. It can happen only if the attack is melee.
 
 Phase 4 corresponds to...
 
