@@ -355,7 +355,7 @@ registrationAPI->applySpellTag(arrows_reflection_spell, TARGET_ONHIT_SPELL);
 
 This will reverse the On Hit handler behavior. It won't be triggered anymore when the caster makes attack. It will be triggered only when the caster gets hit.
 
-**NB**: this will also reverse the source/the target behavior. The attacker will become the source and the spellcaster will be considered the its target.
+**NB**: this will also reverse the source/the target behavior. The attacker will be considered the source and the spellcaster will be considered the target.
 
 The handlers like Spell Type, Spell Effect and Spell End for the Arrows Reflection will remain literally the same as the handlers we made for the Iceblade. We won't stop over them here and will proceed directly to the On Hit handler.
 
@@ -394,7 +394,7 @@ If action type is equal to 0x2712, we can apply the spell effect to targets (the
 To make the reflected projectile actually fly back towards the attacker, we'd have to calculate manually a vector for it's movement. The function `get_spell_vector` doesn't exist within vanilla functions set. It's going to become part of the framework in later releases, but currently we have to write it ourselves. Let's get to it.
 
 ```
-SF_Rectangle* get_spell_vector (SF_Coord* source_position, SF_Coord* target_position, SF_Rectangle* spell_vector)
+SF_Rectangle *get_spell_vector(SF_Coord *source_position, SF_Coord *target_position, SF_Rectangle *spell_vector)
 ```
 
 The function accepts pointers of the two positions, basically, they are the pointers to structures containing X-Y coordinates of the source and the target. The last argument will pass the pointer to the variable of `SF_Rectangle` type containing the vector we're going to calculate now. 
