@@ -341,7 +341,17 @@ Ice damage was applied to the target. Let's close this block and return physical
 
 With that line the On Hit handler is finished, and so is the spell. It is ready to be compiled and tested. However, this chapter isn't finished yet. We've prepared two bonus paragraphs for you to detail some unobvious nuances of On Hit handler.
 
-# Bonus: Reflection of arrows (?)
+# Bonus: Reflection of arrows
+
+It's been said that the On Hit handler can be triggered when the spellcaster is hit rather than makes a hit. However, this option isn't enabled by default. Let's explore how this option can be used by example of Arrows reflection spell.
+
+This spell will last for a certain amount of time specified in milliseconds in spell parameters. While it is lasting, the spell will be reflecting any ranged attack which hit the spellcaster back towards the attacker. The caster will remain unharmed, and the enemy will get physical damage (but no damage from enchantments) of their own attack.
+
+To make the spell get triggered on hit, you should tag it during the initialization. You have to pass the spell pointer (the same as with any handler) and choose the tag `TARGET_ONHIT_SPELL`. The command will look like this is:
+
+```
+registrationAPI->applySpellTag(arrows_reflection_spell, TARGET_ONHIT_SPELL);
+```
 
 # Bonus: Diagram of Hit Phases
 
