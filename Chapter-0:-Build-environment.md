@@ -132,6 +132,17 @@ Click it again after it became orange. Inside you'll see two fields. Inventory i
 
 You should fill the second one called Installed item ID with the ID of an equipped instance (e. g. **7476**) and after that the scroll will be done.
 
+If you're unsure whether you should have missed any of important steps, you could use those images as the references to compare them with final result. If any of fields marked orange on screenshots below is missing, it might result in a crash.
+
+The workable inventory instance of the scroll will look like this:
+
+![image](https://github.com/user-attachments/assets/9c047fbd-57b8-4c9b-a8ac-0d260646caca)
+
+And the equipped instance should look like this:
+
+![image](https://github.com/user-attachments/assets/e2a90fe6-0768-4cb2-8648-54b50d550628)
+
+
 ## Adding a scroll to a merchant
 
 The scroll is ready to use. It only needs to be put to merchant inventory. Open category "2042, Merchant inventory". Select any merchant which will be convenient to reach, set Item ID to the first ID of your scroll (**7475**) and click the Insert button. The current version of SF Editor shows error message when you click on merchant inventory with mouse, so be careful about that.
