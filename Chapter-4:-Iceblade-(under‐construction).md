@@ -401,7 +401,7 @@ The function accepts pointers of the two positions, basically, they are the poin
 
 As you may have noticed, we passed the respective pointers in the On Hit handler accessing figures directly, because we knew their respective indexes. We declared the structure for the vector right before calling the `get_spell_vector` function.
 
-It is important to say that `SF_Rectangle` uses only two points to determine a rectangle, it records its top-left and bottom-right vertices. It means that before calculating the vector, we'd have to find out those vertices among coordinates we've got. To do this, first we have to find the minimum and the maximum X and Y we have.
+It is important to say that `SF_Rectangle` uses only two points to determine a rectangle, it records its upper-left and lower-right vertices. It means that before calculating the vector, we'd have to find out those vertices among coordinates we've got. To do this, first we have to find the minimum and the maximum X and Y we have.
 
 ```
                 uint16_t maxY = (source_position->Y <= target_position->Y)
@@ -420,6 +420,98 @@ It is important to say that `SF_Rectangle` uses only two points to determine a r
                                     ? (target_position->X)
                                     : (source_position->X);
 ```
+
+When we got maximums and minimums, we should assign them to the rectangle's vertices accordingly. The upper-left vertex should get the smallest numbers, the lower-right vertex should get the highest numbers.
+
+```
+    SF_Coord p1;
+    SF_Coord p2;
+    p1.X = maxX;
+    if (minX < maxX)
+    {
+        p1.X = minX;
+    }
+    p1.Y = maxY;
+    if (minY < maxY)
+    {
+        p1.Y = minY;
+    }
+
+    p2.X = maxX;
+    if (maxX <= minX)
+    {
+        p2.X = minX;
+    }
+    p2.Y = maxY;
+    if (maxY <= minY)
+    {
+        p2.Y = minY;
+    }
+```
+
+Let's make the vector now. This involves some complicated calculations to merge X-Y coordinates within a single integer.
+
+```
+    spell_vector->partA = p1.Y << 0x10 | p1.X;
+    spell_vector->partB = p2.Y << 0x10 | p2.X;
+    return spell_vector;
+```
+
+Before we launch the projectile, we'll also need to learn the distance between the target and the source. This function exists within game-engine, but we can't call it directly. Let's use it's reverse-engineered variant for now.
+
+```
+uint32_t getDistance(SF_Coord *pointA, SF_Coord *pointB)
+{
+
+    uint32_t delta;
+    uint32_t uVar1;
+    uint32_t uVar2;
+    uint32_t uVar3;
+    uint32_t uVar4;
+
+    delta = (uint32_t)(uint16_t)pointA->X - (uint32_t)(uint16_t)pointB->X;
+    uVar2 = (int)delta >> 0x1f;
+    uVar2 = (delta ^ uVar2) - uVar2;
+    uVar4 = uVar2 & 0xffff;
+    delta = (uint32_t)(uint16_t)pointA->Y - (uint32_t)(uint16_t)pointB->Y;
+    uVar3 = (int)delta >> 0x1f;
+    uVar3 = (delta ^ uVar3) - uVar3;
+    uVar1 = uVar3 & 0xffff;
+    delta = uVar1;
+    if ((uint16_t)uVar2 < (uint16_t)uVar3)
+    {
+        delta = uVar4;
+        uVar4 = uVar1;
+    }
+    return ((delta * 0xd) >> 5) + uVar4;
+}
+```
+
+We pass X-Y coordinates of two points, and the function returns the distance transformed into in-game units (which are numbers of much lesser magnitudes than points' coordinates).  
+
+We should return to the On Hit handler.
+
+```
+        uint32_t distance = getDistance(&_this->CGdFigure->figures[source_index].position, &_this->CGdFigure->figures[target_index].position);
+        distance = ((distance & 0xffff) * 0x578) / 3000;
+```
+
+The distance will assume the number in [1..3] span after such adjustments. There are not much weapons firing for beyond 3 in-game tiles.
+
+We got the vector and we got the distance between two figures. It's time to launch a projectile from the target back to source. We do so with creating a new effect, both visual and actual. We will spawn it with `effectAPI->addEffect` command. It will behave as a projectile due to having key `kGdEffectProjectile`.
+
+We have to create relative data for both the spellcaster and the attacker. The relative data uses the same structure which we used when we were adding visual effects before. It includes entity type (1), figure index and offset from the center (0,0).
+
+Because the new projectile is supposed to be launched from the spellcaster's position, we'll have to use a trick and declare the spellcaster as the source and the attacker as the target.
+
+The effect shouldn't be launched immediately as it's spawned, otherwise it will go effectively invisible. Its tick_start should be made more than just `_this->OpaqueClass->current_step`. For example, you could add the distance to this number. 
+```
+        SF_CGdTargetData source = {1, target_index, {0, 0}};
+        SF_CGdTargetData target = {1, source_index, {0, 0}};
+        uint16_t effect_id = effectAPI->addEffect(_this->CGdEffect, kGdEffectProjectile, &source, &target,
+                                                  _this->OpaqueClass->current_step+distance, ((distance != 0) ? distance : 1), &spell_vector);
+```
+
 
 
 # Bonus: Diagram of Hit Phases
