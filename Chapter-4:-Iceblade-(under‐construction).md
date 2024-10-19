@@ -401,6 +401,25 @@ The function accepts pointers of the two positions, basically, they are the poin
 
 As you may have noticed, we passed the respective pointers in the On Hit handler accessing figures directly, because we knew their respective indexes. We declared the structure for the vector right before calling the `get_spell_vector` function.
 
+It is important to say that `SF_Rectangle` uses only two points to determine a rectangle, it records its top-left and bottom-right vertices. It means that before calculating the vector, we'd have to find out those vertices among coordinates we've got. To do this, first we have to find the minimum and the maximum X and Y we have.
+
+```
+                uint16_t maxY = (source_position->Y <= target_position->Y)
+                                    ? (target_position->Y)
+                                    : (source_position->Y);
+
+                uint16_t maxX = (source_position->X <= target_position->X)
+                                    ? (target_position->X)
+                                    : (source_position->X);
+
+                uint16_t minY = (source_position->Y > target_position->Y)
+                                    ? (target_position->Y)
+                                    : (source_position->Y);
+
+                uint16_t minX = (source_position->X > target_position->X)
+                                    ? (target_position->X)
+                                    : (source_position->X);
+```
 
 
 # Bonus: Diagram of Hit Phases
