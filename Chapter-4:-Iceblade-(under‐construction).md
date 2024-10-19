@@ -169,7 +169,7 @@ The core problem is that the spell is considered as applied to the spellcaster s
 We can easily do this using spell indexes. The Refresh handler gives us the spell index of the spell which triggered the refresh check. We can also run a check to get the index of a spell with the given type (ICEBLADE) which is currently affecting the target. Moreover, we can force this check to omit the specific index. In case it finds the index we told it to skip and not other suitable index, it would return 0 instead.
 
 ```
-uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, ICEBLADE_LINE, spell_index);
+    uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, ICEBLADE_LINE, spell_index);
 ```
 
 Hence, we should run a check. If we get some other spell index than the index we got with the Refresh handler, we should clear flags from the target and terminate that spell. 
