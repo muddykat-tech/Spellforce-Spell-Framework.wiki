@@ -106,7 +106,29 @@ Go back to scroll main view. Click Add UI data for this item. The button will go
 
 ![image](https://github.com/user-attachments/assets/49410040-a3ba-490f-9feb-790d023b763b)
 
-Now we should make an equipped instance of the scroll. Add a new item. Set Item type to 5. This number corresponds to an equipped scroll. Set Item name ID (the same as previous instance of a scroll, or any other string). 
+It's also better to add the requirements to the scroll. Click Add Requirements for this item.
+
+![image](https://github.com/user-attachments/assets/68e2d753-08aa-49e9-933b-bf9c29cc5347)
+
+Click it again after it becomes orange. Inside you'll find a field called Level Level 0. Select it and fill the last number with 1.
+
+![image](https://github.com/user-attachments/assets/ef326a2c-8f0d-45ea-a42e-389caafe1192)
+
+Finally, you should link the scroll with the equipped instance which we'll create a bit later. You should click the button Add Scroll link for this item.
+
+![image](https://github.com/user-attachments/assets/99616a1b-82ac-4c38-89d1-2c806aee110a)
+
+Click it again after it became orange. Inside you'll see two fields. Inventory item ID is already filled with a number, ignore it. 
+
+![image](https://github.com/user-attachments/assets/ccf717b3-7077-4ae1-8747-c88c37b28a6c)
+
+You should fill the second one called Installed item ID with the ID of an equipped instance (because we're planning to create the equipped instance immediately after finalizing inventory one, it's ID most likely going to be **7476**).
+
+The finalized inventory instance of the scroll should look like this:
+
+![image](https://github.com/user-attachments/assets/cc2bbc52-75aa-48b2-b499-2fa396434484)
+
+Now you should make an equipped instance of the scroll. Add a new item. Set Item type to 5. This number corresponds to an equipped scroll. Set Item name ID (the same as previous instance of a scroll, or any other string). 
 
 ![image](https://github.com/user-attachments/assets/b4632aa7-c430-4451-b038-f44d53e6981b)
 
@@ -122,23 +144,7 @@ You also should add UI. Click on Add UI data for this item. You'll need to fill 
 
 ![image](https://github.com/user-attachments/assets/5c70e7b1-2772-40df-86b3-d782b81f7605)
 
-Finally, you should return back to the first scroll and link it with the equipped instance. To do so, you should click the button Add Scroll link for this item.
-
-![image](https://github.com/user-attachments/assets/99616a1b-82ac-4c38-89d1-2c806aee110a)
-
-Click it again after it became orange. Inside you'll see two fields. Inventory item ID is already filled with a number, ignore it. 
-
-![image](https://github.com/user-attachments/assets/ccf717b3-7077-4ae1-8747-c88c37b28a6c)
-
-You should fill the second one called Installed item ID with the ID of an equipped instance (e. g. **7476**) and after that the scroll will be done.
-
-If you're unsure whether you should have missed any of important steps, you could use those images as the references to compare them with final result. If any of fields marked orange on screenshots below is missing, it might result in a crash.
-
-The finalized inventory instance of the scroll should look like this:
-
-![image](https://github.com/user-attachments/assets/cc2bbc52-75aa-48b2-b499-2fa396434484)
-
-And the equipped instance should look like this:
+The finalized version of the instance will be looking like this:
 
 ![image](https://github.com/user-attachments/assets/e2a90fe6-0768-4cb2-8648-54b50d550628)
 
