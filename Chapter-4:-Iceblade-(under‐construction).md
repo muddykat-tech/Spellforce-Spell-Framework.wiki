@@ -496,15 +496,16 @@ We should return to the On Hit handler.
         distance = ((distance & 0xffff) * 0x578) / 3000;
 ```
 
-The distance will assume the number in [1..3] span after such adjustments. There are not much weapons firing for beyond 3 in-game tiles.
-
 We got the vector and we got the distance between two figures. It's time to launch a projectile from the target back to source. We do so with creating a new effect, both visual and actual. We will spawn it with `effectAPI->addEffect` command. It will behave as a projectile due to having key `kGdEffectProjectile`.
 
 We have to create relative data for both the spellcaster and the attacker. The relative data uses the same structure which we used when we were adding visual effects before. It includes entity type (1), figure index and offset from the center (0,0).
 
 Because the new projectile is supposed to be launched from the spellcaster's position, we'll have to use a trick and declare the spellcaster as the source and the attacker as the target.
 
-The effect shouldn't be launched immediately as it's spawned, otherwise it will go effectively invisible. Its tick_start should be made more than just `_this->OpaqueClass->current_step`. For example, you could add the distance to this number. 
+The effect shouldn't be launched immediately as it's spawned, otherwise it will go effectively invisible. Its tick_start should be made more than just `_this->OpaqueClass->current_step`. For example, you could add the distance value to this number. Tick_count could also be made equal to distance if it's above 0, or just to 1. You should pass the vector variable as the last argument.
+
+The code will look like this:
+
 ```
         SF_CGdTargetData source = {1, target_index, {0, 0}};
         SF_CGdTargetData target = {1, source_index, {0, 0}};
@@ -512,7 +513,28 @@ The effect shouldn't be launched immediately as it's spawned, otherwise it will 
                                                   _this->OpaqueClass->current_step+distance, ((distance != 0) ? distance : 1), &spell_vector);
 ```
 
+We've dealt with collisions and visuals, but now we have to implement effect logic. This can be done with editing effect XData keys. The necessary XData keys will be source (spellcaster) entity type, target (attacker) entity type, source and target entity indexes, no subspell, physical damage value. 
 
+The code to set these keys will be this:
+```
+        effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_ENTITY_TYPE, 1);
+        effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_ENTITY_TYPE2, 1);
+        effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_ENTITY_INDEX, source_index);
+        effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_ENTITY_INDEX2, target.entity_index);
+        effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_DO_NOT_ADD_SUBSPELL, 1);
+        effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_PHYSICAL_DAMAGE, damage);
+```
+
+The projectile is launched and most likely will hit the attacker. The handler is almost completed, however, we should negate damage which spellcaster is going to suffer later.
+
+```
+        damage = 0;
+        return damage;
+    }
+}
+```
+
+The On Hit handler is done. The spell showing defensive usage of the On Hit handler is complete and ready to be tested.
 
 # Bonus: Diagram of Hit Phases
 
