@@ -79,7 +79,7 @@ The Spellforce spells are made of more than one components. In order to make a n
 ![image](https://github.com/user-attachments/assets/59038977-f697-4dad-a538-1149624e9ced)
 
 
-Now you should proceed on to the category "2002, Spell Data". Add a new spell and set it parameters. Spell type ID should match to the Spell type which you've created above (242). Requirements 1 should be set to 0 0 1. Casting time, Recast time, Range should be set to any value above 0. Effect power and Effect range should be put to 100, Faction and Target type both to 1. There are 4 fields below Requirements 4. Those fields could be used for Damage, Secondary Damage, Ticks Count, Time between ticks. You'll access those values via code later.
+Now you should proceed on to the category "2002, Spell Data". Add a new spell and set it parameters. Spell type ID should match to the Spell type which you've created above (**242**). Requirements 1 should be set to 0 0 1. Casting time, Recast time, Range should be set to any value above 0. Effect power and Effect range should be put to 100, Faction and Target type both to 1. There are 4 fields below Requirements 4. Those fields could be used for Damage, Secondary Damage, Ticks Count, Time between ticks. You'll access those values via code later.
 
 ![image](https://github.com/user-attachments/assets/ea3efecb-aa68-4898-89d9-70c10e50d51f)
 
@@ -98,7 +98,7 @@ To create an instance of scroll, you should open category "2003, Item General In
 
 ![image](https://github.com/user-attachments/assets/722ec48a-1bdb-4d29-97d5-e0b0e7dcc5b6)
 
-Now you should link the scroll with a spell. Click a button Add Spell effects for this item. It will turn orange. Click it again. Inside you'll find <no name> value. Click on it and change it to a new spell ID value. Note that it uses Spell ID (**3548**), not Spell type ID (242).
+Now you should link the scroll with a spell. Click a button Add Spell effects for this item. It will turn orange. Click it again. Inside you'll find <no name> value. Click on it and change it to a new spell ID value. Note that it uses Spell ID (**3548**), not Spell type ID (**242**).
 
 ![image](https://github.com/user-attachments/assets/07b62e11-afbd-4243-a5b0-d241579fb44b)
 
@@ -121,6 +121,14 @@ Then you should set requirements for the scroll. Click twice on Add requirements
 You also should add UI. Click on Add UI data for this item. You'll need to fill only one field. Set Item UI handle for this to **ui_spell_BM_Death_Pain**. Tick Scaled down? to be true.
 
 ![image](https://github.com/user-attachments/assets/5c70e7b1-2772-40df-86b3-d782b81f7605)
+
+Finally, you should return back to the first scroll and link it with the equipped instance. To do so, you should click the button Add Scroll link for this item.
+
+![image](https://github.com/user-attachments/assets/99616a1b-82ac-4c38-89d1-2c806aee110a)
+
+Click it again after it became orange. Inside you'll see two fields. Inventory item ID is already filled with a number. Ignore it. Fill the second one called Installed item ID with the ID of an equipped instance (e. g. **7476**).
+
+![image](https://github.com/user-attachments/assets/e33154a4-147a-4360-9602-420a608131a2)
 
 ## Adding a scroll to a merchant
 
