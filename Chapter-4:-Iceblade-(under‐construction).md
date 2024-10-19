@@ -347,11 +347,61 @@ It's been said that the On Hit handler can be triggered when the spellcaster is 
 
 This spell will last for a certain amount of time specified in milliseconds in spell parameters. While it is lasting, the spell will be reflecting any ranged attack which hit the spellcaster back towards the attacker. The caster will remain unharmed, and the enemy will get physical damage (but no damage from enchantments) of their own attack.
 
-To make the spell get triggered on hit, you should tag it during the initialization. You have to pass the spell pointer (the same as with any handler) and choose the tag `TARGET_ONHIT_SPELL`. The command will look like this is:
+To make the spell get triggered on hit, you should tag it during the initialization. This command should be executed after you linked the On Hit handler with the spell. The code will look like this:
 
 ```
 registrationAPI->applySpellTag(arrows_reflection_spell, TARGET_ONHIT_SPELL);
 ```
+
+This will reverse the On Hit handler behavior. It won't be triggered anymore when the caster makes attack. It will be triggered only when the caster gets hit.
+
+**NB**: this will also reverse the source/the target behavior. The attacker will become the source and the spellcaster will be considered the its target.
+
+The handlers like Spell Type, Spell Effect and Spell End for the Arrows Reflection will remain literally the same as the handlers we made for the Iceblade. We won't stop over them here and will proceed directly to the On Hit handler.
+
+The beginning of the On Hit handler will look similar to such of the Iceblade. It's important to cut away blind alleys such as nil damage or oneshot caused by Critical Hits.
+
+```
+    if (damage == 0 || damage == 0x7fff)
+    {
+        return damage;
+    }
+```
+
+The next check will be made a bit different from how it was made for the Iceblade. The action's type will be resolved in the manner of the blind alley as well. We'll check for the attack type and will immediately interrupt the handler if it doesn't correspond to ranged attack.
+
+The action type for ranged attack is defined with only one number 0x2712 (10002). If we get any other number, we should immediately interrupt the handler and return full damage as its result. 
+
+```
+    SF_SGtFigureAction action;
+    figureAPI->getTargetAction(_this->CGdFigure, &action, source_index);
+    bool isRangedAttack = 0;
+    if ((action.type != 0x2712))
+    {
+        return damage;
+    }
+```
+
+If action type is equal to 0x2712, we can apply the spell effect to targets (the caster and the attacker).
+
+```
+    else
+    {
+    SF_Rectangle spell_vector;
+    spell_vector = get_spell_vector(&_this->CGdFigure->figures[source_index].position, &_this->CGdFigure->figures[target_index].position, &spell_vector);
+```
+
+To make the reflected projectile actually fly back towards the attacker, we'd have to calculate manually a vector for it's movement. The function `get_spell_vector` doesn't exist within vanilla functions set. It's going to become part of the framework in later releases, but currently we have to write it ourselves. Let's get to it.
+
+```
+SF_Rectangle get_spell_vector (SF_Coord* source_position, SF_Coord* target_position, SF_Rectangle* spell_vector)
+```
+
+The function accepts pointers of the two positions, basically, they are the pointers to structures containing X-Y coordinates of the source and the target. The last argument will pass the pointer to the variable of `SF_Rectangle` type containing the vector we're going to calculate now. 
+
+As you may have noticed, we passed the respective pointers in the On Hit handler accessing figures directly, because we knew their respective indexes. We declared the structure for the vector right before calling the `get_spell_vector` function.
+
+
 
 # Bonus: Diagram of Hit Phases
 
