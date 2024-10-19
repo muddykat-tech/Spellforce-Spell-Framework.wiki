@@ -128,9 +128,9 @@ Finally, you should return back to the first scroll and link it with the equippe
 
 Click it again after it became orange. Inside you'll see two fields. Inventory item ID is already filled with a number, ignore it. 
 
-![image](https://github.com/user-attachments/assets/e33154a4-147a-4360-9602-420a608131a2)
+![image](https://github.com/user-attachments/assets/ccf717b3-7077-4ae1-8747-c88c37b28a6c)
 
-You should fill the second one called Installed item ID with the ID of an equipped instance (e. g. **7476**). The scroll will be done after that.
+You should fill the second one called Installed item ID with the ID of an equipped instance (e. g. **7476**) and after that the scroll will be done.
 
 ## Adding a scroll to a merchant
 
