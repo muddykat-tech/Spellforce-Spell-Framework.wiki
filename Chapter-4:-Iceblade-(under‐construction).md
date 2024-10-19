@@ -394,7 +394,7 @@ If action type is equal to 0x2712, we can apply the spell effect to targets (the
 To make the reflected projectile actually fly back towards the attacker, we'd have to calculate manually a vector for it's movement. The function `get_spell_vector` doesn't exist within vanilla functions set. It's going to become part of the framework in later releases, but currently we have to write it ourselves. Let's get to it.
 
 ```
-SF_Rectangle get_spell_vector (SF_Coord* source_position, SF_Coord* target_position, SF_Rectangle* spell_vector)
+SF_Rectangle* get_spell_vector (SF_Coord* source_position, SF_Coord* target_position, SF_Rectangle* spell_vector)
 ```
 
 The function accepts pointers of the two positions, basically, they are the pointers to structures containing X-Y coordinates of the source and the target. The last argument will pass the pointer to the variable of `SF_Rectangle` type containing the vector we're going to calculate now. 
@@ -493,10 +493,14 @@ We should return to the On Hit handler.
 
 ```
         uint32_t distance = getDistance(&_this->CGdFigure->figures[source_index].position, &_this->CGdFigure->figures[target_index].position);
+```
+We got the distance, but we won't need the distance for itself. We should transform it into flight time of our projectile.
+
+```
         distance = ((distance & 0xffff) * 0x578) / 3000;
 ```
 
-We got the vector and we got the distance between two figures. It's time to launch a projectile from the target back to source. We do so with creating a new effect, both visual and actual. We will spawn it with `effectAPI->addEffect` command. It will behave as a projectile due to having key `kGdEffectProjectile`.
+We got the vector and we got flight time of the projectile. It's time to launch the projectile from the target back to source. We can do so with creating a new effect, both visual and actual. We will spawn it with `effectAPI->addEffect` command. It will behave as a projectile due to having key `kGdEffectProjectile`.
 
 We have to create relative data for both the spellcaster and the attacker. The relative data uses the same structure which we used when we were adding visual effects before. It includes entity type (1), figure index and offset from the center (0,0).
 
@@ -552,9 +556,9 @@ The On Hit handler which is assigned `PHASE_0` would work after equipment set ef
 
 * **Phase 0** stands for spells which might increase or decrease damage amount such as Berserk, Durability and others. You might notice that though the Iceblade alternates damage, we didn't put it in in this phase. We did so, because the Iceblade doesn't change the damage amount. It only divides it into two types.
 
-* **Phase 1** is left empty now. You could place the custom effect here to get ahead of other spells such as _Critical Hits_ or _Assistance_.
+* **Phase 1** checks whether the attack should be turned into oneshot by any of abilities providing such effect (e. g. _Critical Hits_).
 
-* **Phase 2** stands for two abilities: _the Critical Hits_ and _the Asisstance_. If the _Critical Hits_ turns the attack into oneshot, the _Assistance_ On Hit handler would be technically triggered, but instead of distributing damage evenly between nearby allied units, it would do nothing (would return full damage, which would be applied to the initial target in the end).
+* **Phase 2** stands for the _Assistance_ check. However if the attack was previously turned into oneshot, the _Assistance_ would do nothing. The custom spell inserted in phase 2 would always get triggered before the _Assistance_.
 
 * **Phase 3** stands for the _Riposte_ ability check. The _Riposte_ can be applied only if the attack is melee. The custom spell is applied before the check for melee takes place.
 
