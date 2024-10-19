@@ -128,7 +128,8 @@ The finalized inventory instance of the scroll should look like this:
 
 ![image](https://github.com/user-attachments/assets/cc2bbc52-75aa-48b2-b499-2fa396434484)
 
-Now you should make an equipped instance of the scroll. Add a new item. Set Item type to 5. This number corresponds to an equipped scroll. Set Item name ID (the same as previous instance of a scroll, or any other string). 
+
+The inventory instance of the scroll is done. Now you should make an equipped instance of the scroll. Add a new item. Set Item type to 5. This number corresponds to an equipped scroll. Set Item name ID (the same as previous instance of a scroll, or any other string). 
 
 ![image](https://github.com/user-attachments/assets/b4632aa7-c430-4451-b038-f44d53e6981b)
 
