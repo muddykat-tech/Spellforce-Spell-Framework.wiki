@@ -136,7 +136,7 @@ If you're unsure whether you should have missed any of important steps, you coul
 
 The finalized inventory instance of the scroll should look like this:
 
-![image](https://github.com/user-attachments/assets/9c047fbd-57b8-4c9b-a8ac-0d260646caca)
+![image](https://github.com/user-attachments/assets/cc2bbc52-75aa-48b2-b499-2fa396434484)
 
 And the equipped instance should look like this:
 
