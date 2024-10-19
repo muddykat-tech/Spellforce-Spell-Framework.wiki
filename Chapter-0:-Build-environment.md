@@ -134,7 +134,7 @@ You should fill the second one called Installed item ID with the ID of an equipp
 
 If you're unsure whether you should have missed any of important steps, you could use those images as the references to compare them with final result. If any of fields marked orange on screenshots below is missing, it might result in a crash.
 
-The workable inventory instance of the scroll will look like this:
+The finalized inventory instance of the scroll should look like this:
 
 ![image](https://github.com/user-attachments/assets/9c047fbd-57b8-4c9b-a8ac-0d260646caca)
 
