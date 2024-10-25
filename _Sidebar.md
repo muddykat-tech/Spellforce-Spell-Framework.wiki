@@ -1,1 +1,0 @@
-[1](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/sfsf.h#registereffecthandler)
