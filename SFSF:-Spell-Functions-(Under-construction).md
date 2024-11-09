@@ -193,7 +193,7 @@ This type is used to store the global object which a specific instance of a spel
 |Type|Member|Description|
 |-------------|-------------|-------------|
 |OpaqueClass|AutoClass14|Used by game engine to make random rolls.|
-|**Array**[800] of SF_GdSpell|active_spell_list|The roster of every spell currently active in the game world.|
+|**Array**[800] of SF_GdSpell|active_spell_list|The roster of every active spell in the game world.|
 |*SF_CGdBuilding|CGdBuilding|The pointer to the buildings global object.|
 |*SF_CGDEffect|SF_CGdEffect|The pointer to the effects global object.|
 |*SF_CGdFigure|SF_CGdFigure|The pointer to the figure global object.|
