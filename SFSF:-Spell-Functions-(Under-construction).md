@@ -14,7 +14,7 @@ This page is up-to date for version of the Spellforce Framework **1.02-beta.**
 
 **Example Usage:**
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF:-Spell-Functions#types)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
 
 # Enumerators
 
