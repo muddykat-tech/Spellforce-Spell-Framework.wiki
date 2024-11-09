@@ -12,7 +12,7 @@ Below listed all functions which you can find in `sf_spell_functions.h`. They're
 2. Assign this pointer the address of Spell Functions within the main structure of the Spellforce Framework. Usually this is done as part of `InitModule` function after the framework was initialized. This is done in the following way: `spellAPI = sfsf->spellAPI;`
 
 
-## SetXData
+### SetXData
 **Description:**
 
 This function is used to assign specific value to an XData key of a given spell. The following arguments are required:
@@ -31,7 +31,7 @@ spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
-## initializeSpellData
+### initializeSpellData
 **Description:**
 
 This function is used to initialize the specific XData Key of a spell at start. The function sets the specified XData Key to _0_.
@@ -48,10 +48,10 @@ spellAPI->initializeSpellData(_this, spell_index, SPELL_TICK_COUNT_AUX);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
-## setEffectDone
+### setEffectDone
 **Description:**
 
-This function is used to stop a Spell Effect handler. Under normal conditions, it leads to a spell being automatically terminated by game engine during the next internal game tick. The function requires the following arguments:
+This function stops a Spell Effect handler of a given spell. Under normal conditions, it leads to the spell being automatically terminated during the next internal game tick. The function requires the following arguments:
 
 1. Pointer to the spell global object.
 2. Spell index (the unique index of a currently active spell).
@@ -67,7 +67,7 @@ spellAPI->setEffectDone(_this, spell_index, 0);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
-## addToXData
+### addToXData
 **Description:**
 This function is used to add a specified value to a spell XData Key. It returns the summed value of the spell XData Key as a result.
 **Function Signature:**
@@ -82,7 +82,7 @@ In case `SPELL_TICK_COUNT_AUX` was _0_ before the function was called, both `SPE
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
-## getChanceToResistSpell
+### getChanceToResistSpell
 **Description:**
 
 This functions returns target's resistance to a primary magic school which a specified spell belongs to. In case the spell has requirements for more than one magic school, the school with the highest requirement is regarded as primary. 
@@ -106,7 +106,7 @@ spell_resistance = spellAPI->getChanceToResistSpell(_this->CGdSpell->unkn2, sour
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
-## getRandom
+### getRandom
 **Description:**
 This function is used to obtain a random number in a range from _1_ to _X_ using internal game engine random generator. It accepts following arguments:
 
@@ -122,7 +122,7 @@ uint16_t random_roll = spellAPI->getRandom(_this->OpaqueClass, 100);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
-## addVisualEffect
+### addVisualEffect
 **Description:**
 This function is used to spawn a visual effect. It requires the following arguments:
 1. The spell global object.
@@ -144,7 +144,7 @@ spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, 
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
-## figureAggro
+### figureAggro
 
 **Description:**
 This function must be used to trigger the figure's aggressiveness after being attacked with a hostile spell. This function requires the following arguments:
