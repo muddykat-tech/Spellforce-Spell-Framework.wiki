@@ -32,16 +32,22 @@ This type is used to store the global object which a specific instance of a spel
 |Type|Member|Description|
 |-------------|-------------|-------------|
 |OpaqueClass|AutoClass14|Used by game engine to make random rolls.|
-|SF_GdSpell[800]|active_spell_list|The roster of every spell currently active in the game world.|
-|SF_CGdBuilding|CGdBuilding|The pointer to the buildings global object.|
-|SF_CGDEffect|*SF_CGdEffect| |
-|SF_CGdFigure|*SF_CGdFigure| |
-|SF_CGdFigureToolbox|*SF_CGdFigureToolBox| |
-|SF_CGdWorld|*SF_CGdWorld| |
-|SF_CGdWorldToolBox|*SF_CGdWorldToolBox| |
-|void|unkn2|Not much is knowing about this, but this parameter seems to be somehow used as the first parameter for GetChanceToResistSpell|
+|**Array**[800] of SF_GdSpell|active_spell_list|The roster of every spell currently active in the game world.|
+|*SF_CGdBuilding|CGdBuilding|The pointer to the buildings global object.|
+|*SF_CGDEffect|SF_CGdEffect|The pointer to the effects global object.|
+|*SF_CGdFigure|SF_CGdFigure|The pointer to the figure global object.|
+|*SF_CGdFigureToolbox|SF_CGdFigureToolBox|The pointer to the figure toolbox global object.|
+|*SF_CGdWorld|SF_CGdWorld|The pointer to the world global object.|
+|*SF_CGdWorldToolBox|SF_CGdWorldToolBox|The pointer to the world toolbox global object.|
+|void|unkn2|Not much is knowing about this, but this parameter seems to be somehow used as the first parameter for `getChanceToResistSpell`.|
 
 ## SF_SpellEffectInfo
+This type is used to group spell effect ID and spell job ID in a single variable. This presentation of data is required by some functions, e. g. `getChanceToResistSpell`. This structure possesses two parameters:
+
+|Type|Member|Description|
+|-------------|-------------|-------------|
+|uint16_t|spell_job|The spell job ID. The spell job determines the spell logic. This number is used to link Spell Type and Spell Effect handlers to each other.|
+|uint16_t|spell_id|The spell effect ID. The spell effect determines spell's variable parameters such as damage, spell duration, range, etc.|
 
 # Functions
 
