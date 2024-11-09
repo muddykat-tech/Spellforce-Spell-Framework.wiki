@@ -29,7 +29,7 @@ void setXData (SF_CGdSpell *_this, uint16_t spell_id, uint8_t xdatakey, uint32_t
 ```
 spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 ## initializeSpellData
 **Description:**
@@ -46,7 +46,7 @@ void initializeSpellData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key
 ```
 spellAPI->initializeSpellData(_this, spell_index, SPELL_TICK_COUNT_AUX);
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 ## setEffectDone
 **Description:**
@@ -65,7 +65,7 @@ void setEffectDone(SF_CGdSpell *_this, uint16_t spell_id, uint16_t param_2);
 ```
 spellAPI->setEffectDone(_this, spell_index, 0);
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 ## addToXData
 **Description:**
@@ -80,7 +80,7 @@ uint8_t ticks_passed = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT
 ```
 In case `SPELL_TICK_COUNT_AUX` was _0_ before the function was called, both `SPELL_TICK_COUNT_AUX` and declared variable `ticks_passed` will become _1_ after that.
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 ## getChanceToResistSpell
 **Description:**
@@ -104,7 +104,7 @@ uint32_t getChanceToResistSpell(void *autoclass34, uint16_t source, uint16_t tar
 ```
 spell_resistance = spellAPI->getChanceToResistSpell(_this->CGdSpell->unkn2, source_index, target_index, effect_info);
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 ## getRandom
 **Description:**
@@ -120,7 +120,7 @@ uint16_t getRandom(void *autoclass14, uint16_t max_value);
 ```
 uint16_t random_roll = spellAPI->getRandom(_this->OpaqueClass, 100);
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 ## addVisualEffect
 **Description:**
@@ -142,7 +142,7 @@ void addVisualEffect(SF_CGdSpell *_this, uint16_t spell_id, CGdEffectType effect
 ```
 spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0, &aux_data);
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 ## figureAggro
 
@@ -159,7 +159,7 @@ void(figureAggro, SF_CGdSpell *_this, uint16_t spell_id, uint16_t target_index);
 ```
 spellAPI->figureAggro(_this, spell_index, target_index);
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 # Types
 
@@ -244,7 +244,7 @@ This type is used to group spell effect ID and spell job ID in a single variable
 /// 241 enums in total
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 ## SpellFlagKey
 
@@ -253,7 +253,7 @@ This type is used to group spell effect ID and spell job ID in a single variable
     CHECK_SPELLS_BEFORE_JOB2 = 0x02,
     UNFREEZE = 0x1
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 ## SpellDataKey
 
@@ -283,7 +283,7 @@ Below listed XData keys which can be used to control parameters and behavior of 
     SPELL_CONSERVATION_SHIELD = 0x0B
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 ## SpellDamagePhase
 
@@ -294,7 +294,7 @@ Below listed XData keys which can be used to control parameters and behavior of 
     COUNT
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 # Glossary
 
@@ -308,5 +308,4 @@ Spell Info
 To Do Count
 Spell
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
-
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
