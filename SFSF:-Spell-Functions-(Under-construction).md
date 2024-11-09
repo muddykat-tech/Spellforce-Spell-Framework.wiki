@@ -79,7 +79,7 @@ uint32_t addToXData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key, uin
 ```cpp
 uint8_t ticks_passed = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
 ```
-In case `SPELL_TICK_COUNT_AUX` was **0** before the function was called, both `SPELL_TICK_COUNT_AUX` and declared variable `ticks_passed` will become **1** after that.
+In case `SPELL_TICK_COUNT_AUX` was **0** before the function was called, both XData Key `SPELL_TICK_COUNT_AUX` and declared variable `ticks_passed` will become **1** after that.
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
