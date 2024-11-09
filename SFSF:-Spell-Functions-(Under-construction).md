@@ -114,7 +114,7 @@ spell_resistance = spellAPI->getChanceToResistSpell(_this->CGdSpell->unkn2, sour
 ### getRandom
 **Description:**
 
-This function is used to obtain a random number in a range from _1_ to _X_ using internal game engine random generator. It accepts following arguments:
+This function is used to obtain a random number in a range from _1_ to _X_ using internal random generator. This function accepts following arguments:
 
 1. Opaque class of spell global object.
 2. The value of X.
