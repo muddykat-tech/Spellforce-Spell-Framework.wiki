@@ -69,6 +69,7 @@ spellAPI->setEffectDone(_this, spell_index, 0);
 
 ### addToXData
 **Description:**
+
 This function is used to add a specified value to a spell XData Key. It returns the summed value of the spell XData Key as a result.
 **Function Signature:**
 ```
@@ -108,6 +109,7 @@ spell_resistance = spellAPI->getChanceToResistSpell(_this->CGdSpell->unkn2, sour
 
 ### getRandom
 **Description:**
+
 This function is used to obtain a random number in a range from _1_ to _X_ using internal game engine random generator. It accepts following arguments:
 
 1. Opaque class of spell global object.
@@ -124,6 +126,7 @@ uint16_t random_roll = spellAPI->getRandom(_this->OpaqueClass, 100);
 
 ### addVisualEffect
 **Description:**
+
 This function is used to spawn a visual effect. It requires the following arguments:
 1. The spell global object.
 2. Spell index (the unique index of a currently active spell).
@@ -147,6 +150,7 @@ spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, 
 ### figureAggro
 
 **Description:**
+
 This function must be used to trigger the figure's aggressiveness after being attacked with a hostile spell. This function requires the following arguments:
 1. Spell global object.
 2. Spell index (the unique index of a given spell).
