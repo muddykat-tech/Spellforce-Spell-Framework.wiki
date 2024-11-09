@@ -1,4 +1,4 @@
-This page provides an overview of Spellforce Framework functions and types which you could use to manipulate all existing spells, both standard and custom. 
+This page provides an overview of Spellforce Framework functions and types which you could use to manipulate all existing spells on the run, both standard and custom. 
 
 These functions are mostly stored within the `sf_spell_functions.h` header file. Please, note that you don't need to include this header in your project. It is automatically included as part of the `sfsf.h` general interface.
 
@@ -239,6 +239,8 @@ This type is used to group spell effect ID and spell job ID in a single variable
 
 ## kGdSpellLine
 
+`kGdSpellLine` is designed to provide an easy way to access spell types of all vanilla spells. It's much simpler to address the spell type by its name than to manually check it in _GameData.cff_.
+
 ```
     kGdSpellLineFireBurst = 1,
     kGdSpellLineHealing = 2,
@@ -257,6 +259,8 @@ This type is used to group spell effect ID and spell job ID in a single variable
 
 ## SpellFlagKey
 
+SpellFlagKey accepts the following flags:
+
 ```
     CHECK_SPELLS_BEFORE_CHECK_BATTLE = 0x04,
     CHECK_SPELLS_BEFORE_JOB2 = 0x02,
@@ -266,7 +270,7 @@ This type is used to group spell effect ID and spell job ID in a single variable
 
 ## SpellDataKey
 
-Below listed XData keys which can be used to control parameters and behavior of the specific spell instance.
+The every spell instance possesses own XData Keys which are used to control the spell logic and behavior. The list of all keys used by the game is provided below:
 
 ```
     EFFECT_EFFECT_INDEX = 0x06,
@@ -296,12 +300,19 @@ Below listed XData keys which can be used to control parameters and behavior of 
 
 ## SpellDamagePhase
 
+The Deal Damage Spell handler is triggered in one of three possible phases: PRE, DEFAULT or POST, which means 
+
+* before damage was modified by anything;
+* after it was modified by spells; 
+* after it was modified by every factor possible (spells, resistances, armor).
+
 ```
     PRE,
     DEFAULT,
-    POST,
-    COUNT
+    POST
 ```
+
+This enum can also take the value of `COUNT`, but this phase is merely technical prop which is used to countdown the current phase of damage calculations.
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
