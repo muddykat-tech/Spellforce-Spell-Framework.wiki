@@ -9,35 +9,17 @@ This page is up-to date for version of the Spellforce Framework **1.02-beta.**
 
 This structure is used to store a single specific instance of a spell. It uses the such parameters as
 
-**to_do_count**
-
-**spell_id**
-
-**spell_line**
-
-**spell_job**
-
-**source**
-
-**target**
-
-**xdata_key**
-
-**DLLNode**
-
-**flags**
-
-```
-    uint16_t to_do_count;
-    uint16_t spell_id;
-    uint16_t spell_line; // aka spell type in shovel's editor
-    uint16_t spell_job;  // aka spell line in older code
-    SF_CGdTargetData source;
-    SF_CGdTargetData target;
-    uint16_t xdata_key; // IDK (Seems to be used in ref for things, seen usage in getting target data and others)
-    uint16_t DLLNode;
-    uint8_t flags;
-```
+|Type|Member|Description|
+|-------------|-------------|-------------|
+|uint16_t|DLLNode|The spell starting node within engine classes. This value can be used to stop a spell.|
+|uint8_t|flags|The variable used to store spell flags. The flags are used to alternate the spell behavior, usually adding new functions at the cost of game performance.|
+|uint16_t|spell_job|The spell job ID. The spell job determines the spell logic. This number is used to link Spell Type and Spell Effect handlers to each other.|
+|uint16_t|spell_id|The spell effect ID. The spell effect determines spell's variable parameters such as damage, spell duration, range, etc.|
+|uint16_t|spell_line|The spell type ID. The spell type determines the general behavior of the spell (e. g. Fireburst, Healing, Shelter and so on). |
+|uint16_t|to_do_count|this value specifies the number of internal game ticks for which the Spell Effect handler of a given spell will be disabled. This value is used to optimize the behavior of spells designed to last for a specific duration.|
+|SF_CGdTargetData|source|The spell source (commonly it's a spell caster) entity data. It stores entity type (figure, building or object), entity index and entity's X-Y coordinates in game world. |
+|SF_CGdTargetData|target|The spell target entity data. It stores entity type (figure, building or object), entity index and entity X-Y coordinates in game world.|
+|uint16_t|xdata_key|The current usage is.|
 
 ## SF_CGdSpell
 ## SF_SpellEffectInfo
