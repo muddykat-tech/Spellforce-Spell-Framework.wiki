@@ -10,6 +10,11 @@ This page is up-to date for version of the Spellforce Framework **1.02-beta.**
 # Functions
 
 ## Function_name
-### Function Signature
-### Example Usage
+**Function Signature:**
+
+**Example Usage:**
+
+[[To the top.|SFSF: Spell Functions (Under construction)]]
+
+# Enumerators
 
