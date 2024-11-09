@@ -92,7 +92,7 @@ uint8_t ticks_passed = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT
 
 This functions returns target's resistance to a primary magic school which a specified spell belongs to. In case the spell has requirements for more than one magic school, the school with the highest requirement is regarded as primary. 
 
-The gotten number can be used either as a chance to resist the spell or as a number to mitigate the spell damage. From the game engine pov, those are the same number.
+The gotten number can be used either as a chance to resist the spell completely or as a number to mitigate the damage dealt with the spell. From the game engine point-of-view, those are the same number.
 
 The function requires the following arguments:
 
