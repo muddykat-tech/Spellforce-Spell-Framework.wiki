@@ -4,6 +4,148 @@ These functions are mostly stored within the `sf_spell_functions.h` header file.
 
 This page is up-to date for version of the Spellforce Framework **1.02-beta.**
 
+# Functions
+
+Below listed all functions which you can find in `sf_spell_functions.h`. They're grouped as `SpellFunctions` module with the Spellforce Framework. The Spell Functions can be accessed using `spellAPI->` prefix, provided this group was previously initialized. In order to initialize the Spell Functions group, you should,
+
+1. Declare a pointer to Spell Functions within the global scope of your project. `SpellFunctions *spellAPI;`
+2. Assign this pointer the address of Spell Functions within the main structure of the Spellforce Framework. Usually this is done as part of `InitModule` function after the framework was initialized. This is done in the following way: `spellAPI = sfsf->spellAPI;`
+
+
+## SetXData
+**Description:**
+
+This function is used to assign specific value to an XData key of a given spell. The following arguments are required:
+1. Pointer to the spell global object.
+2. Spell index (the unique index of a currently active spell).
+3. The predefined enumerator of the XData Key.
+4. The value you wish to assign expressed as integer.
+
+**Function Signature:**
+```
+void setXData (SF_CGdSpell *_this, uint16_t spell_id, uint8_t xdatakey, uint32_t value);
+```
+**Example Usage:**
+```
+spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
+```
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+
+## initializeSpellData
+**Description:**
+
+This function is used to initialize the specific XData Key of a spell at start. The function sets the specified XData Key to _0_.
+
+Currently, this function seems to be redundant. The same effect can be achieved with `setXData` receiving _0_ as the value it must set the XData Key to.
+
+**Function Signature:**
+```
+void initializeSpellData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key);
+```
+**Example Usage:**
+```
+spellAPI->initializeSpellData(_this, spell_index, SPELL_TICK_COUNT_AUX);
+```
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+
+## setEffectDone
+**Description:**
+
+This function is used to stop a Spell Effect handler. Under normal conditions, it leads to a spell being automatically terminated by game engine during the next internal game tick. The function requires the following arguments:
+
+1. Pointer to the spell global object.
+2. Spell index (the unique index of a currently active spell).
+3. The purpose of the last argument is currently unknown. For safe use it should always be _0_.
+
+**Function Signature:**
+```
+void setEffectDone(SF_CGdSpell *_this, uint16_t spell_id, uint16_t param_2);
+```
+**Example Usage:**
+```
+spellAPI->setEffectDone(_this, spell_index, 0);
+```
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+
+## addToXData
+**Description:**
+This function is used to add a specified value to a spell XData Key. It returns the summed value of the spell XData Key as a result.
+**Function Signature:**
+```
+uint32_t addToXData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key, uint32_t value);
+```
+**Example Usage:**
+```
+ticks_passed = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
+// if SPELL_TICK_COUNT_AUX was 0, it would become 1
+// and ticks_passed would become equal to 1 as well
+```
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+
+## getChanceToResistSpell
+**Description:**
+
+This functions returns target's resistance to a primary magic school which a specified spell belongs to. In case the spell has requirements for more than one magic school, the school with the highest requirement is regarded as primary. 
+
+The gotten number can be used either as a chance to resist the spell or as a number to mitigate the spell damage. From the game engine pov, those are the same number.
+
+The function requires the following arguments:
+
+1. Spell global object parameter which is used for random calculations. Little is known about this parameter currently, so now it's accessed as `CGdSpell->unkn2` now.
+2. The entity index of a spell source (a spell caster).
+3. The entity index of a spell target (a figure which spell resistance we're trying to learn).
+4. The spell effect info (spell effect ID and spell job ID grouped in a single variable of `SF_SpellEffectInfo`).
+
+**Function Signature:**
+```
+uint32_t getChanceToResistSpell(void *autoclass34, uint16_t source, uint16_t target, SF_SpellEffectInfo effect_info);
+```
+**Example Usage:**
+```
+spell_resistance = spellAPI->getChanceToResistSpell(_this->CGdSpell->unkn2, source_index, target_index, effect_info);
+```
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+
+## getRandom
+**Description:**
+This function is used to obtain a random number in a range from _0_ to _99_.
+**Function Signature:**
+```
+
+```
+**Example Usage:**
+```
+
+```
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+
+## addVisualEffects
+**Description:**
+
+**Function Signature:**
+```
+
+```
+**Example Usage:**
+```
+
+```
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+
+## figureAggro
+
+**Description:**
+
+**Function Signature:**
+```
+
+```
+**Example Usage:**
+```
+
+```
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+
 # Types
 
 **Disclaimer:** 
@@ -57,7 +199,7 @@ The variables of this type are used to store the spell data (spell parameters) l
 |uint16_t|max_range|The maximum range of the spell in game units.|
 |uint8_t|cast_type1|Target faction of the spell (allies, enemies, others).|
 |uint8_t|cast_type2|Target type of the spell (figure, building, object, area of effect, entire world).|
-|uint32_t|params[10]|Spell parameters such as damage, spell radius, amount of ticks, time between ticks, etc. |
+|uint32_t|params[10]|Spell parameters specific for the spell type such as damage, spell radius, amount of ticks, time between ticks, etc. |
 |uint16_t|effect_power|<>|
 |uint16_t|effect_range|The range of the spell's subeffect.|
 
@@ -68,15 +210,6 @@ This type is used to group spell effect ID and spell job ID in a single variable
 |-------------|-------------|-------------|
 |uint16_t|spell_job|The spell job ID. The spell job determines the spell logic. This number is used to link Spell Type and Spell Effect handlers to each other.|
 |uint16_t|spell_id|The spell effect ID. The spell effect determines spell's variable parameters such as damage, spell duration, range, etc.|
-
-# Functions
-
-## Function_name
-**Function Signature:**
-
-**Example Usage:**
-
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
 
 # Enums
 
@@ -153,6 +286,7 @@ Below listed XData keys which can be used to control parameters and behavior of 
 Here will come the glossary of most commonly used objects, parameters and values (WIP).
 
 Spell ID
+Spell Index
 Spell Line
 Spell Job
 Spell Info
