@@ -41,6 +41,26 @@ This type is used to store the global object which a specific instance of a spel
 |*SF_CGdWorldToolBox|SF_CGdWorldToolBox|The pointer to the world toolbox global object.|
 |void|unkn2|Not much is known about this, but this parameter seems to be somehow used as the first parameter for `getChanceToResistSpell`.|
 
+## SF_CGdResourceSpell
+
+The variables of this type are used to store the spell data (spell parameters) loaded from the _GameData.cff_ file. This structure possesses the following elements:
+
+|Type|Member|Description|
+|-------------|-------------|-------------|
+|uint16_t|spell_id|The spell effect ID. The spell effect determines spell's variable parameters such as damage, spell duration, range, etc.|
+|uint16_t|spell_line_id|The spell type ID. The spell type determines the general behavior of the spell (e. g. Fireburst, Healing, Shelter and so on).|
+|Array[12] of uint8_t|skill_requirements|Skill requirements of the spell corresponding to all 12 skills.|
+|uint16_t|mana_cost|The spell mana cost.|
+|uint32_t|cast_time|The spell casting time in milliseconds.|
+|uint32_t|recast_time|The amount of time that must pass before the spell can be cast again.|
+|uint16_t|min_range|The minimum range of the spell in game units.|
+|uint16_t|max_range|The maximum range of the spell in game units.|
+|uint8_t|cast_type1|Target faction of the spell (allies, enemies, others).|
+|uint8_t|cast_type2|Target type of the spell (figure, building, object, area of effect, entire world).|
+|uint32_t|params[10]|Spell parameters such as damage, spell radius, amount of ticks, time between ticks, etc. |
+|uint16_t|effect_power|<>|
+|uint16_t|effect_range|The range of the spell's subeffect.|
+
 ## SF_SpellEffectInfo
 This type is used to group spell effect ID and spell job ID in a single variable. This presentation of data is required by some functions, e. g. `getChanceToResistSpell`. This structure possesses two parameters:
 
@@ -125,6 +145,19 @@ Below listed XData keys which can be used to control parameters and behavior of 
     POST,
     COUNT
 ```
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+
+# Glossary
+
+Here will come the glossary of most commonly used objects, parameters and values (WIP).
+
+Spell ID
+Spell Line
+Spell Job
+Spell Info
+To Do Count
+Spell
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
 
