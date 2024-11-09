@@ -5,23 +5,42 @@ These functions are mostly stored within the `sf_spell_functions.h` header file.
 This page is up-to date for version of the Spellforce Framework **1.02-beta.**
 
 # Types
+
+**Disclaimer:** 
+
+We managed to reverse engineer the most important parameters for the framework functionality, but many fields still require additional researching. Even though some structures operate tens of fields, it will be unhandy to list every of them. For the sake of clarity, we list here only the fields which purpose is clear, or at least somewhat understandable for us.
+
 ## SF_GdSpell
 
 This structure is used to store a single specific instance of a spell. It uses the such parameters as
 
 |Type|Member|Description|
 |-------------|-------------|-------------|
-|uint16_t|DLLNode|The spell starting node within engine classes. This value can be used to stop a spell.|
+|uint16_t|DLLNode|The spell starting node within engine classes. This value can be used to terminate a spell, when conventional stopping is impossible.|
 |uint8_t|flags|The variable used to store spell flags. The flags are used to alternate the spell behavior, usually adding new functions at the cost of game performance.|
 |uint16_t|spell_job|The spell job ID. The spell job determines the spell logic. This number is used to link Spell Type and Spell Effect handlers to each other.|
 |uint16_t|spell_id|The spell effect ID. The spell effect determines spell's variable parameters such as damage, spell duration, range, etc.|
 |uint16_t|spell_line|The spell type ID. The spell type determines the general behavior of the spell (e. g. Fireburst, Healing, Shelter and so on). |
-|uint16_t|to_do_count|this value specifies the number of internal game ticks for which the Spell Effect handler of a given spell will be disabled. This value is used to optimize the behavior of spells designed to last for a specific duration.|
-|SF_CGdTargetData|source|The spell source (commonly it's a spell caster) entity data. It stores entity type (figure, building or object), entity index and entity's X-Y coordinates in game world. |
+|uint16_t|to_do_count|This value determines the remaining amount of internal game ticks for which the Spell Effect handler of a given spell won't be triggered. This value is used to optimize the behavior of spells designed to last for a specific duration.|
+|SF_CGdTargetData|source|The spell source (commonly it's a spell caster) entity data. It stores the entity type (figure, building or object), the entity index and the entity's X-Y coordinates in game world.|
 |SF_CGdTargetData|target|The spell target entity data. It stores entity type (figure, building or object), entity index and entity X-Y coordinates in game world.|
-|uint16_t|xdata_key|The current usage is.|
+|uint16_t|xdata_key|The current usage is unknown.|
 
 ## SF_CGdSpell
+This type is used to store the global object which a specific instance of a spell belongs to. The variable of this type is usually received with majority of Spell handlers at the moment when they're triggered. The global object passes pointers to various game objects, including list of active spells, player controls, figure affected with a spell and figure jobs, but not limited by them. The spell global object possesses the following parameters:
+
+|Type|Member|Description|
+|-------------|-------------|-------------|
+|OpaqueClass|AutoClass14|Used by game engine to make random rolls.|
+|SF_GdSpell[800]|active_spell_list|The roster of every spell currently active in the game world.|
+|SF_CGdBuilding|CGdBuilding|The pointer to the buildings global object.|
+|SF_CGDEffect|*SF_CGdEffect| |
+|SF_CGdFigure|*SF_CGdFigure| |
+|SF_CGdFigureToolbox|*SF_CGdFigureToolBox| |
+|SF_CGdWorld|*SF_CGdWorld| |
+|SF_CGdWorldToolBox|*SF_CGdWorldToolBox| |
+|void|unkn2|Not much is knowing about this, but this parameter seems to be somehow used as the first parameter for GetChanceToResistSpell|
+
 ## SF_SpellEffectInfo
 
 # Functions
