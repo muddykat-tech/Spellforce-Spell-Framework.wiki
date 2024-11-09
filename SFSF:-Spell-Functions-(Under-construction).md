@@ -118,6 +118,7 @@ This function is used to obtain a random number in a range from _1_ to _X_ using
 
 1. Opaque class of spell global object.
 2. The value of X.
+
 **Function Signature:**
 ```cpp
 uint16_t getRandom(void *autoclass14, uint16_t max_value);
@@ -309,11 +310,15 @@ Below listed XData keys which can be used to control parameters and behavior of 
 Here will come the glossary of most commonly used objects, parameters and values (WIP).
 
 Spell ID
+
 Spell Index
+
 Spell Line
+
 Spell Job
+
 Spell Info
+
 To Do Count
-Spell
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
