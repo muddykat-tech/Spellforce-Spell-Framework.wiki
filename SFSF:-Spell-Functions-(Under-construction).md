@@ -210,7 +210,7 @@ The variables of this type are used to store the spell data (spell parameters) l
 |-------------|-------------|-------------|
 |uint16_t|spell_id|The spell effect ID. The spell effect determines spell's variable parameters such as damage, spell duration, range, etc.|
 |uint16_t|spell_line_id|The spell type ID. The spell type determines the general behavior of the spell (e. g. Fireburst, Healing, Shelter and so on).|
-|Array[12] of uint8_t|skill_requirements|Skill requirements of the spell corresponding to all 12 skills.|
+|Array[12] of uint8_t|skill_requirements|Skill requirements of the spell for every of 12 skills.|
 |uint16_t|mana_cost|The spell mana cost.|
 |uint32_t|cast_time|The spell casting time in milliseconds.|
 |uint32_t|recast_time|The amount of time that must pass before the spell can be cast again.|
