@@ -8,7 +8,7 @@ This page is up-to date for version of the Spellforce Framework **1.02-beta.**
 
 **Disclaimer:** 
 
-We managed to reverse engineer the most important parameters for the framework functionality, but many fields still require additional researching. Even though some structures operate tens of fields, it will be unhandy to list every of them. For the sake of clarity, we list here only the fields which purpose is clear, or at least somewhat understandable for us.
+We managed to reverse engineer the most important parameters for the framework functionality, but many fields still require additional researching. Even though some structures operate tens of fields, it will be unhandy to list every of them. For the sake of clarity, we list here only the fields which purpose is clear, or at least is somewhat understandable for us.
 
 ## SF_GdSpell
 
