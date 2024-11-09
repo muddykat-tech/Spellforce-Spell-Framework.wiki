@@ -8,8 +8,10 @@ This page is up-to date for version of the Spellforce Framework **1.02-beta.**
 
 Below listed all functions you can find in `sf_spell_functions.h`. The spell functions can be accessed using `spellAPI->` prefix, provided this group was previously initialized. In order to initialize the spell functions you should,
 
-1. Declare a pointer to spell functions within the global scope of your project. This is done as follows: `SpellFunctions *spellAPI;`
-2. Assign this pointer the address of Spell Functions within the main structure of the Spellforce Framework. Usually this is done as part of `InitModule` function after the framework was initialized. This is done in the following way: `spellAPI = sfsf->spellAPI;`
+1. Declare a pointer to spell functions within the global scope of your project. This is done as follows: ```SpellFunctions *spellAPI;```
+
+2. Assign this pointer the address of Spell Functions within the main structure of the Spellforce Framework. Usually this is done as part of `InitModule` function after the framework was initialized. 
+This is done in the following way: ```spellAPI = sfsf->spellAPI;```
 
 
 # Functions
@@ -36,9 +38,9 @@ spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
 ### initializeSpellData
 **Description:**
 
-This function is used to initialize the specific XData Key of a spell at start. The function sets the specified XData Key to _0_.
+This function is used to initialize the specific XData Key of a spell at start. The function sets the specified XData Key to **0**.
 
-Currently, this function seems to be redundant. The same effect can be achieved with `setXData` receiving _0_ as the value it must set the XData Key to.
+Currently, this function seems to be redundant. The same effect can be achieved with `setXData` passing **0** as the value.
 
 **Function Signature:**
 ```cpp
@@ -80,9 +82,9 @@ uint32_t addToXData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key, uin
 **Example Usage:**
 ```cpp
 uint8_t ticks_passed = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
+// after the function is called, 
+// both SPELL_TICK_COUNT_AUX and ticks_passed will become 1
 ```
-In case `SPELL_TICK_COUNT_AUX` was **0** before the function was called, both XData Key `SPELL_TICK_COUNT_AUX` and declared variable `ticks_passed` will become **1** after that.
-
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 ### getChanceToResistSpell
