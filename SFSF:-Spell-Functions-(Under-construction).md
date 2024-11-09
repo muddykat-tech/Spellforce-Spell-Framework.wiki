@@ -6,7 +6,7 @@ This page is up-to date for version of the Spellforce Framework **1.02-beta.**
 
 # Functions
 
-Below listed all functions which you can find in `sf_spell_functions.h`. They're grouped as `SpellFunctions` module with the Spellforce Framework. The Spell Functions can be accessed using `spellAPI->` prefix, provided this group was previously initialized. In order to initialize the Spell Functions group, you should,
+Below listed all functions which you can find in `sf_spell_functions.h`. They're grouped under label `SpellFunctions` within the Spellforce Framework. The Spell Functions can be accessed using `spellAPI->` prefix, provided this group was previously initialized. In order to initialize the Spell Functions group, you should,
 
 1. Declare a pointer to Spell Functions within the global scope of your project. `SpellFunctions *spellAPI;`
 2. Assign this pointer the address of Spell Functions within the main structure of the Spellforce Framework. Usually this is done as part of `InitModule` function after the framework was initialized. This is done in the following way: `spellAPI = sfsf->spellAPI;`
