@@ -22,11 +22,11 @@ This function is used to assign specific value to an XData key of a given spell.
 4. The value you wish to assign expressed as integer.
 
 **Function Signature:**
-```
-void setXData (SF_CGdSpell *_this, uint16_t spell_id, uint8_t xdatakey, uint32_t value);
+```cpp
+void setXData(SF_CGdSpell *_this, uint16_t spell_id, uint8_t xdatakey, uint32_t value);
 ```
 **Example Usage:**
-```
+```cpp
 spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
@@ -39,11 +39,11 @@ This function is used to initialize the specific XData Key of a spell at start. 
 Currently, this function seems to be redundant. The same effect can be achieved with `setXData` receiving _0_ as the value it must set the XData Key to.
 
 **Function Signature:**
-```
+```cpp
 void initializeSpellData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key);
 ```
 **Example Usage:**
-```
+```cpp
 spellAPI->initializeSpellData(_this, spell_index, SPELL_TICK_COUNT_AUX);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
@@ -58,11 +58,11 @@ This function stops a Spell Effect handler of a given spell. Under normal condit
 3. The purpose of the last argument is currently unknown. For safe use it should always be _0_.
 
 **Function Signature:**
-```
+```cpp
 void setEffectDone(SF_CGdSpell *_this, uint16_t spell_id, uint16_t param_2);
 ```
 **Example Usage:**
-```
+```cpp
 spellAPI->setEffectDone(_this, spell_index, 0);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
@@ -72,11 +72,11 @@ spellAPI->setEffectDone(_this, spell_index, 0);
 
 This function is used to add a specified value to a spell XData Key. It returns the summed value of the spell XData Key as a result.
 **Function Signature:**
-```
+```cpp
 uint32_t addToXData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key, uint32_t value);
 ```
 **Example Usage:**
-```
+```cpp
 uint8_t ticks_passed = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
 ```
 In case `SPELL_TICK_COUNT_AUX` was **0** before the function was called, both `SPELL_TICK_COUNT_AUX` and declared variable `ticks_passed` will become **1** after that.
@@ -98,11 +98,11 @@ The function requires the following arguments:
 4. The spell effect info (spell effect ID and spell job ID grouped in a single variable of `SF_SpellEffectInfo`).
 
 **Function Signature:**
-```
+```cpp
 uint32_t getChanceToResistSpell(void *autoclass34, uint16_t source, uint16_t target, SF_SpellEffectInfo effect_info);
 ```
 **Example Usage:**
-```
+```cpp
 spell_resistance = spellAPI->getChanceToResistSpell(_this->CGdSpell->unkn2, source_index, target_index, effect_info);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
@@ -115,11 +115,11 @@ This function is used to obtain a random number in a range from _1_ to _X_ using
 1. Opaque class of spell global object.
 2. The value of X.
 **Function Signature:**
-```
+```cpp
 uint16_t getRandom(void *autoclass14, uint16_t max_value);
 ```
 **Example Usage:**
-```
+```cpp
 uint16_t random_roll = spellAPI->getRandom(_this->OpaqueClass, 100);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
@@ -138,11 +138,11 @@ This function is used to spawn a visual effect. It requires the following argume
 8. The rectangle the visual effect must be entered into for AoE effects. Otherwise, the rectangle should be made having {0,0} diagonals.
  
 **Function Signature:**
-```
+```cpp
 void addVisualEffect(SF_CGdSpell *_this, uint16_t spell_id, CGdEffectType effect_id, void *unused, SF_CGdTargetData *target, uint32_t tick_start, uint16_t tick_count, void *corner_coords);
 ```
 **Example Usage:**
-```
+```cpp
 spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0, &aux_data);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
@@ -156,11 +156,11 @@ This function must be used to trigger the figure's aggressiveness after being at
 2. Spell index (the unique index of a given spell).
 3. Target entity index.
 **Function Signature:**
-```
+```cpp
 void(figureAggro, SF_CGdSpell *_this, uint16_t spell_id, uint16_t target_index);
 ```
 **Example Usage:**
-```
+```cpp
 spellAPI->figureAggro(_this, spell_index, target_index);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
