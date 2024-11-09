@@ -76,10 +76,10 @@ uint32_t addToXData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key, uin
 ```
 **Example Usage:**
 ```
-ticks_passed = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
-// if SPELL_TICK_COUNT_AUX was 0, it would become 1
-// and ticks_passed would become equal to 1 as well
+uint8_t ticks_passed = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
 ```
+In case `SPELL_TICK_COUNT_AUX` was _0_ before the function was called, both `SPELL_TICK_COUNT_AUX` and declared variable `ticks_passed` will become _1_ after that.
+
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
 
 ## getChanceToResistSpell
@@ -108,41 +108,56 @@ spell_resistance = spellAPI->getChanceToResistSpell(_this->CGdSpell->unkn2, sour
 
 ## getRandom
 **Description:**
-This function is used to obtain a random number in a range from _0_ to _99_.
+This function is used to obtain a random number in a range from _1_ to _X_ using internal game engine random generator. It accepts following arguments:
+
+1. Opaque class of spell global object.
+2. The value of X.
 **Function Signature:**
 ```
-
+uint16_t getRandom(void *autoclass14, uint16_t max_value);
 ```
 **Example Usage:**
 ```
-
+uint16_t random_roll = spellAPI->getRandom(_this->OpaqueClass, 100);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
 
-## addVisualEffects
+## addVisualEffect
 **Description:**
-
+This function is used to spawn a visual effect. It requires the following arguments:
+1. The spell global object.
+2. Spell index (the unique index of a currently active spell).
+3. Effect type (predefined enumerator, e. g. `kGdEffectSpellHitTarget`).
+4. The argument which is currently unknown (can pass empty integer variable as it).
+5. The entity target data which the visual effect will be centered on. The X-Y coordinates passed as part of the target data will determine the visual effect offset relative to the target. 
+6. The internal game tick when the visual effect must appear.
+7. The amount of internal game ticks the spell must last.
+8. The rectangle the visual effect must be entered into for AoE effects. Otherwise, the rectangle should be made having {0,0} diagonals.
+ 
 **Function Signature:**
 ```
-
+void addVisualEffect(SF_CGdSpell *_this, uint16_t spell_id, CGdEffectType effect_id, void *unused, SF_CGdTargetData *target, uint32_t tick_start, uint16_t tick_count, void *corner_coords);
 ```
 **Example Usage:**
 ```
-
+spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0, &aux_data);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
 
 ## figureAggro
 
 **Description:**
-
+This function must be used to trigger the figure's aggressiveness after being attacked with a hostile spell. This function requires the following arguments:
+1. Spell global object.
+2. Spell index (the unique index of a given spell).
+3. Target entity index.
 **Function Signature:**
 ```
-
+void(figureAggro, SF_CGdSpell *_this, uint16_t spell_id, uint16_t target_index);
 ```
 **Example Usage:**
 ```
-
+spellAPI->figureAggro(_this, spell_index, target_index);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
 
