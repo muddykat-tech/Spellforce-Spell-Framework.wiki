@@ -96,7 +96,7 @@ The gotten number can be used either as a chance to resist the spell or as a num
 
 The function requires the following arguments:
 
-1. Spell global object parameter which is used for random calculations. Little is known about this parameter currently, so now it's accessed as `CGdSpell->unkn2` now.
+1. Spell global object parameter which is used for random calculations. Little is known about this parameter currently, so now it's accessed as `CGdSpell->unkn2`.
 2. The entity index of a spell source (a spell caster).
 3. The entity index of a spell target (a figure which spell resistance we're trying to learn).
 4. The spell effect info (spell effect ID and spell job ID grouped in a single variable of `SF_SpellEffectInfo`).
