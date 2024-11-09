@@ -1,0 +1,1 @@
+This page explains framework structures provided with _**sf_general_structures.h**_ module. NB: you don't need to include this module in your project. It's automatically linked when the `sfsf.h` header is included.
