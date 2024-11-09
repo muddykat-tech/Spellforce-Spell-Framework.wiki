@@ -6,6 +6,39 @@ This page is up-to date for version of the Spellforce Framework **1.02-beta.**
 
 # Types
 ## SF_GdSpell
+
+This structure is used to store a single specific instance of a spell. It uses the such parameters as
+
+**to_do_count**
+
+**spell_id**
+
+**spell_line**
+
+**spell_job**
+
+**source**
+
+**target**
+
+**xdata_key**
+
+**DLLNode**
+
+**flags**
+
+```
+    uint16_t to_do_count;
+    uint16_t spell_id;
+    uint16_t spell_line; // aka spell type in shovel's editor
+    uint16_t spell_job;  // aka spell line in older code
+    SF_CGdTargetData source;
+    SF_CGdTargetData target;
+    uint16_t xdata_key; // IDK (Seems to be used in ref for things, seen usage in getting target data and others)
+    uint16_t DLLNode;
+    uint8_t flags;
+```
+
 ## SF_CGdSpell
 ## SF_SpellEffectInfo
 
@@ -18,7 +51,7 @@ This page is up-to date for version of the Spellforce Framework **1.02-beta.**
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
 
-# Enumerators
+# Enums
 
 ## kGdSpellLine
 
@@ -49,7 +82,7 @@ This page is up-to date for version of the Spellforce Framework **1.02-beta.**
 
 ## SpellDataKey
 
-Below listed spell XData keys which can be used to control parameters and behavior of the specific spell instance.
+Below listed XData keys which can be used to control parameters and behavior of the specific spell instance.
 
 ```
     EFFECT_EFFECT_INDEX = 0x06,
@@ -73,6 +106,17 @@ Below listed spell XData keys which can be used to control parameters and behavi
     SPELL_STAT_MUL_MODIFIER3 = 0x2B,
     SPELL_STAT_MUL_MODIFIER4 = 0x2C,
     SPELL_CONSERVATION_SHIELD = 0x0B
+```
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
+
+## SpellDamagePhase
+
+```
+    PRE,
+    DEFAULT,
+    POST,
+    COUNT
 ```
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#types)
