@@ -156,7 +156,7 @@ spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, 
 
 **Description:**
 
-This function must be used to trigger the figure's aggressiveness after being attacked with a hostile spell. This function requires the following arguments:
+This function must be used to trigger aggressive behavior for a figure after that figure got attacked with a hostile spell. This function requires the following arguments:
 1. Spell global object.
 2. Spell index (the unique index of a given spell).
 3. Target entity index.
