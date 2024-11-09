@@ -39,7 +39,7 @@ This type is used to store the global object which a specific instance of a spel
 |*SF_CGdFigureToolbox|SF_CGdFigureToolBox|The pointer to the figure toolbox global object.|
 |*SF_CGdWorld|SF_CGdWorld|The pointer to the world global object.|
 |*SF_CGdWorldToolBox|SF_CGdWorldToolBox|The pointer to the world toolbox global object.|
-|void|unkn2|Not much is knowing about this, but this parameter seems to be somehow used as the first parameter for `getChanceToResistSpell`.|
+|void|unkn2|Not much is known about this, but this parameter seems to be somehow used as the first parameter for `getChanceToResistSpell`.|
 
 ## SF_SpellEffectInfo
 This type is used to group spell effect ID and spell job ID in a single variable. This presentation of data is required by some functions, e. g. `getChanceToResistSpell`. This structure possesses two parameters:
