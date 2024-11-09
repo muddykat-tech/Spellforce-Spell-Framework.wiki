@@ -6,7 +6,7 @@ This page is up-to date for version of the Spellforce Framework **1.02-beta.**
 
 # Functions
 
-Below listed all functions which you can find in `sf_spell_functions.h`. They're grouped under label `SpellFunctions` within the Spellforce Framework. The Spell Functions can be accessed using `spellAPI->` prefix, provided this group was previously initialized. In order to initialize the Spell Functions group, you should,
+Below listed all functions which you can find in `sf_spell_functions.h`. They're grouped under label _SpellFunctions_ within the Spellforce Framework. The spell functions can be accessed using `spellAPI->` prefix, provided this group was previously initialized. In order to initialize the spell functions, you should,
 
 1. Declare a pointer to Spell Functions within the global scope of your project. `SpellFunctions *spellAPI;`
 2. Assign this pointer the address of Spell Functions within the main structure of the Spellforce Framework. Usually this is done as part of `InitModule` function after the framework was initialized. This is done in the following way: `spellAPI = sfsf->spellAPI;`
@@ -79,7 +79,7 @@ uint32_t addToXData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key, uin
 ```
 uint8_t ticks_passed = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
 ```
-In case `SPELL_TICK_COUNT_AUX` was _0_ before the function was called, both `SPELL_TICK_COUNT_AUX` and declared variable `ticks_passed` will become _1_ after that.
+In case `SPELL_TICK_COUNT_AUX` was **0** before the function was called, both `SPELL_TICK_COUNT_AUX` and declared variable `ticks_passed` will become **1** after that.
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
