@@ -170,7 +170,7 @@ spellAPI->figureAggro(_this, spell_index, target_index);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
-## getResourceSpellData
+### getResourceSpellData
 
 **Description:**
 
@@ -186,7 +186,7 @@ SF_CGdResourceSpell *getResourceSpellData(void *, SF_CGdResourceSpell *spellData
 
 ---
 
-## getXData
+### getXData
 
 **Description:**
 
@@ -202,7 +202,7 @@ uint32_t getXData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key);
 
 ---
 
-## getTargetsRectangle
+### getTargetsRectangle
 
 **Description:**
 
@@ -218,7 +218,7 @@ SF_Rectangle *getTargetsRectangle(SF_CGdSpell *_this, SF_Rectangle *output, uint
 
 ---
 
-## removeDLLNode
+### removeDLLNode
 
 **Description:**
 
@@ -234,7 +234,7 @@ void removeDLLNode(SF_CGdSpell *_this, uint16_t param_1);
 
 ---
 
-## spellClearFigureFlag
+### spellClearFigureFlag
 
 **Description:**
 
@@ -250,7 +250,7 @@ void spellClearFigureFlag(SF_CGdSpell *_this, uint16_t spell_id, SpellFlagKey ke
 
 ---
 
-## onSpellRemove
+### onSpellRemove
 
 **Description:**
 
@@ -266,7 +266,7 @@ void onSpellRemove(SF_CGdSpell *_this, uint16_t spell_id);
 
 ---
 
-## addSpell
+### addSpell
 
 **Description:**
 
@@ -282,7 +282,7 @@ uint16_t addSpell(SF_CGdSpell *_this, uint16_t spell_id, uint16_t param2, SF_CGd
 
 ---
 
-## getSpellLine
+### getSpellLine
 
 **Description:**
 
@@ -298,7 +298,7 @@ uint16_t getSpellLine(SF_CGdSpell *_this, uint16_t spell_id);
 
 ---
 
-## figClrChkSplBfrChkBattle
+### figClrChkSplBfrChkBattle
 
 **Description:**
 
@@ -314,7 +314,7 @@ void figClrChkSplBfrChkBattle(SF_CGdSpell *_this, uint16_t spell_id, uint16_t un
 
 ---
 
-## figTryClrCHkSPlBfrJob2
+### figTryClrCHkSPlBfrJob2
 
 **Description:**
 
@@ -330,7 +330,7 @@ void figTryClrCHkSPlBfrJob2(SF_CGdSpell *_this, uint16_t spell_id);
 
 ---
 
-## figTryUnfreeze
+### figTryUnfreeze
 
 **Description:**
 
@@ -346,7 +346,7 @@ void figTryUnfreeze(SF_CGdSpell *_this, uint16_t spell_id, uint16_t unk1);
 
 ---
 
-## getSpellID
+### getSpellID
 
 **Description:**
 
@@ -362,7 +362,7 @@ uint16_t getSpellID(SF_CGdSpell *_this, uint16_t spell_index);
 
 ---
 
-## getSpellTag
+### getSpellTag
 
 **Description:**
 
@@ -378,7 +378,7 @@ int getSpellTag(uint16_t spell_index);
 
 ---
 
-## checkCanApply
+### checkCanApply
 
 **Description:**
 
