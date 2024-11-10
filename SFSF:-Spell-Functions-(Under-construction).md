@@ -170,6 +170,228 @@ spellAPI->figureAggro(_this, spell_index, target_index);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
+## getResourceSpellData
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+SF_CGdResourceSpell *getResourceSpellData(void *, SF_CGdResourceSpell *spellData, uint16_t index);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+## getXData
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+uint32_t getXData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+## getTargetsRectangle
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+SF_Rectangle *getTargetsRectangle(SF_CGdSpell *_this, SF_Rectangle *output, uint16_t spell_id, uint16_t radius, SF_Coord *center_maybe);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+## removeDLLNode
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+void removeDLLNode(SF_CGdSpell *_this, uint16_t param_1);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+## spellClearFigureFlag
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+void spellClearFigureFlag(SF_CGdSpell *_this, uint16_t spell_id, SpellFlagKey key);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+## onSpellRemove
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+void onSpellRemove(SF_CGdSpell *_this, uint16_t spell_id);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+## addSpell
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+uint16_t addSpell(SF_CGdSpell *_this, uint16_t spell_id, uint16_t param2, SF_CGdTargetData *source, SF_CGdTargetData *target, uint16_t param5);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+## getSpellLine
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+uint16_t getSpellLine(SF_CGdSpell *_this, uint16_t spell_id);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+## figClrChkSplBfrChkBattle
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+void figClrChkSplBfrChkBattle(SF_CGdSpell *_this, uint16_t spell_id, uint16_t unk1);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+## figTryClrCHkSPlBfrJob2
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+void figTryClrCHkSPlBfrJob2(SF_CGdSpell *_this, uint16_t spell_id);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+## figTryUnfreeze
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+void figTryUnfreeze(SF_CGdSpell *_this, uint16_t spell_id, uint16_t unk1);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+## getSpellID
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+uint16_t getSpellID(SF_CGdSpell *_this, uint16_t spell_index);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+## getSpellTag
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+int getSpellTag(uint16_t spell_index);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+## checkCanApply
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+int checkCanApply(SF_CGdSpell *_this, uint16_t index);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
 # Types
 
 **Disclaimer:** 
