@@ -16,63 +16,17 @@ This is done in the following way: ```spellAPI = sfsf->spellAPI;```
 
 # Functions
 
-### SetXData
+### addSpell
 **Description:**
 
-This function is used to assign specific value to an XData key of a given spell. The following arguments are required:
-1. Pointer to the spell global object.
-2. Spell index (the unique index of a currently active spell).
-3. The predefined enumerator of the XData Key.
-4. The value you wish to assign expressed as integer.
-
 **Function Signature:**
+
 ```cpp
-void setXData(SF_CGdSpell *_this, uint16_t spell_id, uint8_t xdatakey, uint32_t value);
+uint16_t addSpell(SF_CGdSpell *_this, uint16_t spell_id, uint16_t param2, SF_CGdTargetData *source, SF_CGdTargetData *target, uint16_t param5);
 ```
+
 **Example Usage:**
-```cpp
-spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
-```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
----
-
-### initializeSpellData
-**Description:**
-
-This function is used to initialize the specific XData Key of a spell at start. The function sets the specified XData Key to **0**.
-
-Currently, this function seems to be redundant. The same effect can be achieved with `setXData` passing **0** as the value.
-
-**Function Signature:**
-```cpp
-void initializeSpellData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key);
-```
-**Example Usage:**
-```cpp
-spellAPI->initializeSpellData(_this, spell_index, SPELL_TICK_COUNT_AUX);
-```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
-
----
-
-### setEffectDone
-**Description:**
-
-This function stops a Spell Effect handler of a given spell. Under normal conditions, it leads to the spell being automatically terminated during the next internal game tick. The function requires the following arguments:
-
-1. Pointer to the spell global object.
-2. Spell index (the unique index of a currently active spell).
-3. The purpose of the last argument is currently unknown. For safe use it should always be _0_.
-
-**Function Signature:**
-```cpp
-void setEffectDone(SF_CGdSpell *_this, uint16_t spell_id, uint16_t param_2);
-```
-**Example Usage:**
-```cpp
-spellAPI->setEffectDone(_this, spell_index, 0);
-```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 ---
@@ -91,6 +45,110 @@ uint8_t ticks_passed = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT
 // after this function is called, 
 // both SPELL_TICK_COUNT_AUX and ticks_passed will become 1
 ```
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+### addVisualEffect
+**Description:**
+
+This function is used to spawn a visual effect. It requires the following arguments:
+1. The spell global object.
+2. Spell index (the unique index of a currently active spell).
+3. Effect type (predefined enumerator, e. g. `kGdEffectSpellHitTarget`).
+4. The argument which is currently unknown (can pass empty integer variable as it).
+5. The entity target data which the visual effect will be centered on. The X-Y coordinates passed as part of the target data will determine the visual effect offset relative to the target. 
+6. The internal game tick when the visual effect must appear.
+7. The amount of internal game ticks the spell must last.
+8. The rectangle the visual effect must be entered into for AoE effects. Otherwise, the rectangle should be made having {0,0} diagonals.
+ 
+**Function Signature:**
+```cpp
+void addVisualEffect(SF_CGdSpell *_this, uint16_t spell_id, CGdEffectType effect_id, void *unused, SF_CGdTargetData *target, uint32_t tick_start, uint16_t tick_count, void *corner_coords);
+```
+**Example Usage:**
+```cpp
+spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0, &aux_data);
+```
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+### checkCanApply
+**Description:**
+
+**Function Signature:**
+
+```cpp
+int checkCanApply(SF_CGdSpell *_this, uint16_t index);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+### figureAggro
+**Description:**
+
+This function must be used to trigger aggressive behavior for a figure after that figure got attacked with a hostile spell. This function requires the following arguments:
+1. Spell global object.
+2. Spell index (the unique index of a given spell).
+3. Target entity index.
+**Function Signature:**
+```cpp
+void figureAggro(SF_CGdSpell *_this, uint16_t spell_id, uint16_t target_index);
+```
+**Example Usage:**
+```cpp
+spellAPI->figureAggro(_this, spell_index, target_index);
+```
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+### figClrChkSplBfrChkBattle
+**Description:**
+
+**Function Signature:**
+
+```cpp
+void figClrChkSplBfrChkBattle(SF_CGdSpell *_this, uint16_t spell_id, uint16_t unk1);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+### figTryClrCHkSPlBfrJob2
+**Description:**
+
+**Function Signature:**
+
+```cpp
+void figTryClrCHkSPlBfrJob2(SF_CGdSpell *_this, uint16_t spell_id);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+### figTryUnfreeze
+**Description:**
+
+**Function Signature:**
+
+```cpp
+void figTryUnfreeze(SF_CGdSpell *_this, uint16_t spell_id, uint16_t unk1);
+```
+
+**Example Usage:**
+
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 ---
@@ -141,51 +199,6 @@ uint16_t random_roll = spellAPI->getRandom(_this->OpaqueClass, 100);
 
 ---
 
-### addVisualEffect
-**Description:**
-
-This function is used to spawn a visual effect. It requires the following arguments:
-1. The spell global object.
-2. Spell index (the unique index of a currently active spell).
-3. Effect type (predefined enumerator, e. g. `kGdEffectSpellHitTarget`).
-4. The argument which is currently unknown (can pass empty integer variable as it).
-5. The entity target data which the visual effect will be centered on. The X-Y coordinates passed as part of the target data will determine the visual effect offset relative to the target. 
-6. The internal game tick when the visual effect must appear.
-7. The amount of internal game ticks the spell must last.
-8. The rectangle the visual effect must be entered into for AoE effects. Otherwise, the rectangle should be made having {0,0} diagonals.
- 
-**Function Signature:**
-```cpp
-void addVisualEffect(SF_CGdSpell *_this, uint16_t spell_id, CGdEffectType effect_id, void *unused, SF_CGdTargetData *target, uint32_t tick_start, uint16_t tick_count, void *corner_coords);
-```
-**Example Usage:**
-```cpp
-spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0, &aux_data);
-```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
-
----
-
-### figureAggro
-
-**Description:**
-
-This function must be used to trigger aggressive behavior for a figure after that figure got attacked with a hostile spell. This function requires the following arguments:
-1. Spell global object.
-2. Spell index (the unique index of a given spell).
-3. Target entity index.
-**Function Signature:**
-```cpp
-void(figureAggro, SF_CGdSpell *_this, uint16_t spell_id, uint16_t target_index);
-```
-**Example Usage:**
-```cpp
-spellAPI->figureAggro(_this, spell_index, target_index);
-```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
-
----
-
 ### getResourceSpellData
 
 **Description:**
@@ -194,166 +207,6 @@ spellAPI->figureAggro(_this, spell_index, target_index);
 
 ```cpp
 SF_CGdResourceSpell *getResourceSpellData(void *, SF_CGdResourceSpell *spellData, uint16_t index);
-```
-
-**Example Usage:**
-
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
-
----
-
-### getXData
-
-**Description:**
-
-**Function Signature:**
-
-```cpp
-uint32_t getXData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key);
-```
-
-**Example Usage:**
-
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
-
----
-
-### getTargetsRectangle
-
-**Description:**
-
-**Function Signature:**
-
-```cpp
-SF_Rectangle *getTargetsRectangle(SF_CGdSpell *_this, SF_Rectangle *output, uint16_t spell_id, uint16_t radius, SF_Coord *center_maybe);
-```
-
-**Example Usage:**
-
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
-
----
-
-### removeDLLNode
-
-**Description:**
-
-**Function Signature:**
-
-```cpp
-void removeDLLNode(SF_CGdSpell *_this, uint16_t param_1);
-```
-
-**Example Usage:**
-
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
-
----
-
-### spellClearFigureFlag
-
-**Description:**
-
-**Function Signature:**
-
-```cpp
-void spellClearFigureFlag(SF_CGdSpell *_this, uint16_t spell_id, SpellFlagKey key);
-```
-
-**Example Usage:**
-
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
-
----
-
-### onSpellRemove
-
-**Description:**
-
-**Function Signature:**
-
-```cpp
-void onSpellRemove(SF_CGdSpell *_this, uint16_t spell_id);
-```
-
-**Example Usage:**
-
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
-
----
-
-### addSpell
-
-**Description:**
-
-**Function Signature:**
-
-```cpp
-uint16_t addSpell(SF_CGdSpell *_this, uint16_t spell_id, uint16_t param2, SF_CGdTargetData *source, SF_CGdTargetData *target, uint16_t param5);
-```
-
-**Example Usage:**
-
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
-
----
-
-### getSpellLine
-
-**Description:**
-
-**Function Signature:**
-
-```cpp
-uint16_t getSpellLine(SF_CGdSpell *_this, uint16_t spell_id);
-```
-
-**Example Usage:**
-
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
-
----
-
-### figClrChkSplBfrChkBattle
-
-**Description:**
-
-**Function Signature:**
-
-```cpp
-void figClrChkSplBfrChkBattle(SF_CGdSpell *_this, uint16_t spell_id, uint16_t unk1);
-```
-
-**Example Usage:**
-
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
-
----
-
-### figTryClrCHkSPlBfrJob2
-
-**Description:**
-
-**Function Signature:**
-
-```cpp
-void figTryClrCHkSPlBfrJob2(SF_CGdSpell *_this, uint16_t spell_id);
-```
-
-**Example Usage:**
-
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
-
----
-
-### figTryUnfreeze
-
-**Description:**
-
-**Function Signature:**
-
-```cpp
-void figTryUnfreeze(SF_CGdSpell *_this, uint16_t spell_id, uint16_t unk1);
 ```
 
 **Example Usage:**
@@ -378,6 +231,22 @@ uint16_t getSpellID(SF_CGdSpell *_this, uint16_t spell_index);
 
 ---
 
+### getSpellLine
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+uint16_t getSpellLine(SF_CGdSpell *_this, uint16_t spell_id);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
 ### getSpellTag
 
 **Description:**
@@ -394,14 +263,139 @@ int getSpellTag(uint16_t spell_index);
 
 ---
 
-### checkCanApply
+### getTargetsRectangle
 
 **Description:**
 
 **Function Signature:**
 
 ```cpp
-int checkCanApply(SF_CGdSpell *_this, uint16_t index);
+SF_Rectangle *getTargetsRectangle(SF_CGdSpell *_this, SF_Rectangle *output, uint16_t spell_id, uint16_t radius, SF_Coord *center_maybe);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+### getXData
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+uint32_t getXData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+### initializeSpellData
+**Description:**
+
+This function is used to initialize the specific XData Key of a spell at start. The function sets the specified XData Key to **0**.
+
+Currently, this function seems to be redundant. The same effect can be achieved with `setXData` passing **0** as the value.
+
+**Function Signature:**
+```cpp
+void initializeSpellData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key);
+```
+**Example Usage:**
+```cpp
+spellAPI->initializeSpellData(_this, spell_index, SPELL_TICK_COUNT_AUX);
+```
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+### onSpellRemove
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+void onSpellRemove(SF_CGdSpell *_this, uint16_t spell_id);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+### removeDLLNode
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+void removeDLLNode(SF_CGdSpell *_this, uint16_t param_1);
+```
+
+**Example Usage:**
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+### setEffectDone
+**Description:**
+
+This function stops a Spell Effect handler of a given spell. Under normal conditions, it leads to the spell being automatically terminated during the next internal game tick. The function requires the following arguments:
+
+1. Pointer to the spell global object.
+2. Spell index (the unique index of a currently active spell).
+3. The purpose of the last argument is currently unknown. For safe use it should always be _0_.
+
+**Function Signature:**
+```cpp
+void setEffectDone(SF_CGdSpell *_this, uint16_t spell_id, uint16_t param_2);
+```
+**Example Usage:**
+```cpp
+spellAPI->setEffectDone(_this, spell_index, 0);
+```
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+### setXData
+**Description:**
+
+This function is used to assign specific value to an XData key of a given spell. The following arguments are required:
+1. Pointer to the spell global object.
+2. Spell index (the unique index of a currently active spell).
+3. The predefined enumerator of the XData Key.
+4. The value you wish to assign expressed as integer.
+
+**Function Signature:**
+```cpp
+void setXData(SF_CGdSpell *_this, uint16_t spell_id, uint8_t xdatakey, uint32_t value);
+```
+**Example Usage:**
+```cpp
+spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
+```
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
+
+### spellClearFigureFlag
+
+**Description:**
+
+**Function Signature:**
+
+```cpp
+void spellClearFigureFlag(SF_CGdSpell *_this, uint16_t spell_id, SpellFlagKey key);
 ```
 
 **Example Usage:**
@@ -414,7 +408,7 @@ int checkCanApply(SF_CGdSpell *_this, uint16_t index);
 
 We managed to reverse engineer the most important parameters for the framework functionality, but many fields still require additional researching. Even though some structures operate tens of fields, it will be unhandy to list every of them. For the sake of clarity, we list here only the fields which purpose is clear, or at least is somewhat understandable for us.
 
-## SF_GdSpell
+### SF_GdSpell
 
 This structure is used to store a single specific instance of a spell. It uses the such parameters as
 
@@ -430,7 +424,7 @@ This structure is used to store a single specific instance of a spell. It uses t
 |SF_CGdTargetData|target|The spell target entity data. It stores entity type (figure, building or object), entity index and entity X-Y coordinates in game world.|
 |uint16_t|xdata_key|The current usage is unknown.|
 
-## SF_CGdSpell
+### SF_CGdSpell
 This type is used to store the global object which a specific instance of a spell belongs to. The variable of this type is usually received with majority of Spell handlers at the moment when they're triggered. The global object passes pointers to various game objects, including list of active spells, player controls, figure affected with a spell and figure jobs, but not limited by them. The spell global object possesses the following parameters:
 
 |Type|Member|Description|
@@ -445,7 +439,7 @@ This type is used to store the global object which a specific instance of a spel
 |*SF_CGdWorldToolBox|SF_CGdWorldToolBox|The pointer to the world toolbox global object.|
 |void|unkn2|Not much is known about this, but this parameter seems to be somehow used as the first parameter for `getChanceToResistSpell`.|
 
-## SF_CGdResourceSpell
+### SF_CGdResourceSpell
 
 The variables of this type are used to store the spell data (spell parameters) loaded from the _GameData.cff_ file. This structure possesses the following elements:
 
@@ -475,7 +469,7 @@ This type is used to group spell effect ID and spell job ID in a single variable
 
 # Enums
 
-## kGdSpellLine
+### kGdSpellLine
 
 `kGdSpellLine` is designed to provide an easy way to access spell types of all vanilla spells. It's much simpler to address the spell type by its name than to manually check it in _GameData.cff_.
 
@@ -495,7 +489,7 @@ This type is used to group spell effect ID and spell job ID in a single variable
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
-## SpellFlagKey
+### SpellFlagKey
 
 SpellFlagKey accepts the following flags:
 
@@ -506,7 +500,7 @@ SpellFlagKey accepts the following flags:
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
-## SpellDataKey
+### SpellDataKey
 
 The every spell instance possesses own XData Keys which are used to control the spell logic and behavior. The list of all keys used by the game is provided below:
 
@@ -536,7 +530,7 @@ The every spell instance possesses own XData Keys which are used to control the 
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
-## SpellDamagePhase
+### SpellDamagePhase
 
 The Deal Damage Spell handler is triggered in one of three possible phases: PRE, DEFAULT or POST, which means 
 
