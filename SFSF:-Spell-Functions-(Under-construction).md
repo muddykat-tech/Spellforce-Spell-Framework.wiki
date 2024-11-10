@@ -376,7 +376,7 @@ This function is used to calculate area of effect for a spell. Area of effect is
 2. Pointer to rectangle variable which stores the function output.
 3. Spell index.
 4. Spell radius.
-5. X-Y coordinates of 
+5. X-Y coordinates of the center.
 
 This function returns:
 
