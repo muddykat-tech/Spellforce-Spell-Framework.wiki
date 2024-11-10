@@ -55,6 +55,15 @@ uint16_t spell_id = effectAPI->getEffectXData(_this, effect_index, EFFECT_SUBSPE
 
 **Description:**
 
+This function is used to modify the specific XData of an effect. The function accepts following arguments:
+
+1. Effect global object.
+2. Effect index.
+3. Effect XData key [enumeration.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD%3A-Effect-Functions#spelldatakey) 
+4. Effect XData key value.
+
+Note: when you create a new effect, you have to manually initialize main XData keys such as `ENTITY_TYPE`, `ENTITY_INDEX`, `EFFECT_DO_NOT_ADD_SUBSPELL` and a few more. The entire list of obligatory keys is shown below in Example Usage.
+
 **Function Signature:**
 
 ```cpp
@@ -64,5 +73,30 @@ void setEffectXData(SF_CGDEffect *_this, uint16_t effect_index, SpellDataKey key
 **Example Usage:**
 
 ```cpp
-effectAPI->setEffectXData(_this->SF_CGdEffect, effect_id, EFFECT_SPELL_INDEX, spell_index);
+        effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_ENTITY_TYPE, 1);
+        effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_ENTITY_TYPE2, 1);
+        effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_ENTITY_INDEX, source_index);
+        effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_ENTITY_INDEX2, target.entity_index);
+        effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_DO_NOT_ADD_SUBSPELL, 1);
+        effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_PHYSICAL_DAMAGE, damage);
+```
+
+# Enums
+
+### SpellDataKey
+
+The spell and effect XData keys are defined within the same enumeration known as `SpellDataKey` which is stored in `sf_general_structures.h`. Only the keys relevant for the Effects are listed here.
+
+```cpp
+    EFFECT_EFFECT_INDEX = 0x06,
+    EFFECT_SPELL_INDEX = 0x11,
+    EFFECT_SPELL_ID = 0x09,
+    EFFECT_ENTITY_INDEX2 = 0x1A,
+    EFFECT_SUBSPELL_ID = 0x1C,
+    EFFECT_PHYSICAL_DAMAGE = 0x1E,
+    EFFECT_ENTITY_INDEX = 0x2F,
+    EFFECT_ENTITY_INDEX3 = 0x2D,
+    EFFECT_ENTITY_TYPE = 0x30,
+    EFFECT_ENTITY_TYPE2 = 0x13,
+    EFFECT_DO_NOT_ADD_SUBSPELL = 0x33,
 ```
