@@ -19,6 +19,15 @@ This is done in the following way: ```spellAPI = sfsf->spellAPI;```
 ### addSpell
 **Description:**
 
+This function spawns a new spell of a given spell type. It accepts following arguments:
+
+1. The spell global object pointer.
+2. Spell type ID.
+3. The internal game tick when the spell should appear. The game tick can be determined via spell global object's opaque class (see Example Usage).
+4. Spell source (a spell caster) entity index.
+5. Spell target entity index.
+6. The purpose of the last argument is currently unknown, for safe use it's reasonable to pass it as **0**.
+
 **Function Signature:**
 
 ```cpp
@@ -26,6 +35,10 @@ uint16_t addSpell(SF_CGdSpell *_this, uint16_t spell_id, uint16_t param2, SF_CGd
 ```
 
 **Example Usage:**
+
+```cpp
+spellAPI->addSpell(_this->CGdSpell, spell_id, _this->OpaqueClass->current_step, &source, &target, 0);
+```
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
@@ -92,10 +105,11 @@ int checkCanApply(SF_CGdSpell *_this, uint16_t index);
 ### figureAggro
 **Description:**
 
-This function must be used to trigger aggressive behavior for a figure after that figure got attacked with a hostile spell. This function requires the following arguments:
+This function must be used to trigger aggressive behavior for a figure which got attacked with a hostile spell. This function requires the following arguments:
 1. Spell global object.
 2. Spell index (the unique index of a given spell).
 3. Target entity index.
+
 **Function Signature:**
 ```cpp
 void figureAggro(SF_CGdSpell *_this, uint16_t spell_id, uint16_t target_index);
