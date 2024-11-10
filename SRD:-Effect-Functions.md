@@ -1,4 +1,4 @@
-This page provides an overview of Spellforce Framework functions which are used to work with game objects known as Effects. The Effects are similar to spells, they control visual display of themselves and own collisions. The Effects can be used to deliver spell subeffects or, essentially, deliver the new spell to a target. The Effects also can be used to implement projectile spells.
+This page provides an overview of Spellforce Framework functions which are used to work with game objects known as Effects. The Effects are similar to visual effects of the spells. Essentially, the Effects control their own visual display and collision logic. The Effects can be used to deliver spell subeffects. The Effects also can be used to implement projectile spells.
 
 These functions are taken from the `sf_effects_functions.h` header file. Please, note that you don't need to include that header in your project. It is automatically included as part of the `sfsf.h` general interface.
 
