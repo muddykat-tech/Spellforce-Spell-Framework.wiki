@@ -90,6 +90,15 @@ spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, 
 ### checkCanApply
 **Description:**
 
+This function acts as a wrapper to call the Refresh handler associated with the given spell type. This function accepts the following arguments:
+
+1. Pointer to the spell global object.
+2. Spell index.
+
+This function returns:
+
+1. The value the Refresh handler returned.
+
 **Function Signature:**
 
 ```cpp
@@ -97,6 +106,13 @@ int checkCanApply(SF_CGdSpell *_this, uint16_t index);
 ```
 
 **Example Usage:**
+
+```cpp
+if (spellAPI->checkCanApply(_this, spell_index) == true)
+{
+// apply spell logic to a target
+}
+```
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
@@ -217,6 +233,16 @@ uint16_t random_roll = spellAPI->getRandom(_this->OpaqueClass, 100);
 
 **Description:**
 
+This function loads parameters of a spell from _GameData.cff_. This function accepts following arguments:
+
+1. The pointer to resource global object.
+2. The pointer to the structure of the `SF_CGdResourceSpell` type. The obtained spell parameters will be stored in this variable.
+3. Spell effect ID.
+
+This function returns:
+
+1. Spell data stored in the structure belonging to the `SF_CGdResourceSpell` type.
+
 **Function Signature:**
 
 ```cpp
@@ -224,6 +250,10 @@ SF_CGdResourceSpell *getResourceSpellData(void *, SF_CGdResourceSpell *spellData
 ```
 
 **Example Usage:**
+
+```cpp
+spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
+```
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
@@ -233,6 +263,11 @@ SF_CGdResourceSpell *getResourceSpellData(void *, SF_CGdResourceSpell *spellData
 
 **Description:**
 
+This function returns the spell effect ID of the given spell. The spell effect ID can be used to obtain spell parameters (such as damage, radius, duration, etc.) from _GameData.cff_. The function accepts following parameters:
+
+1. Pointer to spell global object.
+2. Spell index.
+
 **Function Signature:**
 
 ```cpp
@@ -240,6 +275,10 @@ uint16_t getSpellID(SF_CGdSpell *_this, uint16_t spell_index);
 ```
 
 **Example Usage:**
+
+```cpp
+spellAPI.getSpellID(_this->CGdSpell, spell_index);
+```
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
