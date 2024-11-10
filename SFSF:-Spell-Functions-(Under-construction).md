@@ -19,11 +19,11 @@ This is done in the following way: ```spellAPI = sfsf->spellAPI;```
 ### addSpell
 **Description:**
 
-This function spawns a new spell of a given spell type. It accepts following arguments:
+This function creates a new spell of a given spell type. It accepts following arguments:
 
 1. The spell global object pointer.
 2. Spell type ID.
-3. The internal game tick when the spell should appear. The game tick can be determined via spell global object's opaque class (see Example Usage).
+3. The internal game tick when the spell should appear. The internal game tick can be determined via spell global object's opaque class (see Example Usage).
 4. Spell source (a spell caster) entity index.
 5. Spell target entity index.
 6. The purpose of the last argument is currently unknown, for safe use it's reasonable to pass it as **0**.
@@ -141,6 +141,12 @@ spellAPI->figureAggro(_this, spell_index, target_index);
 ### figClrChkSplBfrChkBattle
 **Description:**
 
+This function is used to clear spell flag `CHECK_SPELLS_BEFORE_CHECK_BATTLE`. It improves engine performance at the cost of disabling some spell functions (e. g. Deal Damage and On Hit handlers can't be triggered without this flag raised). This function accepts following arguments:
+
+1. Pointer to spell global object.
+2. Spell index.
+3. The last argument is unknown. For safe use it should be passed as **0**.
+
 **Function Signature:**
 
 ```cpp
@@ -149,12 +155,21 @@ void figClrChkSplBfrChkBattle(SF_CGdSpell *_this, uint16_t spell_id, uint16_t un
 
 **Example Usage:**
 
+```cpp
+spellAPI->figClrChkSplBfrChkBattle(_this, spell_index, 0);
+```
+
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 ---
 
 ### figTryClrCHkSPlBfrJob2
 **Description:**
+
+This function is used to clear spell flag `CHECK_SPELLS_BEFORE_JOB2`. It improves engine performance at the cost of disabling some spell functions (e. g. Deal Damage and On Hit handlers can't be triggered without this flag raised). This function accepts following arguments:
+
+1. Pointer to spell global object.
+2. Spell index.
 
 **Function Signature:**
 
@@ -164,12 +179,22 @@ void figTryClrCHkSPlBfrJob2(SF_CGdSpell *_this, uint16_t spell_id);
 
 **Example Usage:**
 
+```cpp
+spellAPI->figTryClrCHkSPlBfrJob2(_this, spell_index);
+```
+
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
 ---
 
 ### figTryUnfreeze
 **Description:**
+
+This function is used to clear spell flag `UNFREEZE`. It improves engine performance at the cost of disabling some spell functions.
+
+1. Pointer to spell global object.
+2. Spell index.
+3. The last argument is unknown. For safe use it should be passed as **0**.
 
 **Function Signature:**
 
@@ -178,6 +203,10 @@ void figTryUnfreeze(SF_CGdSpell *_this, uint16_t spell_id, uint16_t unk1);
 ```
 
 **Example Usage:**
+
+```cpp
+spellAPI->figTryUnfreeze(_this->CGdSpell, spell_index, 0);
+```
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
@@ -512,7 +541,7 @@ The variables of this type are used to store the spell data (spell parameters) l
 |uint16_t|effect_power|<>|
 |uint16_t|effect_range|The range of the spell's subeffect.|
 
-## SF_SpellEffectInfo
+### SF_SpellEffectInfo
 This type is used to group spell effect ID and spell job ID in a single variable. This presentation of data is required by some functions, e. g. `getChanceToResistSpell`. This structure possesses two parameters:
 
 |Type|Member|Description|
