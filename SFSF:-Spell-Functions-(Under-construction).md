@@ -370,6 +370,18 @@ uint32_t spell_tag = getSpellTag(spell_index);
 
 **Description:**
 
+This function is used to calculate area of effect for a spell. Area of effect is calculated as a circle of given radius fit into a rectangle. The function accepts following arguments:
+
+1. Pointer to spell global object.
+2. Pointer to rectangle variable which stores the function output.
+3. Spell index.
+4. Spell radius.
+5. X-Y coordinates of 
+
+This function returns:
+
+1. Optionally: rectangle covering all possible targets of a spell in area.
+
 **Function Signature:**
 
 ```cpp
@@ -377,6 +389,10 @@ SF_Rectangle *getTargetsRectangle(SF_CGdSpell *_this, SF_Rectangle *output, uint
 ```
 
 **Example Usage:**
+
+```cpp
+spellAPI->getTargetsRectangle(_this, &hit_area, spell_index, spell_data.params[0], &cast_center);
+```
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
@@ -435,6 +451,8 @@ spellAPI->initializeSpellData(_this, spell_index, SPELL_TICK_COUNT_AUX);
 
 **Description:**
 
+This function is triggered when a spell stops. 
+
 **Function Signature:**
 
 ```cpp
@@ -451,6 +469,11 @@ void onSpellRemove(SF_CGdSpell *_this, uint16_t spell_id);
 
 **Description:**
 
+This function is used to remove a spell from the list of active spells over the target. This function should be used together with `setEffectDone` in order to correctly finish the spell. The function accepts following arguments:
+
+1. Pointer to spell global object.
+2. Spell index.
+
 **Function Signature:**
 
 ```cpp
@@ -458,6 +481,10 @@ void removeDLLNode(SF_CGdSpell *_this, uint16_t param_1);
 ```
 
 **Example Usage:**
+
+```cpp
+spellAPI->removeDLLNode(_this, spell_index);
+```
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
@@ -511,11 +538,21 @@ spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
 
 **Function Signature:**
 
+This function is used to clear a given spell flag of a spell. It works as a wrapper of more specific flag clearing functions, e. g. `figClrChkSplBfrChkBattle`, `figTryClrCHkSPlBfrJob2`. The function accepts following arguments:
+
+1. Pointer to spell global object.
+2. Spell index.
+3. [Spell flag enumerator.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF:-Spell-Functions-(Under-construction)#spellflagkey)
+
 ```cpp
 void spellClearFigureFlag(SF_CGdSpell *_this, uint16_t spell_id, SpellFlagKey key);
 ```
 
 **Example Usage:**
+
+```cpp
+spellAPI->spellClearFigureFlag(_this, spell_index, UNFREEZE);
+```
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
