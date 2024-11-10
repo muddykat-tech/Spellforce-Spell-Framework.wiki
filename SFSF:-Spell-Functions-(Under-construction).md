@@ -35,6 +35,8 @@ spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
+---
+
 ### initializeSpellData
 **Description:**
 
@@ -51,6 +53,8 @@ void initializeSpellData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key
 spellAPI->initializeSpellData(_this, spell_index, SPELL_TICK_COUNT_AUX);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
 
 ### setEffectDone
 **Description:**
@@ -71,6 +75,8 @@ spellAPI->setEffectDone(_this, spell_index, 0);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
+---
+
 ### addToXData
 **Description:**
 
@@ -86,6 +92,8 @@ uint8_t ticks_passed = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT
 // both SPELL_TICK_COUNT_AUX and ticks_passed will become 1
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
 
 ### getChanceToResistSpell
 **Description:**
@@ -111,6 +119,8 @@ spell_resistance = spellAPI->getChanceToResistSpell(_this->CGdSpell->unkn2, sour
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
+---
+
 ### getRandom
 **Description:**
 
@@ -128,6 +138,8 @@ uint16_t getRandom(void *autoclass14, uint16_t max_value);
 uint16_t random_roll = spellAPI->getRandom(_this->OpaqueClass, 100);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
 
 ### addVisualEffect
 **Description:**
@@ -152,6 +164,8 @@ spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, 
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
+---
+
 ### figureAggro
 
 **Description:**
@@ -169,6 +183,8 @@ void(figureAggro, SF_CGdSpell *_this, uint16_t spell_id, uint16_t target_index);
 spellAPI->figureAggro(_this, spell_index, target_index);
 ```
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+---
 
 ### getResourceSpellData
 
