@@ -1,0 +1,27 @@
+Here will be listed all frequently used classes and variables.
+
+**This page is under construction, sorry for all possible inconveniences.**
+
+Spell ID
+
+Spell Index
+
+Spell Line
+
+Spell Job
+
+Spell Info
+
+To Do Count
+
+Spell Tick
+
+Internal game tick
+
+The current internal tick can be obtained with accessing OpaqueClass of global object of any type.
+
+```cpp
+_this->OpaqueClass->current_step
+```
+
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Glossary-(Under-Construction))
