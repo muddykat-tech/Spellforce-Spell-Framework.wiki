@@ -265,12 +265,12 @@ uint16_t random_roll = spellAPI->getRandom(_this->OpaqueClass, 100);
 This function loads parameters of a spell from _GameData.cff_. This function accepts following arguments:
 
 1. The pointer to resource global object.
-2. The pointer to the structure of the `SF_CGdResourceSpell` type. The obtained spell parameters will be stored in this variable.
+2. The pointer to the structure of the `SF_CGdResourceSpell` type. The obtained spell parameters will be written in this variable.
 3. Spell effect ID.
 
 This function returns:
 
-1. Spell data stored in the structure belonging to the `SF_CGdResourceSpell` type.
+1. Optionally: Spell data stored in the structure belonging to the `SF_CGdResourceSpell` type.
 
 **Function Signature:**
 
@@ -306,7 +306,7 @@ uint16_t getSpellID(SF_CGdSpell *_this, uint16_t spell_index);
 **Example Usage:**
 
 ```cpp
-spellAPI.getSpellID(_this->CGdSpell, spell_index);
+spellAPI->getSpellID(_this->CGdSpell, spell_index);
 ```
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
@@ -317,6 +317,15 @@ spellAPI.getSpellID(_this->CGdSpell, spell_index);
 
 **Description:**
 
+This function is used to get spell type of a given spell. The function accepts following arguments:
+
+1. Pointer to spell global object.
+2. Spell index.
+
+This function returns:
+
+1. Spell type ID.
+
 **Function Signature:**
 
 ```cpp
@@ -324,6 +333,10 @@ uint16_t getSpellLine(SF_CGdSpell *_this, uint16_t spell_id);
 ```
 
 **Example Usage:**
+
+```cpp
+uint16_t spell_line_id = spellAPI->getSpellLine(figureToolbox->CGdSpell, spell_index);
+```
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
@@ -333,6 +346,10 @@ uint16_t getSpellLine(SF_CGdSpell *_this, uint16_t spell_id);
 
 **Description:**
 
+This function can be used to obtain a [tag](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF:-Spell-Functions-(Under-construction)#spelltag) of a given spell. The spell tag determines spell additional behavior, such as spell belonging to summon category or being able to get triggered when it's source is attacked. This function accepts following arguments:
+
+1. Spell index.
+
 **Function Signature:**
 
 ```cpp
@@ -340,6 +357,10 @@ int getSpellTag(uint16_t spell_index);
 ```
 
 **Example Usage:**
+
+```cpp
+uint32_t spell_tag = getSpellTag(spell_index);
+```
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
@@ -365,6 +386,16 @@ SF_Rectangle *getTargetsRectangle(SF_CGdSpell *_this, SF_Rectangle *output, uint
 
 **Description:**
 
+This function is used to obtain a value of a specific XData key of a given spell. This function accepts following arguments:
+
+1. Pointer to spell global object.
+2. Spell index.
+3. Numerical XData key ID or its predefined enumerator.
+
+This function returns:
+
+1. The value of a specified XData key of a given spell.
+
 **Function Signature:**
 
 ```cpp
@@ -372,6 +403,10 @@ uint32_t getXData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key);
 ```
 
 **Example Usage:**
+
+```cpp
+uint32_t current_tick = spellAPI->getXData(_this, spell_index, SPELL_TICK_COUNT_AUX);
+```
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
 
@@ -542,7 +577,7 @@ The variables of this type are used to store the spell data (spell parameters) l
 |uint16_t|effect_range|The range of the spell's subeffect.|
 
 ### SF_SpellEffectInfo
-This type is used to group spell effect ID and spell job ID in a single variable. This presentation of data is required by some functions, e. g. `getChanceToResistSpell`. This structure possesses two parameters:
+This type is used to group spell parameters (spell effect ID) and spell logic (spell job ID) in a single variable. This presentation of data is required by some functions, e. g. `getChanceToResistSpell`. This structure possesses two parameters:
 
 |Type|Member|Description|
 |-------------|-------------|-------------|
@@ -626,9 +661,22 @@ The Deal Damage Spell handler is triggered in one of three possible phases: PRE,
     POST
 ```
 
-This enum can also take the value of `COUNT`, but this phase is merely technical prop which is used to countdown the current phase of damage calculations.
+This enum might also take the value of `COUNT`, but this phase is merely technical prop used to track the current phase of damage calculations.
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+
+### SpellTag
+
+```
+	NONE = 0,
+	SUMMON_SPELL,
+	DOMINATION_SPELL,
+	CHAIN_SPELL,
+	WHITE_AURA_SPELL, // In Future versions, we may be able to refactor AURA tags to be more dynamic
+	BLACK_AURA_SPELL,
+	TARGET_ONHIT_SPELL,
+	SPELL_TAG_COUNT
+```
 
 # Glossary
 
