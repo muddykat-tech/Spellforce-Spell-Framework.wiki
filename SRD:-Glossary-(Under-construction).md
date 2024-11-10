@@ -24,4 +24,10 @@ The current internal tick can be obtained with accessing OpaqueClass of global o
 _this->OpaqueClass->current_step
 ```
 
+Entity type
+
+Source Index
+
+Target Index
+
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Glossary-(Under-Construction))
