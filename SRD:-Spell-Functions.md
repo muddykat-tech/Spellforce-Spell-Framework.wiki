@@ -40,7 +40,7 @@ uint16_t addSpell(SF_CGdSpell *_this, uint16_t spell_id, uint16_t param2, SF_CGd
 spellAPI->addSpell(_this->CGdSpell, spell_id, _this->OpaqueClass->current_step, &source, &target, 0);
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -58,7 +58,7 @@ uint8_t ticks_passed = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT
 // after this function is called, 
 // both SPELL_TICK_COUNT_AUX and ticks_passed will become 1
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -83,7 +83,7 @@ void addVisualEffect(SF_CGdSpell *_this, uint16_t spell_id, CGdEffectType effect
 ```cpp
 spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0, &aux_data);
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -114,7 +114,7 @@ if (spellAPI->checkCanApply(_this, spell_index) == true)
 }
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -134,7 +134,7 @@ void figureAggro(SF_CGdSpell *_this, uint16_t spell_id, uint16_t target_index);
 ```cpp
 spellAPI->figureAggro(_this, spell_index, target_index);
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -159,7 +159,7 @@ void figClrChkSplBfrChkBattle(SF_CGdSpell *_this, uint16_t spell_id, uint16_t un
 spellAPI->figClrChkSplBfrChkBattle(_this, spell_index, 0);
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -183,7 +183,7 @@ void figTryClrCHkSPlBfrJob2(SF_CGdSpell *_this, uint16_t spell_id);
 spellAPI->figTryClrCHkSPlBfrJob2(_this, spell_index);
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -208,7 +208,7 @@ void figTryUnfreeze(SF_CGdSpell *_this, uint16_t spell_id, uint16_t unk1);
 spellAPI->figTryUnfreeze(_this->CGdSpell, spell_index, 0);
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -234,7 +234,7 @@ uint32_t getChanceToResistSpell(void *autoclass34, uint16_t source, uint16_t tar
 ```cpp
 spell_resistance = spellAPI->getChanceToResistSpell(_this->CGdSpell->unkn2, source_index, target_index, effect_info);
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -254,7 +254,7 @@ uint16_t getRandom(void *autoclass14, uint16_t max_value);
 ```cpp
 uint16_t random_roll = spellAPI->getRandom(_this->OpaqueClass, 100);
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -284,7 +284,7 @@ SF_CGdResourceSpell *getResourceSpellData(void *, SF_CGdResourceSpell *spellData
 spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -309,7 +309,7 @@ uint16_t getSpellID(SF_CGdSpell *_this, uint16_t spell_index);
 spellAPI->getSpellID(_this->CGdSpell, spell_index);
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -338,7 +338,7 @@ uint16_t getSpellLine(SF_CGdSpell *_this, uint16_t spell_id);
 uint16_t spell_line_id = spellAPI->getSpellLine(figureToolbox->CGdSpell, spell_index);
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -362,7 +362,7 @@ int getSpellTag(uint16_t spell_index);
 uint32_t spell_tag = getSpellTag(spell_index);
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -394,7 +394,7 @@ SF_Rectangle *getTargetsRectangle(SF_CGdSpell *_this, SF_Rectangle *output, uint
 spellAPI->getTargetsRectangle(_this, &hit_area, spell_index, spell_data.params[0], &cast_center);
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -424,7 +424,7 @@ uint32_t getXData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key);
 uint32_t current_tick = spellAPI->getXData(_this, spell_index, SPELL_TICK_COUNT_AUX);
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -443,7 +443,7 @@ void initializeSpellData(SF_CGdSpell *_this, uint16_t spell_id, SpellDataKey key
 ```cpp
 spellAPI->initializeSpellData(_this, spell_index, SPELL_TICK_COUNT_AUX);
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -461,7 +461,7 @@ void onSpellRemove(SF_CGdSpell *_this, uint16_t spell_id);
 
 **Example Usage:**
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -486,7 +486,7 @@ void removeDLLNode(SF_CGdSpell *_this, uint16_t param_1);
 spellAPI->removeDLLNode(_this, spell_index);
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -507,7 +507,7 @@ void setEffectDone(SF_CGdSpell *_this, uint16_t spell_id, uint16_t param_2);
 ```cpp
 spellAPI->setEffectDone(_this, spell_index, 0);
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -528,7 +528,7 @@ void setXData(SF_CGdSpell *_this, uint16_t spell_id, uint8_t xdatakey, uint32_t 
 ```cpp
 spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ---
 
@@ -554,7 +554,7 @@ void spellClearFigureFlag(SF_CGdSpell *_this, uint16_t spell_id, SpellFlagKey ke
 spellAPI->spellClearFigureFlag(_this, spell_index, UNFREEZE);
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 # Types
 
@@ -641,7 +641,7 @@ This type is used to group spell parameters (spell effect ID) and spell logic (s
 /// 241 enums in total
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ### SpellFlagKey
 
@@ -652,7 +652,7 @@ SpellFlagKey accepts the following flags:
     CHECK_SPELLS_BEFORE_JOB2 = 0x02,
     UNFREEZE = 0x1
 ```
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ### SpellDataKey
 
@@ -682,7 +682,7 @@ The every spell instance possesses own XData Keys which are used to control the 
     SPELL_CONSERVATION_SHIELD = 0x0B
 ```
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ### SpellDamagePhase
 
@@ -700,7 +700,7 @@ The Deal Damage Spell handler is triggered in one of three possible phases: PRE,
 
 This enum might also take the value of `COUNT`, but this phase is merely technical prop used to track the current phase of damage calculations.
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#functions)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
 
 ### SpellTag
 
@@ -731,4 +731,4 @@ Spell Info
 
 To Do Count
 
-[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SFSF%3A-Spell-Functions-%28Under-construction%29/#addspell)
+[To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#functions)
