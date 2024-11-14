@@ -1,4 +1,4 @@
-This page provides an overview of Spellforce Framework functions which are used to manipulate with figures (units) in conventional way. This function group allows to apply to a figure the functions which are utilized for the game logic simulation by the game engine.
+This page provides an overview of Spellforce Framework functions which are used to manipulate figures (units) in a conventional way, meaningly, adhering to the same logic which the gameplay follows.
 
 These functions are taken from the `sf_toolbox_functions.h` header file. Please, note that you don't need to include that header in your project. It is automatically included as part of the `sfsf.h` general interface.
 
