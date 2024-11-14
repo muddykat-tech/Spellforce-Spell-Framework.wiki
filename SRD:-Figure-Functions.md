@@ -10,5 +10,5 @@ Below listed all functions you can find in `sf_figure_functions.h`. The figure f
 
 1. Initalize a pointer to the figure functions within the global scope of your project. This is done as follows: ```FigureFunctions *figureAPI;```
 
-2. Assign this pointer the address of Effect Functions within the main structure of the Spellforce Framework. Usually this is done as part of `InitModule` function after the framework was initialized. 
+2. Assign this pointer the address of the figure functions within the main structure of the Spellforce Framework. Usually this is done as part of `InitModule` function after the framework was initialized. 
 This is done in the following way: ```figureAPI = sfsf->figureAPI;```
