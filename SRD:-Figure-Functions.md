@@ -1,4 +1,4 @@
-This page provides an overview of Spellforce Framework functions and types which are used to manipulate statistics and the behavior of the game figures (units). 
+This page provides an overview of Spellforce Framework functions and types which can be used to manipulate behavior and statistics of the game figures (aka units). 
 
 These functions are taken from the `sf_figure_functions.h` header file. Please, note that you don't need to include that header in your project. It is automatically included as part of the `sfsf.h` general interface.
 
