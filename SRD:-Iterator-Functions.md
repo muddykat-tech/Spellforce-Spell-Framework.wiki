@@ -6,9 +6,9 @@ This page is up-to date for version of the Spellforce Framework **1.02-beta.**
 
 ---
 
-Below listed all functions you can find in `sf_effect_functions.h`. The effect functions can be accessed using `iteratorAPI->` prefix, provided this group was previously initialized. In order to initialize the effect functions you should,
+Below listed all functions you can find in `sf_effect_functions.h`. The iterator functions can be accessed using `iteratorAPI->` prefix, provided this group was previously initialized. In order to initialize the iterator functions you should,
 
-1. Allocate a pointer to effect functions within the global scope of your project. This is done as follows: ```IteratorFunctions *iteratorAPI;```
+1. Allocate a pointer to the iterator functions within the global scope of your project. This is done as follows: ```IteratorFunctions *iteratorAPI;```
 
-2. Assign this pointer the address of Effect Functions within the main structure of the Spellforce Framework. Usually this is done as part of `InitModule` function after the framework was initialized. 
+2. Assign this pointer the address of the iterator functions within the main structure of the Spellforce Framework. Usually this is done as part of `InitModule` function after the framework was initialized. 
 This is done in the following way: ```iteratorAPI = sfsf->iteratorAPI;```
