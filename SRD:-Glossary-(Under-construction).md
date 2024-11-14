@@ -30,4 +30,10 @@ Source Index
 
 Target Index
 
+Spell Handler
+
+Effect Index
+
+Figure
+
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Glossary-(Under-Construction))
