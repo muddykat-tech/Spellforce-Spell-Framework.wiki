@@ -20,7 +20,7 @@ This is done in the following way: ```registrationAPI = sfsf->registrationAPI;``
 **Parameters:**
 
 `Spell`: Pointer to the `SFSpell` structure representing the spell.  
-`Spell Tag`: The tag alternating a spell's behavior via assigning the spell to a broader group of spells which share the same core logic. The list of possible tags can be seen [here.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Registration-Functions#spelltag)
+`Spell Tag`: The tag alternating a spell's behavior via assigning the spell to a broader group of spells which share the same core logic. The full list of  usable tags can be seen [here.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Registration-Functions#spelltag)
 
 **Function Signature:**
 
@@ -41,7 +41,7 @@ registrationAPI->applySpellTag(arrows_reflection_spell, TARGET_ONHIT_SPELL);
 **Parameters:**
 
 `Spell`: Pointer to the `SFSpell` structure representing the spell.  
-`Handler`: Pointer to the Deal Damage handler function. 
+`Handler`: Pointer to the Deal Damage handler function.  
 `Phase`: The damage phase of a spell when the Deal Damage handler must be triggered.
 
 **Function Signature:**
@@ -62,7 +62,7 @@ registrationAPI->linkDealDamageHandler(interference_spell, &interference_deal_da
 **Parameters:**
 
 `Spell`: Pointer to the `SFSpell` structure representing the spell.  
-`Spell job index`: The index used to link the spell with its spell logic.
+`Spell job index`: The index used to link the spell with its spell logic.  
 `Handler`: Pointer to the Spell Effect handler function.
 
 **Function Signature:**
@@ -105,7 +105,7 @@ registrationAPI->linkEndHandler(ignite_spell, &ignite_spellend_handler);
 **Parameters:**
 
 `Spell`: Pointer to the `SFSpell` structure representing the spell.  
-`Handler`: Pointer to the On Hit handler function. 
+`Handler`: Pointer to the On Hit handler function.  
 `Phase`: The hit phase when the On Hit handler must be triggered.
 
 **Function Signature:**
