@@ -14,13 +14,16 @@ Below listed all functions you can find in `sf_registration_functions.h`. The re
 This is done in the following way: ```registrationAPI = sfsf->registrationAPI;```
 
 # Functions
+## Registration Functions
 
 ### applySpellTag
+
+This function is used to add a special tag to a spell in order to alternate it behavior. By default, only spells having Aura, Summon, Domination, Chain or On-Hit logic require using a tag. The spells with other logic require no tags.  The full list of possible tags can be seen [here.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Registration-Functions#spelltag)
 
 **Parameters:**
 
 `Spell`: Pointer to the `SFSpell` structure representing the spell.  
-`Spell Tag`: The tag alternating a spell's behavior via assigning the spell to a broader group of spells which share the same core logic. The full list of  usable tags can be seen [here.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Registration-Functions#spelltag)
+`Spell Tag`: The tag alternating a spell's behavior via assigning the spell to a broader group of spells which share the same core logic. 
 
 **Function Signature:**
 
@@ -37,6 +40,8 @@ registrationAPI->applySpellTag(arrows_reflection_spell, TARGET_ONHIT_SPELL);
 ---
 
 ### linkDealDamageHandler
+
+This functions is used to link a spell to its Deal Damage handler. This handler will be triggered whenever the target affected by this spell's effect will take damage. The `Phase` parameter will determine the exact moment when this handler is triggered: before or after damage is applied.
 
 **Parameters:**
 
@@ -59,6 +64,8 @@ registrationAPI->linkDealDamageHandler(interference_spell, &interference_deal_da
 
 ### linkEffectHandler
 
+This function is used to link a spell to the handler which implements its game logic. 
+
 **Parameters:**
 
 `Spell`: Pointer to the `SFSpell` structure representing the spell.  
@@ -80,6 +87,8 @@ registrationAPI->linkEffectHandler(shield_wall_spell, SHIELD_WALL_JOB, &shield_w
 ---
 
 ### linkEndHandler
+
+This function is used to link a spell to its Spell End handler. This handler is automatically called by engine when the spell has to be stopped, but wasn't terminated as part of its game logic.
 
 **Parameters:**
 
@@ -206,6 +215,8 @@ SFSpell *registerSpell(uint16_t spell_id);
 SFSpell *ignite_spell = registrationAPI->registerSpell(242);
 SFSpell *shield_wall_spell = registrationAPI->registerSpell(SHIELD_WALL_LINE);
 ```
+
+## Handlers declarations
 
 # Enums
 
