@@ -38,6 +38,10 @@ Effect Index
 
 Handler
 
+Phase: Deal Damage handler
+
+Phase: On Hit handler
+
 Figure
 
 Building
