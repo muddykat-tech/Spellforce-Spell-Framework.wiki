@@ -19,8 +19,8 @@ This is done in the following way: ```registrationAPI = sfsf->registrationAPI;``
 
 **Parameters:**
 
-`spell`: Pointer to the `SFSpell` structure representing the spell.  
-`tag`: The spell tag to be applied.
+`Spell`: Pointer to the `SFSpell` structure representing the spell.  
+`Spell Tag`: The tag alternating a spell's behavior via assigning the spell to a broader group of spells which share the same core logic. The list of possible tags can be seen [here.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Registration-Functions#spelltag)
 
 **Function Signature:**
 
@@ -31,7 +31,7 @@ void applySpellTag(SFSpell *spell, SpellTag tag);
 **Example Usage:**
 
 ```cpp
-
+registrationAPI->applySpellTag(arrows_reflection_spell, TARGET_ONHIT_SPELL);
 ```
 
 ---
@@ -40,9 +40,9 @@ void applySpellTag(SFSpell *spell, SpellTag tag);
 
 **Parameters:**
 
-`spell`: Pointer to the `SFSpell` structure representing the spell.  
-`handler`: Function pointer type for the damage handler.  
-`phase`: The damage phase of the spell.
+`Spell`: Pointer to the `SFSpell` structure representing the spell.  
+`Handler`: Pointer to the Deal Damage handler function. 
+`Phase`: The damage phase of a spell when the Deal Damage handler must be triggered.
 
 **Function Signature:**
 
@@ -53,7 +53,7 @@ void linkDealDamageHandler(SFSpell *spell, damage_handler_ptr handler, SpellDama
 **Example Usage:**
 
 ```cpp
-
+registrationAPI->linkDealDamageHandler(interference_spell, &interference_deal_damage_handler, SpellDamagePhase::PRE);
 ```
 ---
 
@@ -61,9 +61,9 @@ void linkDealDamageHandler(SFSpell *spell, damage_handler_ptr handler, SpellDama
 
 **Parameters:**
 
-`spell`: Pointer to the `SFSpell` structure representing the spell.  
-`spell_effect_id`: Identifier for the spell's effect.  
-`handler`: Function pointer type for the effect handler.
+`Spell`: Pointer to the `SFSpell` structure representing the spell.  
+`Spell job index`: The index used to link the spell with its spell logic.
+`Handler`: Pointer to the Spell Effect handler function.
 
 **Function Signature:**
 
@@ -74,7 +74,7 @@ void linkEffectHandler(SFSpell *spell, uint16_t spell_effect_id, handler_ptr eff
 **Example Usage:**
 
 ```cpp
-
+registrationAPI->linkEffectHandler(shield_wall_spell, SHIELD_WALL_JOB, &shield_wall_effect_handler);
 ```
 
 ---
@@ -83,8 +83,8 @@ void linkEffectHandler(SFSpell *spell, uint16_t spell_effect_id, handler_ptr eff
 
 **Parameters:**
 
-`spell`: Pointer to the `SFSpell` structure representing the spell.  
-`handler`: Function pointer type for the end handler.
+`Spell`: Pointer to the `SFSpell` structure representing the spell.  
+`Handler`: Pointer to the Spell End handler function.
 
 **Function Signature:**
 
@@ -95,7 +95,7 @@ void linkEndHandler(SFSpell *spell, handler_ptr endHandler);
 **Example Usage:**
 
 ```cpp
-
+registrationAPI->linkEndHandler(ignite_spell, &ignite_spellend_handler);
 ```
 
 ---
@@ -104,9 +104,9 @@ void linkEndHandler(SFSpell *spell, handler_ptr endHandler);
 
 **Parameters:**
 
-`spell`: Pointer to the `SFSpell` structure representing the spell.  
-`onhitHandler`: Function pointer type for the on-hit handler.  
-`phase`: The hit phase of the spell.
+`Spell`: Pointer to the `SFSpell` structure representing the spell.  
+`Handler`: Pointer to the On Hit handler function. 
+`Phase`: The hit phase when the On Hit handler must be triggered.
 
 **Function Signature:**
 
@@ -117,7 +117,7 @@ void linkOnHitHandler(SFSpell *spell, onhit_handler_ptr onhitHandler, OnHitPhase
 **Example Usage:**
 
 ```cpp
-
+registrationAPI->linkOnHitHandler(iceblade_spell, &iceblade_onhit_handler, PHASE_4);
 ```
 
 ---
@@ -126,8 +126,8 @@ void linkOnHitHandler(SFSpell *spell, onhit_handler_ptr onhitHandler, OnHitPhase
 
 **Parameters:**
 
-`spell`: Pointer to the `SFSpell` structure representing the spell.  
-`handler`: Function pointer type for the refresh handler.
+`Spell`: Pointer to the `SFSpell` structure representing the spell.  
+`Handler`: Pointer to the Spell Refresh handler function.
 
 **Function Signature:**
 
@@ -138,7 +138,7 @@ void linkRefreshHandler(SFSpell *spell, refresh_handler_ptr handler);
 **Example Usage:**
 
 ```cpp
-
+registrationAPI->linkRefreshHandler(shield_wall_group_spell, &shield_wall_group_refresh_handler);
 ```
 
 ---
@@ -147,8 +147,8 @@ void linkRefreshHandler(SFSpell *spell, refresh_handler_ptr handler);
 
 **Parameters:**
 
-`spell`: Pointer to the `SFSpell` structure representing the spell.  
-`handler`: Function pointer type for the sub-effect handler.
+`Spell`: Pointer to the `SFSpell` structure representing the spell.  
+`Handler`: Pointer to the Spell Sub-effect handler function.
 
 **Function Signature:**
 
@@ -159,7 +159,7 @@ void linkSubEffectHandler(SFSpell *spell, sub_effect_handler_ptr handler);
 **Example Usage:**
 
 ```cpp
-
+registrationAPI->linkSubEffectHandler(static_spell, &static_sub_effect_handler);
 ```
 
 ---
@@ -168,8 +168,8 @@ void linkSubEffectHandler(SFSpell *spell, sub_effect_handler_ptr handler);
 
 **Parameters:**
 
-`spell`: Pointer to the `SFSpell` structure representing the spell.  
-`handler`: Function pointer type for the spell handler.
+`Spell`: Pointer to the `SFSpell` structure representing the spell.  
+`Handler`: Pointer to the Spell Type handler function.
 
 **Function Signature:**
 
@@ -180,11 +180,10 @@ void linkTypeHandler(SFSpell *spell, handler_ptr typeHandler);
 **Example Usage:**
 
 ```cpp
-
+registrationAPI->linkTypeHandler(ignite_spell, &ignite_spelltype_handler);
 ```
 
 ---
-
 
 ### registerSpell
 
@@ -192,8 +191,8 @@ void linkTypeHandler(SFSpell *spell, handler_ptr typeHandler);
 
 **Parameters:**
 
-`spell`: Pointer to the `SFSpell` structure representing the spell.  
-`spell_id`: Unique identifier for the spell.
+`Spell`: Pointer to the `SFSpell` structure representing the spell.  
+`Spell type ID`: The index used to determine type of the spell (e. g. Firebust, Pain, Healing).
 
 **Function Signature:**
 
@@ -204,9 +203,21 @@ SFSpell *registerSpell(uint16_t spell_id);
 **Example Usage:**
 
 ```cpp
-
+SFSpell *ignite_spell = registrationAPI->registerSpell(242);
+SFSpell *shield_wall_spell = registrationAPI->registerSpell(SHIELD_WALL_LINE);
 ```
 
 # Enums
 
 ### SpellTag
+
+```
+	NONE = 0,
+	SUMMON_SPELL,
+	DOMINATION_SPELL,
+	CHAIN_SPELL,
+	WHITE_AURA_SPELL, // In Future versions, we may be able to refactor AURA tags to be more dynamic
+	BLACK_AURA_SPELL,
+	TARGET_ONHIT_SPELL,
+	SPELL_TAG_COUNT
+```
