@@ -18,7 +18,7 @@ This is done in the following way: ```registrationAPI = sfsf->registrationAPI;``
 
 ### applySpellTag
 
-This function is used to add a special tag to a spell in order to alternate it behavior. By default, only spells having Aura, Summon, Domination, Chain or On-Hit logic require using a tag. The spells with other logic require no tags.  The full list of possible tags can be seen [here.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Registration-Functions#spelltag)
+This function adds a special tag to a spell to modify its behavior. Tags are typically required only for spells with Aura, Summon, Domination, Chain, or On-Hit logic; spells with other types of logic do not need tags. The full list of possible tags can be seen [here.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Registration-Functions#spelltag)
 
 **Parameters:**
 
