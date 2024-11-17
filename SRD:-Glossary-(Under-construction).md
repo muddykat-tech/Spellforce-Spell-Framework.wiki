@@ -14,9 +14,11 @@ Spell Job
 
 Spell Info
 
-To Do Count
+Spell To Do Count
 
 Spell Tick
+
+Spell Tag
 
 Internal game tick
 
