@@ -212,7 +212,9 @@ SFSpell *registerSpell(uint16_t spell_id);
 **Example Usage:**
 
 ```cpp
+// using fixed number
 SFSpell *ignite_spell = registrationAPI->registerSpell(242);
+// using predefined macro
 SFSpell *shield_wall_spell = registrationAPI->registerSpell(SHIELD_WALL_LINE);
 ```
 
