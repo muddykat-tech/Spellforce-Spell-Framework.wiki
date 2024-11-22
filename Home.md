@@ -7,7 +7,7 @@ Sorry for the inconvenience
 2. [sf_data_utilities.h](#sf_data_utilitiesh)
 3. [makefile](#makefile)
 
-The pages provided below are semi-finished. They can already be used to check function signatures, but those sections are not yet finalized.
+The pages provided below are semi-finished. They can already be used to check function signatures though.
 
 4. [Effect Functions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Effect-Functions)
 5. [Registration Fucntions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Registration-Functions)
