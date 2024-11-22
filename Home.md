@@ -7,13 +7,15 @@ Sorry for the inconvenience
 2. [sf_data_utilities.h](#sf_data_utilitiesh)
 3. [makefile](#makefile)
 
-The pages provided below are semi-finished. They can already be used to check function signatures though.
+The sections provided below are semi-finished. They can already be used to check function signatures though.
 
 4. [Effect Functions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Effect-Functions)
 5. [Registration Fucntions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Registration-Functions)
 6. [Spell Functions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions)
 
 ## How to:
+
+These are highly-detailed guides explaining how to install and use the Spellforce Framework in order to create spells featuring non-standard game logic.
 
 [Chapter 0: Build environment](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-0:-Build-environment)
 
