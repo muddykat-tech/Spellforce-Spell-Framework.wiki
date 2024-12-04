@@ -15,18 +15,17 @@ This is done in the following way: ```iteratorAPI = sfsf->iteratorAPI;```
 
 # Functions
 
-Certainly! Here are the function descriptions rearranged in alphabetical order:
-
-```cpp
 ### buildingIteratorInit
 
-**Parameters:**
 
+**Parameters:**
+```cpp
 `iterator`: The pointer to the building iterator that will be initialized.  
 `x_start`: The starting x-coordinate for the building iterator.  
 `y_start`: The starting y-coordinate for the building iterator.  
 `x_end`: The ending x-coordinate for the building iterator.  
 `y_end`: The ending y-coordinate for the building iterator.  
+```
 
 **Function Signature:**
 
