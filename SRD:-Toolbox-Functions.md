@@ -19,9 +19,9 @@ This is done in the following way: ```toolboxAPI = sfsf->toolboxAPI;```
 
 **Parameters:**
 
-`CGdFigureToolbox`: The figure toolbox global object that provides access to the figure being modified.  
-`figure_index`: The index of the figure to which the spell is being added.  
-`spell_index`: The index of the spell being added to the figure.
+`toolbox global object`: The figure toolbox global object used to add a spell to a specific figure.  
+`figure_index`: The index of the figure to which the spell is added.  
+`spell_index`: The index of the spell being added.  
 
 **Function Signature:**
 
@@ -37,20 +37,24 @@ void addSpellToFigure(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t figure_ind
 
 ---
 
-### buildingDealDamage
+### addUnit
 
 **Parameters:**
 
-`CGdBuildingToolBox`: The building toolbox global object providing access to building data.  
-`building_id`: The ID of the building that is taking damage.  
-`damage`: The amount of damage to be dealt.  
-`figure_id`: The ID of the figure causing the damage.  
-`is_spell_damage`: A flag indicating whether the damage is from a spell.
+`toolbox global object`: The figure toolbox global object that provides access to entities within the game.  
+`posX`: The X position for the unit's spawn location.  
+`posY`: The Y position for the unit's spawn location.  
+`owner`: The identifier of the unit's owner.  
+`figure_type`: The type of figure being added.  
+`spawn_effect`: The effect that occurs upon spawning.  
+`npc_id`: The ID of the non-player character.  
+`faction`: The faction to which the unit belongs.  
+`disable_ai`: A flag indicating whether AI should be disabled for this unit.  
 
 **Function Signature:**
 
 ```cpp
-void buildingDealDamage(void *CGdBuildingToolBox, uint16_t figure_id, uint16_t building_id, uint16_t damage, uint32_t is_spell_damage);
+uint16_t addUnit(SF_CGdFigureToolbox *_this, uint16_t posX, uint16_t posY, uint16_t owner, uint16_t figure_type, uint16_t spawn_effect, int npc_id, int faction, int disable_ai);
 ```
 
 **Example Usage:**
@@ -65,13 +69,13 @@ void buildingDealDamage(void *CGdBuildingToolBox, uint16_t figure_id, uint16_t b
 
 **Parameters:**
 
-`CGdFigureToolbox`: The figure toolbox global object that contains the figures involved in the damage calculation.  
+`toolbox global object`: The figure toolbox global object that provides access to the figures involved in dealing damage.  
+`source_index`: The index of the figure that is dealing damage.  
+`target_index`: The index of the figure that is receiving damage.  
 `damage`: The amount of damage to be dealt.  
 `is_spell_damage`: A flag indicating whether the damage is from a spell.  
-`param5`: Additional parameter for further processing.  
-`param6`: Additional parameter for further processing.  
-`source_index`: The index of the figure causing the damage.  
-`target_index`: The index of the figure receiving the damage.
+`param5`: Additional parameter (purpose should be specified).  
+`param6`: Additional parameter (purpose should be specified).  
 
 **Function Signature:**
 
@@ -91,9 +95,9 @@ void dealDamage(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t source_index, ui
 
 **Parameters:**
 
-`CGdFigureToolbox`: The figure toolbox global object which provides access to the figures being checked.  
+`toolbox global object`: The figure toolbox global object that provides access to the figures being checked.  
 `source_index`: The index of the source figure.  
-`target_index`: The index of the target figure.
+`target_index`: The index of the target figure.  
 
 **Function Signature:**
 
@@ -113,9 +117,9 @@ uint16_t figuresCheckFriendly(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t so
 
 **Parameters:**
 
-`CGdFigureToolbox`: The figure toolbox global object that provides access to the figures being checked.  
+`toolbox global object`: The figure toolbox global object that allows access to the figures being checked.  
 `source_index`: The index of the source figure.  
-`target_index`: The index of the target figure.
+`target_index`: The index of the target figure.  
 
 **Function Signature:**
 
@@ -135,9 +139,9 @@ uint16_t figuresCheckHostile(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t sou
 
 **Parameters:**
 
-`CGdFigureToolbox`: The figure toolbox global object which provides access to the figures being checked.  
+`toolbox global object`: The figure toolbox global object that provides access to the figures being checked.  
 `source_index`: The index of the source figure.  
-`target_index`: The index of the target figure.
+`target_index`: The index of the target figure.  
 
 **Function Signature:**
 
@@ -157,10 +161,11 @@ uint16_t figuresCheckNeutral(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t sou
 
 **Parameters:**
 
-`_this`: The global world toolbox object which provides access to the world data.  
-`param_1`: A pointer to the coordinate structure used for processing positions.  
-`param_2`: A pointer to the coordinate structure that will store the closest free position found.  
-`sector`: The sector within which to search for a free position.
+`toolbox global object`: The world toolbox global object that provides access to the game world and its coordinates.  
+`param_1`: A pointer to the starting coordinate from which to find the closest free position.  
+`param_2`: A pointer to the destination coordinate.  
+`sector`: The sector of the game world being considered for position finding.  
+`return_value`: A pointer where the closest free position will be stored.  
 
 **Function Signature:**
 
@@ -180,10 +185,10 @@ bool findClosestFreePosition(SF_CGdWorldToolBox* _this, SF_Coord *param_1, SF_Co
 
 **Parameters:**
 
-`CGdWorldToolBox`: The world toolbox global object which provides access to world data.  
-`param1`: The first parameter used for retrieving the figure.  
-`param2`: The second parameter used for retrieving the figure.  
-`param3`: Additional parameter that may influence the retrieval process.
+`toolbox global object`: The world toolbox global object that provides access to the game world.  
+`param1`: First query parameter (specific usage should be clarified).  
+`param2`: Second query parameter (specific usage should be clarified).  
+`param3`: Third query parameter (specific usage should be clarified).  
 
 **Function Signature:**
 
@@ -203,8 +208,8 @@ uint16_t getFigureFromWorld(void *CGdWorldToolBox, uint16_t param1, uint16_t par
 
 **Parameters:**
 
-`CGdDoubleLinkedList`: A pointer to the double linked list from which to retrieve the next node.  
-`current_node`: The current node from which the next node is to be retrieved.
+`linked list`: A pointer to the double linked list from which the next node is retrieved.  
+`current_node`: The current node from which the next node is being queried.  
 
 **Function Signature:**
 
@@ -224,8 +229,8 @@ uint16_t getNextNode(uint32_t *CGdDoubleLinkedList, uint16_t current_node);
 
 **Parameters:**
 
-`CGdDoubleLinkedList`: A pointer to the double linked list containing spell data.  
-`spell_job_start_node`: The starting node of the spell job from which to retrieve the spell index.
+`linked list`: A pointer to the double linked list containing spell indices.  
+`spell_job_start_node`: The starting node for the spell job in the linked list.  
 
 **Function Signature:**
 
@@ -245,10 +250,10 @@ uint16_t getSpellIndexFromDLL(uint32_t *CGdDoubleLinkedList, uint16_t spell_job_
 
 **Parameters:**
 
-`CGdFigureToolbox`: The figure toolbox global object that provides access to the figures being checked for spells.  
-`last_known_index`: The last known index of the spell.  
-`spell_line`: The line number of the spell to retrieve.  
-`target_index`: The index of the target figure.
+`toolbox global object`: The figure toolbox global object that provides access to the spells associated with figures.  
+`target_index`: The index of the target figure.  
+`spell_line`: The spell line for which the index is being queried.  
+`last_known_index`: The last known spell index.  
 
 **Function Signature:**
 
@@ -268,9 +273,9 @@ uint16_t getSpellIndexOfType(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t tar
 
 **Parameters:**
 
-`CGdFigureToolbox`: The figure toolbox global object which provides access to the figure being checked.  
-`figure_index`: The index of the figure that is being examined for the spell.  
-`spell_line_id`: The ID of the spell line to check against.
+`toolbox global object`: The figure toolbox global object that allows access to the figure being queried.  
+`figure_index`: The index of the figure being checked for spells.  
+`spell_line_id`: The ID of the spell line being queried.  
 
 **Function Signature:**
 
@@ -286,13 +291,62 @@ uint32_t hasSpellOnIt(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t figure_ind
 
 ---
 
+### figureSetNewJob
+
+**Parameters:**
+
+`jobs`: A pointer to the figure jobs that manages job assignments for figures.  
+`figure_id`: The ID of the figure for which the job is being set.  
+`new_job`: The new job identifier to be assigned to the figure.  
+`param_3`: Additional parameter (purpose should be specified).  
+`param_4`: Additional parameter (purpose should be specified).  
+`param_5`: Additional parameter (purpose should be specified).  
+
+**Function Signature:**
+
+```cpp
+void figureSetNewJob(void *CGdFigureJobs, uint32_t figure_id, uint32_t new_job, uint32_t param_3, uint32_t param_4, uint32_t param_5);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### buildingDealDamage
+
+**Parameters:**
+
+`toolbox global object`: The building toolbox global object that provides access to the buildings involved in damage calculations.  
+`figure_id`: The ID of the figure that is dealing damage.  
+`building_id`: The ID of the structure that is receiving damage.  
+`damage`: The amount of damage to be dealt.  
+`is_spell_damage`: A flag indicating whether the damage is from a spell.  
+
+**Function Signature:**
+
+```cpp
+void buildingDealDamage(void *CGdBuildingToolBox, uint16_t figure_id, uint16_t building_id, uint16_t damage, uint32_t is_spell_damage);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
 ### removeSpellFromList
 
 **Parameters:**
 
-`CGdFigureToolbox`: The figure toolbox global object which provides access to the figures being modified.  
-`param_1`: The first parameter used for the removal process.  
-`param_2`: The second parameter used for the removal process.
+`toolbox global object`: The figure toolbox global object that provides access to the spell list associated with figures.  
+`param_1`: The first parameter related to the spell being removed (specific usage should be clarified).  
+`param_2`: The second parameter related to the spell being removed (specific usage should be clarified).  
 
 **Function Signature:**
 
@@ -312,65 +366,13 @@ uint32_t removeSpellFromList(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t par
 
 **Parameters:**
 
-`CGdFigureToolbox`: The figure toolbox global object that provides access to the figure being modified.  
-`figure_index`: The index of the figure whose level statistics are to be rescaled.
+`toolbox global object`: The figure toolbox global object used to access the figure whose level statistics are being rescaled.  
+`figure_index`: The index of the figure whose statistics are to be adjusted.  
 
 **Function Signature:**
 
 ```cpp
 void rescaleLevelStats(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t figure_index);
-```
-
-**Example Usage:**
-
-```cpp
-
-```
-
----
-
-### figureSetNewJob
-
-**Parameters:**
-
-`CGdFigureJobs`: A pointer to the figure jobs object that manages the job assignments of figures.  
-`figure_id`: The ID of the figure to set a new job for.  
-`new_job`: The ID of the new job to assign.  
-`param_3`: Additional parameter for further processing.  
-`param_4`: Additional parameter for further processing.  
-`param_5`: Additional parameter for further processing.
-
-**Function Signature:**
-
-```cpp
-void figureSetNewJob(void *CGdFigureJobs, uint32_t figure_id, uint32_t new_job, uint32_t param_3, uint32_t param_4, uint32_t param_5);
-```
-
-**Example Usage:**
-
-```cpp
-
-```
-
----
-
-### addUnit
-
-**Parameters:**
-
-`_this`: The figure toolbox global object which provides access to the figures being added.  
-`figure_type`: The type of the figure being added.  
-`owner`: The index of the owner of the figure.  
-`npc_id`: The ID of the NPC being added.  
-`posX`: The X position where the figure will be spawned.  
-`posY`: The Y position where the figure will be spawned.  
-`spawn_effect`: The effect to apply upon spawning.  
-`faction`: The faction of the figure being added.
-
-**Function Signature:**
-
-```cpp
-uint16_t addUnit(SF_CGdFigureToolbox *_this, uint16_t posX, uint16_t posY, uint16_t owner, uint16_t figure_type, uint16_t spawn_effect, int npc_id, int faction, int disable_ai);
 ```
 
 **Example Usage:**
