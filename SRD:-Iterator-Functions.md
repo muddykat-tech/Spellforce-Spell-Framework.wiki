@@ -16,6 +16,7 @@ This is done in the following way: ```iteratorAPI = sfsf->iteratorAPI;```
 # Functions
 
 ### buildingIteratorInit
+
 **Parameters:**
 `iterator`: The pointer to the building iterator that will be initialized.  
 `x_start`: The starting x-coordinate for the building iterator.  
