@@ -48,4 +48,10 @@ Building
 
 Object
 
+Iterator
+
+World
+
+Global Object
+
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Glossary-(Under-Construction))
