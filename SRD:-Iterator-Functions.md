@@ -24,11 +24,11 @@ This is done in the following way: ```iteratorAPI = sfsf->iteratorAPI;```
 This function is used to initialize the iterator which works with the buildings in a given area. 
 
 **Parameters:**   
-`iterator`: The pointer to the building iterator which must be initialized.  
-`x_start`: The minimum X coordinate determining the area of effect the given iterator will work with.
-`y_start`: The minimum Y coordinate determining the area of effect the given iterator will work with. 
-`x_end`: The maximum X coordinate determining the area of effect the given iterator will work with. 
-`y_end`: The maximum Y coordinate determining the area of effect the given iterator will work with.  
+`iterator`: The pointer to the building iterator which must be initialized.     
+`x_start`: The minimum X coordinate determining the area of effect the given iterator will work with.   
+`y_start`: The minimum Y coordinate determining the area of effect the given iterator will work with.   
+`x_end`: The maximum X coordinate determining the area of effect the given iterator will work with.   
+`y_end`: The maximum Y coordinate determining the area of effect the given iterator will work with.     
 
 
 **Function Signature:**
@@ -51,9 +51,9 @@ iteratorAPI->buildingIteratorInit(&iterator_memory, 0x0, 0x0, 0x3ff, 0x3ff);
 
 **Parameters:**
 
-`iterator`: The pointer to the building iterator which must be affected. 
+`iterator`: The pointer to the building iterator which must be affected.  
 `SF_CGdBuilding`: The pointer to the Building global object.  
-`AutoClass22`: The purpose of this argument is currently unknown. Pass it as 0 for safe use.
+`AutoClass22`: The purpose of this argument is currently unknown. Pass it as 0 for safe use.   
 `CGdWorld`: The pointer to the World global object. 
 
 **Function Signature:**
@@ -76,7 +76,7 @@ This function should be used to dispose of the figure iterator that is no longer
 
 **Parameters:**
 
-`iterator`: The figure iterator that is to be disposed.  
+`iterator`: The figure iterator to be disposed.  
 
 **Function Signature:**
 
@@ -100,11 +100,11 @@ This function is deprecated. Please, use [setupFigureIterator](#setupFigureItera
 
 **Parameters:**
 
-`iterator`: The pointer to the figure iterator that will be initialized.  
-`x_start`: The minimum X coordinate determining the area of effect the given iterator will work with.
-`y_start`: The minimum Y coordinate determining the area of effect the given iterator will work with. 
-`x_end`: The maximum X coordinate determining the area of effect the given iterator will work with. 
-`y_end`: The maximum Y coordinate determining the area of effect the given iterator will work with.  
+`iterator`: The pointer to the figure iterator that will be initialized.     
+`x_start`: The minimum X coordinate determining the area of effect the given iterator will work with.   
+`y_start`: The minimum Y coordinate determining the area of effect the given iterator will work with.   
+`x_end`: The maximum X coordinate determining the area of effect the given iterator will work with.   
+`y_end`: The maximum Y coordinate determining the area of effect the given iterator will work with.    
 
 **Function Signature:**
 
@@ -114,7 +114,7 @@ void figureIteratorInit(CGdFigureIterator *iterator, uint16_t x_start, uint16_t 
 
 **Example Usage:**
 
-*NB:* This function is deprecated. Please, use [setupFigureIterator](#setupFigureIterator) instead.
+**NB:** This function is deprecated. Please, use [setupFigureIterator](#setupFigureIterator) instead.
 
 ```cpp
 iteratorAPI->figureIteratorInit(&iterator_memory, 0x0, 0x0, 0x3ff, 0x3ff);
@@ -128,10 +128,10 @@ This function was used to link the iterator with other game objects which are ne
 
 **Parameters:**
 
-`iterator`: The pointer to the building iterator which must be affected. 
-`SF_CGdBuilding`: The pointer to the Building global object.
-`AutoClass22`: The purpose of this argument is currently unknown. Pass it as 0 for safe use.
-`CGdWorld`: The pointer to the World global object.  
+`iterator`: The pointer to the building iterator which must be affected.  
+`SF_CGdBuilding`: The pointer to the Building global object.   
+`AutoClass22`: The purpose of this argument is currently unknown. Pass it as 0 for safe use.   
+`CGdWorld`: The pointer to the World global object.    
 
 **Function Signature:**
 
@@ -193,9 +193,9 @@ target_index = iteratorAPI->getNextFigure(&figure_iterator);
 
 **Parameters:**
 
-`iterator`: The pointer to the iterator that is currently being initialized.
-`position`: The pointer to the `SF_Coord` structure representing the center coordinates of the iterator.  
-`radius`: The iterator radius measured in game units.
+`iterator`: The pointer to the iterator that is currently being initialized.   
+`position`: The pointer to the `SF_Coord` structure representing the center coordinates of the iterator.    
+`radius`: The iterator radius measured in game units.   
 
 **Function Signature:**
 
@@ -215,8 +215,8 @@ iteratorAPI->iteratorSetArea(&figure_iterator, &cast_center, earthquake_radius);
 
 **Parameters:**
 
-`Iterator`: The pointer to the iterator that must be initialized. 
-`Spell global object`: The pointer to the Spell global object. The pointer has to be passed to associate the iterator with the spell utilizing the given iterator's logic.
+`iterator`: The pointer to the iterator that must be initialized.    
+`spell`: The pointer to the Spell global object. The pointer has to be passed to associate the iterator with the spell utilizing the given iterator's logic.
 
 **Function Signature:**
 
@@ -227,14 +227,14 @@ void setupFigureIterator(CGdFigureIterator *iterator, SF_CGdSpell *spell);
 **Example Usage:**
 
 ```cpp
-iteratorAPI->setupFigureIterator(&iterator, &mySpell);
+iteratorAPI->setupFigureIterator(&figure_iterator, _this);
 ```
 
 # Types
 
 ### CGdFigureIterator
 
-This type is used to represent an iterator which works with the objects in the game world such as figures.
+This type represents an iterator which works with the objects in the game world such as figures.
 
 ```cpp
 typedef struct __attribute__((packed))
@@ -247,7 +247,7 @@ typedef struct __attribute__((packed))
 
 ### CGdBuildingIterator;
 
-This type is used to represent an iterator which works with the objects in the game world such as buildings.
+This type represents an iterator which works with the objects in the game world such as buildings.
 
 ```cpp
 typedef struct __attribute__((packed))
