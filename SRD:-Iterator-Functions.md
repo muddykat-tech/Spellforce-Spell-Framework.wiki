@@ -12,3 +12,232 @@ Below listed all functions you can find in `sf_effect_functions.h`. The iterator
 
 2. Assign this pointer the address of the iterator functions within the main structure of the Spellforce Framework. Usually this is done as part of `InitModule` function after the framework was initialized. 
 This is done in the following way: ```iteratorAPI = sfsf->iteratorAPI;```
+
+# Functions
+
+Certainly! Here are the function descriptions rearranged in alphabetical order:
+
+```cpp
+### buildingIteratorInit
+
+**Parameters:**
+
+`iterator`: The pointer to the building iterator that will be initialized.  
+`x_start`: The starting x-coordinate for the building iterator.  
+`y_start`: The starting y-coordinate for the building iterator.  
+`x_end`: The ending x-coordinate for the building iterator.  
+`y_end`: The ending y-coordinate for the building iterator.  
+
+**Function Signature:**
+
+```cpp
+void buildingIteratorInit(CGdBuildingIterator *iterator, uint16_t x_start, uint16_t y_start, uint16_t x_end, uint16_t y_end);
+```
+
+**Example Usage:**
+
+```cpp
+CGdBuildingIterator buildingIterator;
+buildingIteratorInit(&buildingIterator, 0, 0, 100, 100);
+```
+
+---
+
+### buildingIteratorSetPointers
+
+**Parameters:**
+
+`iterator`: The pointer to the building iterator for which pointers will be set.  
+`SF_CGdBuilding`: The pointer to the building that the iterator will point to.  
+`AutoClass22`: A pointer to an additional class object, specific to the context.  
+`CGdWorld`: A pointer to the CGdWorld structure used in processing.  
+
+**Function Signature:**
+
+```cpp
+void buildingIteratorSetPointers(CGdBuildingIterator *iterator, void *SF_CGdBuilding, void *AutoClass22, void *CGdWorld);
+```
+
+**Example Usage:**
+
+```cpp
+buildingIteratorSetPointers(&buildingIterator, &myBuilding, autoClassInstance, &myWorld);
+```
+
+---
+
+### disposeFigureIterator
+
+**Parameters:**
+
+`iterator`: The figure iterator that is to be disposed.  
+
+**Function Signature:**
+
+```cpp
+void disposeFigureIterator(CGdFigureIterator iterator);
+```
+
+**Example Usage:**
+
+```cpp
+disposeFigureIterator(iterator);
+```
+
+---
+
+### figureIteratorInit
+
+**Parameters:**
+
+`iterator`: The pointer to the figure iterator that will be initialized.  
+`x_start`: The starting x-coordinate for the figure iterator.  
+`y_start`: The starting y-coordinate for the figure iterator.  
+`x_end`: The ending x-coordinate for the figure iterator.  
+`y_end`: The ending y-coordinate for the figure iterator.  
+
+**Function Signature:**
+
+```cpp
+void figureIteratorInit(CGdFigureIterator *iterator, uint16_t x_start, uint16_t y_start, uint16_t x_end, uint16_t y_end);
+```
+
+**Example Usage:**
+
+```cpp
+CGdFigureIterator iterator;
+figureIteratorInit(&iterator, 0, 0, 100, 100);
+```
+
+---
+
+### figureIteratorSetPointers
+
+**Parameters:**
+
+`iterator`: The pointer to the figure iterator for which pointers will be set.  
+`figure`: The pointer to the figure that the iterator will point to.  
+`AutoClass22`: A pointer to an additional class object, specific to the context.  
+`CGdWorld`: A pointer to the CGdWorld structure used in processing.  
+
+**Function Signature:**
+
+```cpp
+void figureIteratorSetPointers(CGdFigureIterator *iterator, SF_CGdFigure *figure, void *AutoClass22, void *CGdWorld);
+```
+
+**Example Usage:**
+
+```cpp
+figureIteratorSetPointers(&iterator, &myFigure, autoClassInstance, &myWorld);
+```
+
+---
+
+### getNextBuilding
+
+**Parameters:**
+
+`_this`: The pointer to the building iterator which must be processed.  
+
+**Function Signature:**
+
+```cpp
+uint16_t getNextBuilding(CGdBuildingIterator *_this);
+```
+
+**Example Usage:**
+
+```cpp
+uint16_t buildingIndex = getNextBuilding(&buildingIterator);
+```
+
+---
+
+### getNextFigure
+
+**Parameters:**
+
+`iterator`: The pointer to the iterator which must be processed.  
+
+**Function Signature:**
+
+```cpp
+uint16_t getNextFigure(CGdFigureIterator *iterator);
+```
+
+**Example Usage:**
+
+```cpp
+uint16_t figureIndex = getNextFigure(&iterator);
+```
+
+---
+
+### iteratorSetArea
+
+**Parameters:**
+
+`iterator`: The pointer to the figure iterator whose area is to be set.  
+`position`: The pointer to the SF_Coord structure representing the position.  
+`radius`: The radius defining the area of interest for the iterator.  
+
+**Function Signature:**
+
+```cpp
+void iteratorSetArea(CGdFigureIterator *iterator, SF_Coord *position, uint16_t radius);
+```
+
+**Example Usage:**
+
+```cpp
+SF_Coord position = {50, 50};
+iteratorSetArea(&iterator, &position, 20);
+```
+
+---
+
+### setupFigureIterator
+
+**Parameters:**
+
+`iterator`: The pointer to the figure iterator that is being set up.  
+`spell`: The pointer to the SF_CGdSpell that contextualizes the iterator.  
+
+**Function Signature:**
+
+```cpp
+void setupFigureIterator(CGdFigureIterator *iterator, SF_CGdSpell *spell);
+```
+
+**Example Usage:**
+
+```cpp
+setupFigureIterator(&iterator, &mySpell);
+```
+```
+
+Let me know if you need any other changes!
+
+# Types
+
+### CGdFigureIterator
+
+```cpp
+typedef struct __attribute__((packed))
+{
+	uint32_t ftable_ptr;
+	CGdTileIterator_data data;
+} CGdFigureIterator;
+```
+
+
+### CGdBuildingIterator;
+
+```cpp
+typedef struct __attribute__((packed))
+{
+	uint32_t btable_ptr;
+	CGdTileIterator_data data;
+} CGdBuildingIterator;
+```
