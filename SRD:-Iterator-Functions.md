@@ -6,7 +6,7 @@ This page is up-to date for version of the Spellforce Framework **1.02-beta.**
 
 ---
 
-Below listed all functions you can find in `sf_effect_functions.h`. The iterator functions can be accessed using `iteratorAPI->` prefix, provided this group was previously initialized. In order to initialize the iterator functions you should,
+Below listed all functions you can find in `sf_iterator_functions.h`. The iterator functions can be accessed using `iteratorAPI->` prefix, provided this group was previously initialized. In order to initialize the iterator functions you should,
 
 1. Allocate a pointer to the iterator functions within the global scope of your project. This is done as follows: ```IteratorFunctions *iteratorAPI;```
 
@@ -17,7 +17,7 @@ This is done in the following way: ```iteratorAPI = sfsf->iteratorAPI;```
 
 ### buildingIteratorInit
 
-**Parameters:**
+**Parameters:**   
 `iterator`: The pointer to the building iterator that will be initialized.  
 `x_start`: The starting x-coordinate for the building iterator.  
 `y_start`: The starting y-coordinate for the building iterator.  
@@ -34,8 +34,7 @@ void buildingIteratorInit(CGdBuildingIterator *iterator, uint16_t x_start, uint1
 **Example Usage:**
 
 ```cpp
-CGdBuildingIterator buildingIterator;
-buildingIteratorInit(&buildingIterator, 0, 0, 100, 100);
+
 ```
 
 ---
@@ -101,9 +100,10 @@ void figureIteratorInit(CGdFigureIterator *iterator, uint16_t x_start, uint16_t 
 
 **Example Usage:**
 
+This function is deprecated. Please, use [setupFigureIterator](#setupFigureIterator) instead.
+
 ```cpp
-CGdFigureIterator iterator;
-figureIteratorInit(&iterator, 0, 0, 100, 100);
+iteratorAPI->figureIteratorInit(&iterator_memory, 0x0, 0x0, 0x3ff, 0x3ff);
 ```
 
 ---
