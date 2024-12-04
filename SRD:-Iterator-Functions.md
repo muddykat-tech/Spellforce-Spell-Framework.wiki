@@ -1,6 +1,6 @@
 This page provides an overview of Spellforce Framework functions and types which are used to work with an internal engine class known as Iterator. Iterator provides a set of functions which perform calculations necessary to simulate Area-of-Effect logic of the spells and abilities. 
 
-Iterator works as an opaque class. The framework doesn't provide access to Iterator's internal structure and methods. Iterator accepts the area it must work within, and returns the indexes of objects located within it.
+Iterator is an opaque class. The framework doesn't provide access to Iterator's internal structure and methods. Iterator accepts the area it must work with, and returns the index of every object located within it.
 
 The functions which allow to interact with Iterator are taken from the `sf_iterator_functions.h` header file. Please, note that you don't need to include that header in your project. It is automatically included as part of the `sfsf.h` general interface.
 
