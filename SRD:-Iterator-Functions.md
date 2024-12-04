@@ -17,12 +17,14 @@ This is done in the following way: ```iteratorAPI = sfsf->iteratorAPI;```
 
 ### buildingIteratorInit
 
+This function is used to initialize the iterator which works with the buildings in a given area. 
+
 **Parameters:**   
-`iterator`: The pointer to the building iterator that will be initialized.  
-`x_start`: The starting x-coordinate for the building iterator.  
-`y_start`: The starting y-coordinate for the building iterator.  
-`x_end`: The ending x-coordinate for the building iterator.  
-`y_end`: The ending y-coordinate for the building iterator.  
+`iterator`: The pointer to the building iterator which must be initialized.  
+`x_start`: The minimum X coordinate determining the area of effect the given iterator will work with.
+`y_start`: The minimum Y coordinate determining the area of effect the given iterator will work with. 
+`x_end`: The maximum X coordinate determining the area of effect the given iterator will work with. 
+`y_end`: The maximum Y coordinate determining the area of effect the given iterator will work with.  
 
 
 **Function Signature:**
@@ -34,7 +36,7 @@ void buildingIteratorInit(CGdBuildingIterator *iterator, uint16_t x_start, uint1
 **Example Usage:**
 
 ```cpp
-
+iteratorAPI->buildingIteratorInit(&iterator_memory, 0x0, 0x0, 0x3ff, 0x3ff);
 ```
 
 ---
