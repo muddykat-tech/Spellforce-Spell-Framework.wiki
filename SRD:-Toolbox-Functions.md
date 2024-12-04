@@ -65,6 +65,30 @@ uint16_t addUnit(SF_CGdFigureToolbox *_this, uint16_t posX, uint16_t posY, uint1
 
 ---
 
+### buildingDealDamage
+
+**Parameters:**
+
+`toolbox global object`: The building toolbox global object that provides access to the buildings involved in damage calculations.  
+`figure_id`: The ID of the figure that is dealing damage.  
+`building_id`: The ID of the structure that is receiving damage.  
+`damage`: The amount of damage to be dealt.  
+`is_spell_damage`: A flag indicating whether the damage is from a spell.  
+
+**Function Signature:**
+
+```cpp
+void buildingDealDamage(void *CGdBuildingToolBox, uint16_t figure_id, uint16_t building_id, uint16_t damage, uint32_t is_spell_damage);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
 ### dealDamage
 
 **Parameters:**
@@ -147,6 +171,31 @@ uint16_t figuresCheckHostile(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t sou
 
 ```cpp
 uint16_t figuresCheckNeutral(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t source_index, uint16_t target_index);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### figureSetNewJob
+
+**Parameters:**
+
+`jobs`: A pointer to the figure jobs that manages job assignments for figures.  
+`figure_id`: The ID of the figure for which the job is being set.  
+`new_job`: The new job identifier to be assigned to the figure.  
+`param_3`: Additional parameter (purpose should be specified).  
+`param_4`: Additional parameter (purpose should be specified).  
+`param_5`: Additional parameter (purpose should be specified).  
+
+**Function Signature:**
+
+```cpp
+void figureSetNewJob(void *CGdFigureJobs, uint32_t figure_id, uint32_t new_job, uint32_t param_3, uint32_t param_4, uint32_t param_5);
 ```
 
 **Example Usage:**
@@ -290,46 +339,17 @@ uint32_t hasSpellOnIt(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t figure_ind
 ```
 
 ---
-
-### figureSetNewJob
+### isTargetable
 
 **Parameters:**
 
-`jobs`: A pointer to the figure jobs that manages job assignments for figures.  
-`figure_id`: The ID of the figure for which the job is being set.  
-`new_job`: The new job identifier to be assigned to the figure.  
-`param_3`: Additional parameter (purpose should be specified).  
-`param_4`: Additional parameter (purpose should be specified).  
-`param_5`: Additional parameter (purpose should be specified).  
+`toolbox global object`: The figure toolbox global object which provides access to the figure we are checking for targetability.
+`figure_index`: The index of the figure which we are checking for being targetable.
 
 **Function Signature:**
 
 ```cpp
-void figureSetNewJob(void *CGdFigureJobs, uint32_t figure_id, uint32_t new_job, uint32_t param_3, uint32_t param_4, uint32_t param_5);
-```
-
-**Example Usage:**
-
-```cpp
-
-```
-
----
-
-### buildingDealDamage
-
-**Parameters:**
-
-`toolbox global object`: The building toolbox global object that provides access to the buildings involved in damage calculations.  
-`figure_id`: The ID of the figure that is dealing damage.  
-`building_id`: The ID of the structure that is receiving damage.  
-`damage`: The amount of damage to be dealt.  
-`is_spell_damage`: A flag indicating whether the damage is from a spell.  
-
-**Function Signature:**
-
-```cpp
-void buildingDealDamage(void *CGdBuildingToolBox, uint16_t figure_id, uint16_t building_id, uint16_t damage, uint32_t is_spell_damage);
+bool isTargetable(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t figure_index);
 ```
 
 **Example Usage:**
