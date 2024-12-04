@@ -212,9 +212,6 @@ void setupFigureIterator(CGdFigureIterator *iterator, SF_CGdSpell *spell);
 ```cpp
 setupFigureIterator(&iterator, &mySpell);
 ```
-```
-
-Let me know if you need any other changes!
 
 # Types
 
