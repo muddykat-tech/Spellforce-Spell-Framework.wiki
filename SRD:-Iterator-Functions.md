@@ -216,7 +216,7 @@ iteratorAPI->iteratorSetArea(&figure_iterator, &cast_center, earthquake_radius);
 **Parameters:**
 
 `iterator`: The pointer to the iterator that must be initialized.    
-`spell`: The pointer to the Spell global object. The pointer has to be passed to associate the iterator with the spell utilizing the given iterator's logic.
+`spell`: The pointer to the Spell global object necessary to associate the iterator with a given AoE spell.
 
 **Function Signature:**
 
