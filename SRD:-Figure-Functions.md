@@ -295,6 +295,29 @@ SF_SGtFigureAction *getTargetAction(SF_CGdFigure *figure, SF_SGtFigureAction *ac
 
 ---
 
+### getWeaponStats
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.
+`stats_in`: Pointer to the structure that contains input stats for the weapon.
+`figure_id`: The index of the figure for which we want to retrieve the weapon stats.
+
+**Function Signature:**
+
+```cpp
+SF_CGdFigureWeaponStats *getWeaponStats(SF_CGdFigure *figure, SF_CGdFigureWeaponStats *stats_in, uint16_t figure_id);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+
 ### isAlive
 
 **Parameters:**
@@ -449,6 +472,29 @@ void setTask(SF_CGdFigure *_figure, uint16_t figure_index, CGdFigureTask figureT
 ```
 
 ---
+
+### setWalkSpeed
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.
+`target`: The target index or identifier for which we want to set the walk speed.
+`value`: The new speed value to apply.
+
+**Function Signature:**
+
+```cpp
+bool setWalkSpeed(SF_CGdFigure *figure, uint16_t target, uint16_t value);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+--- 
+
 
 ### subMana
 
