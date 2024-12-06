@@ -44,6 +44,14 @@ Phase: On Hit handler
 
 Figure
 
+Figure Action
+
+Figure Job
+
+Figure Statistic
+
+Action
+
 Building
 
 Object
@@ -53,5 +61,7 @@ Iterator
 World
 
 Global Object
+
+Data XKey
 
 [To the top.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Glossary-(Under-Construction))
