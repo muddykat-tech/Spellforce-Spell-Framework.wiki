@@ -12,3 +12,466 @@ Below listed all functions you can find in `sf_figure_functions.h`. The figure f
 
 2. Assign this pointer the address of the figure functions within the main structure of the Spellforce Framework. Usually this is done as part of `InitModule` function after the framework was initialized. 
 This is done in the following way: ```figureAPI = sfsf->figureAPI;```
+
+# Functions
+
+### addAction
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`target`: The target index or identifier for the action.   
+`maybe_action`: Pointer to an action object that may be added.   
+
+**Function Signature:**
+
+```cpp
+bool addAction(SF_CGdFigure *figure, uint16_t target, void *maybe_action);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### addBonusMult
+
+**Parameters:**
+
+`statistic`: Pointer to the FigureStatistic structure.   
+`value`: The value to add as a bonus multiplier.   
+
+**Function Signature:**
+
+```cpp
+uint8_t addBonusMult(FigureStatistic *statistic, uint8_t value);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### addBonusMultToStatistic
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`key`: The statistic data key to which the bonus multiplier will be added.   
+`target`: The target index or identifier for the statistic.   
+`value`: The value representing the bonus multiplier.   
+
+**Function Signature:**
+
+```cpp
+void addBonusMultToStatistic(SF_CGdFigure *figure, StatisticDataKey key, uint16_t target, int8_t value);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### decreaseHealth
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`figure_id`: The index of the figure whose health will be decreased.   
+`amount`: The amount to decrease the health by.   
+
+**Function Signature:**
+
+```cpp
+void decreaseHealth(SF_CGdFigure *figure, uint16_t figure_id, uint16_t amount);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### getAggroValue
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`figure_id`: The index of the figure for which we want the aggro value.   
+`target_index`: The target index related to aggro.   
+
+**Function Signature:**
+
+```cpp
+uint16_t getAggroValue(SF_CGdFigure *, uint16_t figure_id, uint16_t target_index);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### getCurrentHealth
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`figure_id`: The index of the figure for which we want to retrieve the current health.   
+
+**Function Signature:**
+
+```cpp
+uint16_t getCurrentHealth(SF_CGdFigure *figure, uint16_t figure_id);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### getCurrentMaxHealth
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`figure_id`: The index of the figure for which we want to retrieve the current maximum health.   
+
+**Function Signature:**
+
+```cpp
+uint16_t getCurrentMaxHealth(SF_CGdFigure *figure, uint16_t figure_id);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### getCurrentMaxMana
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`figure_id`: The index of the figure for which we want to retrieve the current maximum mana.   
+
+**Function Signature:**
+
+```cpp
+uint16_t getCurrentMaxMana(SF_CGdFigure *figure, uint16_t figure_id);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### getJob
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`figure_id`: The index of the figure whose job we want to retrieve.   
+
+**Function Signature:**
+
+```cpp
+uint16_t getJob(SF_CGdFigure *figure, uint16_t figure_id);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### getManaCurrent
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`figure_id`: The index of the figure for which we want to retrieve the current mana.   
+
+**Function Signature:**
+
+```cpp
+uint16_t getManaCurrent(SF_CGdFigure *figure, uint16_t figure_id);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### getPosition
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`position`: Pointer to the structure that saves X-Y coordinates.   
+`figure_id`: The index of a figure whose coordinates we want to know.   
+
+**Function Signature:**
+
+```cpp
+SF_Coord getPosition(SF_CGdFigure *figure, SF_Coord *position, uint16_t figure_id);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### getSpellJobStartNode
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`figure_index`: The index of the figure for which we want to retrieve the spell job start node.   
+
+**Function Signature:**
+
+```cpp
+uint16_t getSpellJobStartNode(SF_CGdFigure *figure, uint16_t figure_index);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### getTargetAction
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`action`: Pointer to the action structure to store the target action.   
+`figure_id`: The index of the figure to which the action belongs.   
+
+**Function Signature:**
+
+```cpp
+SF_SGtFigureAction *getTargetAction(SF_CGdFigure *figure, SF_SGtFigureAction *action, uint16_t figure_id);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### isAlive
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`target`: The target index or identifier for which we want to check if alive.   
+
+**Function Signature:**
+
+```cpp
+bool isAlive(SF_CGdFigure *figure, uint16_t target);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### isFlagSet
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`figure_index`: The index of the figure for which we need to check the flag.   
+`flag`: The flag to check.   
+
+**Function Signature:**
+
+```cpp
+bool isFlagSet(SF_CGdFigure *figure, uint16_t figure_index, GdFigureFlags flag);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### rescaleHealth
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`figure_id`: The index of the figure whose health to rescale.   
+`max_health`: The new maximum health value.   
+
+**Function Signature:**
+
+```cpp
+void rescaleHealth(SF_CGdFigure *figure, uint16_t figure_id, uint16_t max_health);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### rescaleMana
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`figure_id`: The index of the figure whose mana to rescale.   
+`max_mana`: The new maximum mana value.   
+
+**Function Signature:**
+
+```cpp
+void rescaleMana(SF_CGdFigure *figure, uint16_t figure_id, uint16_t max_mana);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### setAggroValue
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`figure_id`: The index of the figure for which we want to set the aggro value.   
+`target_index`: The target index related to aggro.   
+`aggroValue`: The new aggro value.   
+`unkn`: An unknown parameter.   
+
+**Function Signature:**
+
+```cpp
+void setAggroValue(SF_CGdFigure *, uint16_t figure_id, uint16_t target_index, uint16_t aggroValue, uint32_t unkn);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### setJobToDoCount
+
+**Parameters:**
+
+`figure`: Pointer to the Figure global object.   
+`target_index`: The target index of the job.   
+`value`: The new count value to set.   
+
+**Function Signature:**
+
+```cpp
+void setJobToDoCount(SF_CGdFigure *figure, uint16_t target_index, uint16_t value);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### setTask
+
+**Parameters:**
+
+`_figure`: Pointer to the Figure global object.   
+`figure_index`: The index of the figure for which to set the task.   
+`figureTask`: The task to assign to the figure.   
+
+**Function Signature:**
+
+```cpp
+void setTask(SF_CGdFigure *_figure, uint16_t figure_index, CGdFigureTask figureTask);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### subMana
+
+**Parameters:**
+
+`_this`: Pointer to the Figure global object.   
+`param_1`: The first parameter related to subtracting mana.   
+`param_2`: The second parameter related to the mana operation.   
+
+**Function Signature:**
+
+```cpp
+void subMana(SF_CGdFigure *_this, uint16_t param_1, uint32_t param_2);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+# Enums
+
+### FigureJobs
+
+### StatisticDataKey
