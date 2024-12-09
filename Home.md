@@ -1,6 +1,4 @@
-# The Technical Documentation is Under Construction
-Sorry for the inconvenience
-
+# Documentation is Under Construction
 In-depth Technical Documentation can be found here:
 https://muddykat-tech.github.io/Spellforce-Spell-Framework/
 
