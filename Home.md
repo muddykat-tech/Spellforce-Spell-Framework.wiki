@@ -1,5 +1,5 @@
 # Documentation is Under Construction
-In-depth Technical Documentation created using DoxyGen can be found here:
+In-depth Technical Documentation created using DoxyGen can be found here:<br>
 https://muddykat-tech.github.io/Spellforce-Spell-Framework/
 
 API Documentation:
