@@ -1,17 +1,14 @@
 # The Technical Documentation is Under Construction
 Sorry for the inconvenience
 
+In-depth Technical Documentation can be found here:
+https://muddykat-tech.github.io/Spellforce-Spell-Framework/
+
+API Documentation:
 ## Table of Contents
-
-1. [sfsf.h](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/sfsf.h)
-2. [sf_data_utilities.h](#sf_data_utilitiesh)
-3. [makefile](#makefile)
-
-The sections provided below are semi-finished. They can already be used to check function signatures though.
-
-4. [Effect Functions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Effect-Functions)
-5. [Registration Fucntions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Registration-Functions)
-6. [Spell Functions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions)
+1. [Effect Functions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Effect-Functions)
+2. [Registration Fucntions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Registration-Functions)
+3. [Spell Functions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions)
 
 ## How to:
 
