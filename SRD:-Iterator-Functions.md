@@ -151,6 +151,8 @@ iteratorAPI->figureIteratorSetPointers(&figure_iterator, _this->SF_CGdFigure, _t
 
 ### getNextBuilding
 
+This function can be used to get the next building within the building iterator.
+
 **Parameters:**
 
 `_this`: The pointer to the building iterator which is currently processed.
@@ -171,6 +173,8 @@ building_index = iteratorAPI->getNextFigure(&building_iterator);
 
 ### getNextFigure
 
+This function is used to get the next figure with the figure iterator.
+
 **Parameters:**
 
 `iterator`: The pointer to the figure iterator which is currently processed.  
@@ -190,6 +194,8 @@ target_index = iteratorAPI->getNextFigure(&figure_iterator);
 ---
 
 ### iteratorSetArea
+
+This function is used to set the area in which the given iterator will search for targets.
 
 **Parameters:**
 
@@ -213,10 +219,12 @@ iteratorAPI->iteratorSetArea(&figure_iterator, &cast_center, earthquake_radius);
 
 ### setupFigureIterator
 
+This function is used to initialize a new figure iterator. 
+
 **Parameters:**
 
 `iterator`: The pointer to the iterator that must be initialized.    
-`spell`: The pointer to the Spell global object necessary to associate the iterator with a given AoE spell.
+`spell`: The pointer to the Spell global object need by the iterator to retrieve data about the game world.
 
 **Function Signature:**
 
@@ -245,7 +253,7 @@ typedef struct __attribute__((packed))
 ```
 
 
-### CGdBuildingIterator;
+### CGdBuildingIterator
 
 This type represents an iterator which works with the objects in the game world such as buildings.
 
