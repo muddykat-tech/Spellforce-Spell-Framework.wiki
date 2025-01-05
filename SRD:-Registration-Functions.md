@@ -75,7 +75,7 @@ This function is used to link a spell to the handler which implements its game l
 **Function Signature:**
 
 ```cpp
-void linkEffectHandler(SFSpell *spell, uint16_t spell_effect_id, handler_ptr effectHandler);
+void linkEffectHandler(SFSpell *spell, uint16_t spell_job_id, handler_ptr effectHandler);
 ```
 
 **Example Usage:**
@@ -111,6 +111,10 @@ registrationAPI->linkEndHandler(ignite_spell, &ignite_spellend_handler);
 
 ### linkOnHitHandler
 
+The On Hit handler is triggered whenever a creature affected with a spell linked to this handler makes a hit. Alternatively, this handler gets triggered when the creature affected was hit, provided the spell behavior was alternated by applying the spell tag `TARGET_ONHIT_SPELL`.
+
+    registrationAPI->applySpellTag(arrows_reflection_spell, TARGET_ONHIT_SPELL);
+
 **Parameters:**
 
 `Spell`: Pointer to the `SFSpell` structure representing the spell.  
@@ -133,6 +137,10 @@ registrationAPI->linkOnHitHandler(iceblade_spell, &iceblade_onhit_handler, PHASE
 
 ### linkRefreshHandler
 
+This function is used to link the spell to its Spell Refresh handler. The refresh handler is used to determine whether the target has already been affected by a previous instance of the same spell or by another spell that provides a similar effect that interferes with the effect we are going to apply to the affected target. 
+
+This handler is triggered with a wrapper function `spellAPI->checkCanApply(*SF_CGdSpell, spell_index)`[(see here)](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#checkcanapply) which is typically called within a Spell Effect handler during the initial tick.
+
 **Parameters:**
 
 `Spell`: Pointer to the `SFSpell` structure representing the spell.  
@@ -154,7 +162,7 @@ registrationAPI->linkRefreshHandler(shield_wall_group_spell, &shield_wall_group_
 
 ### linkSubEffectHandler
 
-The Spell Subeffect handler can be used to nest an additional logic within the main logic of a spell.
+This function is used to link a spell to its Subeffect handler. This handler can be used to nest an additional logic within the main logic of a spell.
 
 **Parameters:**
 
@@ -177,7 +185,7 @@ registrationAPI->linkSubEffectHandler(static_spell, &static_sub_effect_handler);
 
 ### linkTypeHandler
 
-The Spell Type handler is necessary to assign a spell its spell job. The spell job is a number which represents the core logic of a given spell type. Though mostly each spell type corresponds to an unique spell job, some spell types (e. g. spell types governing auras) share the single spell job with each other.
+This function is used to link a spell to a corresponding Spell Type handler, which is used to link the spell with its Spell Type. In its turn the Spell Type  with its unique game logic known as Spell Job.
 
 **Parameters:**
 
@@ -282,12 +290,14 @@ return damage; // this handler obligatory has to return some value, otherwise th
 
 ### Spell Refresh Handler
 
-The Spell Refresh handler is used to determine whether the target has already been affected by a previous instance of the same spell or by another spell that provides a similar effect that interferes with the effect we are going to apply to the affected target. This handler is triggered with a wrapper function [spellAPI->checkCanApply(*SF_CGdSpell, spell_index)](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#checkcanapply) which is typically called within a Spell Effect handler during the initial tick.
+The Spell Refresh handler is used to determine whether the target has already been affected by a previous instance of the same spell or by another spell that provides a similar effect that interferes with the effect we are going to apply to the affected target. 
+
+This handler is triggered with a wrapper function `spellAPI->checkCanApply(*SF_CGdSpell, spell_index)`[(see here)](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#checkcanapply) which is typically called within a Spell Effect handler during the initial tick.
 
 The function implementing the Spell Refresh handler should be declared as follows:
 
 ```cpp
-int __thiscall iceblade_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index)
+int __thiscall custom_spell_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
 return 1;
 }
