@@ -91,6 +91,8 @@ figureAPI->addBonusMultToStatistic(_this->SF_CGdFigure, ARMOR, target_index, rec
 
 ### decreaseHealth
 
+This function can be used to decrease the current health of a figure by certain amount.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
@@ -112,6 +114,8 @@ figureAPI->(_this->SF_CGdFigure, target_index, fire_damage);
 ---
 
 ### getAggroValue
+
+This function can be used to check the aggressiveness value the source figure has towards the target.
 
 **Parameters:**
 
@@ -501,8 +505,8 @@ void setTask(SF_CGdFigure *_figure, uint16_t figure_index, CGdFigureTask figureT
 
 **Parameters:**
 
-`figure`: Pointer to the Figure global object.
-`target`: The target index or identifier for which we want to set the walk speed.
+`figure`: Pointer to the Figure global object.   
+`target`: The target index or identifier for which we want to set the walk speed.   
 `value`: The new speed value to apply.
 
 **Function Signature:**
