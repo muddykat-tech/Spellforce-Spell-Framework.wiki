@@ -17,11 +17,13 @@ This is done in the following way: ```figureAPI = sfsf->figureAPI;```
 
 ### addAction
 
+This function is used to force a figure to make a specific action. However, this function isn't fully implemented yet, further clarification needed.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`target`: The target index or identifier for the action.   
-`maybe_action`: Pointer to an action object that may be added.   
+`target`: The target index of a figure.  
+`maybe_action`: Unclear, probably the action to be added to a figure. [Further reverse-engineering required]    
 
 **Function Signature:**
 
@@ -41,8 +43,8 @@ bool addAction(SF_CGdFigure *figure, uint16_t target, void *maybe_action);
 
 **Parameters:**
 
-`statistic`: Pointer to the FigureStatistic structure.   
-`value`: The value to add as a bonus multiplier.   
+`statistic`: The pointer to the figure's statistic (attribute) structure.   
+`value`: The percentage to increase the figure's attribute by. The percentage is stored as an integer, and it's limited by [-127;128] span.
 
 **Function Signature:**
 
@@ -60,12 +62,18 @@ uint8_t addBonusMult(FigureStatistic *statistic, uint8_t value);
 
 ### addBonusMultToStatistic
 
+This function can be used to add a percentage bonus to the figure's statistic (attribute) such as Armor, Magic Resistance, Strength, Wisdom, etc. The percentage is represented as an integer number ranging from -127 to 128 (int8_t). The game engine automatically recalculates the figure's statistic whenever the bonus multiplier was added. 
+
+This function is additive, whenever you activate it again, the new value will be added on the top of the already existing bonus.
+
+The same function can be used to decrease figure's statistic by percentage, to do so you should add the negative value instead of positive.
+
 **Parameters:**
 
-`figure`: Pointer to the Figure global object.   
+`figure`: The pointer to the Figure global object.   
 `key`: The statistic data key to which the bonus multiplier will be added.   
-`target`: The target index or identifier for the statistic.   
-`value`: The value representing the bonus multiplier.   
+`target`: The target index of a figure which statistic must be increased.  
+`value`: The percentage to increase the figure's attribute by. The percentage is stored as an integer, and it's limited by [-127;128] span.  
 
 **Function Signature:**
 
@@ -76,7 +84,7 @@ void addBonusMultToStatistic(SF_CGdFigure *figure, StatisticDataKey key, uint16_
 **Example Usage:**
 
 ```cpp
-
+figureAPI->addBonusMultToStatistic(_this->SF_CGdFigure, ARMOR, target_index, recalc_value);
 ```
 
 ---
@@ -86,8 +94,8 @@ void addBonusMultToStatistic(SF_CGdFigure *figure, StatisticDataKey key, uint16_
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`figure_id`: The index of the figure whose health will be decreased.   
-`amount`: The amount to decrease the health by.   
+`figure_id`: The index of a figure which health will be decreased.   
+`amount`: The integer the health will be decreased by.   
 
 **Function Signature:**
 
@@ -98,7 +106,7 @@ void decreaseHealth(SF_CGdFigure *figure, uint16_t figure_id, uint16_t amount);
 **Example Usage:**
 
 ```cpp
-
+figureAPI->(_this->SF_CGdFigure, target_index, fire_damage);
 ```
 
 ---
@@ -108,8 +116,8 @@ void decreaseHealth(SF_CGdFigure *figure, uint16_t figure_id, uint16_t amount);
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`figure_id`: The index of the figure for which we want the aggro value.   
-`target_index`: The target index related to aggro.   
+`figure_id`: The index of a source figure which aggressiveness we want to check.
+`target_index`: The index of a figure towards which we want to check the aggressiveness of the source figure.   
 
 **Function Signature:**
 
@@ -120,7 +128,7 @@ uint16_t getAggroValue(SF_CGdFigure *, uint16_t figure_id, uint16_t target_index
 **Example Usage:**
 
 ```cpp
-
+figureAPI->getAggroValue(_this->SF_CGdFigure, source_index, target_index);
 ```
 
 ---
@@ -521,3 +529,23 @@ void subMana(SF_CGdFigure *_this, uint16_t param_1, uint32_t param_2);
 ### FigureJobs
 
 ### StatisticDataKey
+
+```cpp
+    ARMOR,
+    AGILITY,
+    CHARISMA,
+    DEXTERITY,
+    HEALTH,
+    INTELLIGENCE,
+    MANA_STUFF,
+    STAMINA,
+    STRENGTH,
+    WISDOM,
+    RESISTANCE_FIRE,
+    RESISTANCE_ICE,
+    RESISTANCE_MENTAL,
+    RESISTANCE_BLACK,
+    WALK_SPEED,
+    FIGHT_SPEED,
+    CAST_SPEED
+```
