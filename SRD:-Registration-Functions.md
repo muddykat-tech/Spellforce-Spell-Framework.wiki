@@ -187,10 +187,7 @@ registrationAPI->linkSubEffectHandler(static_spell, &static_sub_effect_handler);
 
 ### linkTypeHandler
 
-This function is used to link a spell to a corresponding Spell Type handler. This handler is used to connect the unique instance of a spell to its Spell Type, which determines the spell general behavior (e. g. Fireball lvl. 20 is a spell, while Fireball is a Spell Type). 
-
-In its turn the Spell Type links the spell with the unique game logic known as Spell Job. Though most Spell Types possess distinct Spell Jobs,
-some Spell Types (first and foremost, governing aura spells) share the single Spell Job among each other.
+This function is used to link a spell to a corresponding Spell Type handler. This handler is used to connect the instance of a spell corresponding to a specific Spell Type with its unique game logic known as Spell Job. Though most Spell Types possess distinct Spell Jobs, some Spell Types (first and foremost, governing aura spells) share the single Spell Job among each other.
 
 **Parameters:**
 
@@ -212,6 +209,10 @@ registrationAPI->linkTypeHandler(ignite_spell, &ignite_spelltype_handler);
 ---
 
 ### registerSpell
+
+This function registers the spell within the Spellforce Framework, making the spell visible for the framework. This means that whenever game event related to the spell occurs, the framework triggers the corresponding Spell handler, provided the handler was linked to the spell before.
+
+This function should be used during the mod initialization, when other registration functions are applied also.
 
 **Parameters:**
 
