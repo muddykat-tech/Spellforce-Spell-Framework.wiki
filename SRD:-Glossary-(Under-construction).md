@@ -8,6 +8,8 @@ Spell ID
 
 Spell Index
 
+Spell Instance
+
 Spell Line
 
 Spell Job
