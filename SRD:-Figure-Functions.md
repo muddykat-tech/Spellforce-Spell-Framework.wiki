@@ -116,7 +116,7 @@ figureAPI->(_this->SF_CGdFigure, target_index, fire_damage);
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`figure_id`: The index of a source figure which aggressiveness we want to check.
+`figure_id`: The index of a source figure which aggressiveness we want to check.   
 `target_index`: The index of a figure towards which we want to check the aggressiveness of the source figure.   
 
 **Function Signature:**
@@ -135,10 +135,12 @@ figureAPI->getAggroValue(_this->SF_CGdFigure, source_index, target_index);
 
 ### getCurrentHealth
 
+This function can be used to obtain a figure's current health.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`figure_id`: The index of the figure for which we want to retrieve the current health.   
+`figure_id`: The index of a figure health of which we want to obtain.  
 
 **Function Signature:**
 
@@ -149,17 +151,19 @@ uint16_t getCurrentHealth(SF_CGdFigure *figure, uint16_t figure_id);
 **Example Usage:**
 
 ```cpp
-
+uint16_t current_health = figureAPI->getCurrentHealth(_this->CGdFigure, target_index);
 ```
 
 ---
 
 ### getCurrentMaxHealth
 
+This function is used to obtain figure's maximum health.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`figure_id`: The index of the figure for which we want to retrieve the current maximum health.   
+`figure_id`: The index of a figure maximum health of which we want to obtain. 
 
 **Function Signature:**
 
@@ -170,17 +174,19 @@ uint16_t getCurrentMaxHealth(SF_CGdFigure *figure, uint16_t figure_id);
 **Example Usage:**
 
 ```cpp
-
+uint16_t max_health = figureAPI->getCurrentMaxHealth(_this->CGdFigure, target_index);
 ```
 
 ---
 
 ### getCurrentMaxMana
 
+This function can be used to obtain the figure's maximum mana.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`figure_id`: The index of the figure for which we want to retrieve the current maximum mana.   
+`figure_id`: The index of a figure for which we want to obtain the maximum mana.   
 
 **Function Signature:**
 
@@ -191,17 +197,19 @@ uint16_t getCurrentMaxMana(SF_CGdFigure *figure, uint16_t figure_id);
 **Example Usage:**
 
 ```cpp
-
+uint16_t max_mana = figureAPI->getCurrentMaxMana(_this->CGdFigure, target_index);
 ```
 
 ---
 
 ### getJob
 
+This function can be used to learn the figure's current job.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`figure_id`: The index of the figure whose job we want to retrieve.   
+`figure_id`: The index of a figure which job we want to obtain.   
 
 **Function Signature:**
 
@@ -212,17 +220,19 @@ uint16_t getJob(SF_CGdFigure *figure, uint16_t figure_id);
 **Example Usage:**
 
 ```cpp
-
+figureAPI->getJob(_this->CGdFigure, target_index);
 ```
 
 ---
 
 ### getManaCurrent
 
+This function can be used to retrieve the current amount of figure's mana.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`figure_id`: The index of the figure for which we want to retrieve the current mana.   
+`figure_id`: The index of the figure for which we want to retrieve the current amount of mana.   
 
 **Function Signature:**
 
@@ -233,18 +243,20 @@ uint16_t getManaCurrent(SF_CGdFigure *figure, uint16_t figure_id);
 **Example Usage:**
 
 ```cpp
-
+uint16_t current_mana = figureAPI->getManaCurrent(_this->CGdFigure, target_index);
 ```
 
 ---
 
 ### getPosition
 
+This function can be used to obtain an object X-Y coordinates and write them into `SF_Coord` structure.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
 `position`: Pointer to the structure that saves X-Y coordinates.   
-`figure_id`: The index of a figure whose coordinates we want to know.   
+`figure_id`: The index of a figure which coordinates we want to know.   
 
 **Function Signature:**
 
@@ -255,17 +267,19 @@ SF_Coord getPosition(SF_CGdFigure *figure, SF_Coord *position, uint16_t figure_i
 **Example Usage:**
 
 ```cpp
-
+SF_Coord figure_position = figureAPI->getPosition(_this->SF_CGdFigure, &cast_center, source_index);
 ```
 
 ---
 
 ### getSpellJobStartNode
 
+This function can be used to obtain the ID of the starting node of the spell job.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`figure_index`: The index of the figure for which we want to retrieve the spell job start node.   
+`figure_index`: The index of the figure affected with a spell which job's starting node ID we want to obtain.   
 
 **Function Signature:**
 
@@ -276,18 +290,20 @@ uint16_t getSpellJobStartNode(SF_CGdFigure *figure, uint16_t figure_index);
 **Example Usage:**
 
 ```cpp
-
+starting_node = figureAPI->getSpellJobStartNode(_this->SF_CGdFigure, target_index) 
 ```
 
 ---
 
 ### getTargetAction
 
+This function can be used to learn what activity the figure is currently doing.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`action`: Pointer to the action structure to store the target action.   
-`figure_id`: The index of the figure to which the action belongs.   
+`action`: Pointer to the action structure which stores target action.   
+`figure_id`: The target index of a figure which action we want to obtain.   
 
 **Function Signature:**
 
@@ -298,7 +314,7 @@ SF_SGtFigureAction *getTargetAction(SF_CGdFigure *figure, SF_SGtFigureAction *ac
 **Example Usage:**
 
 ```cpp
-
+figureAPI->getTargetAction(_this->CGdFigure, &action, source_index);
 ```
 
 ---
