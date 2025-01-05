@@ -540,13 +540,13 @@ figureAPI->setWalkSpeed(_this->SF_CGdFigure, source_index, 200);
 
 ### subMana
 
-This function is used to subtract a specified amount from the figure's mana.
+This function is used to decrease the figure's current mana.
 
 **Parameters:**
 
 `_this`: Pointer to the Figure global object.   
-`figure_index`: The index of a figure which mana we're going to subtract from. 
-`amount`: The amount we're going to subtract from the figure's mana.
+`figure_index`: The index of a figure which mana we're going to decrease.   
+`amount`: The amount we're going to subtract from the figure's mana.  
 
 **Function Signature:**
 
