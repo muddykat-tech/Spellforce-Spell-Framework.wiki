@@ -278,12 +278,12 @@ SF_Coord figure_position = figureAPI->getPosition(_this->SF_CGdFigure, &cast_cen
 
 ### getSpellJobStartNode
 
-This function can be used to obtain the ID of the starting node of the spell job.
+This function can be used to obtain the index of the starting node of the spell job.
 
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`figure_index`: The index of the figure affected with a spell which job's starting node ID we want to obtain.   
+`figure_index`: The index of the figure affected with a spell which job's starting node index we want to obtain.   
 
 **Function Signature:**
 
@@ -328,8 +328,8 @@ figureAPI->getTargetAction(_this->CGdFigure, &action, source_index);
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.
-`stats_in`: Pointer to the structure that contains input stats for the weapon.
-`figure_id`: The index of the figure for which we want to retrieve the weapon stats.
+`stats_in`: Pointer to the structure that stores weapon statistics.
+`figure_id`: The index of the figure wielding the weapon which statistics we want to obtain.
 
 **Function Signature:**
 
@@ -340,7 +340,7 @@ SF_CGdFigureWeaponStats *getWeaponStats(SF_CGdFigure *figure, SF_CGdFigureWeapon
 **Example Usage:**
 
 ```cpp
-
+SF_CGdFigureWeaponStats weapon_statistics = figureAPI->getWeaponStats(_this->CGdFigure, weapon_statistics, source_index);
 ```
 
 ---
@@ -348,10 +348,12 @@ SF_CGdFigureWeaponStats *getWeaponStats(SF_CGdFigure *figure, SF_CGdFigureWeapon
 
 ### isAlive
 
+This function can be used to check whether a figure is alive.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`target`: The target index or identifier for which we want to check if alive.   
+`target`: The target index of a figure being checked.   
 
 **Function Signature:**
 
@@ -362,17 +364,19 @@ bool isAlive(SF_CGdFigure *figure, uint16_t target);
 **Example Usage:**
 
 ```cpp
-
+boolean alive = figureAPI->isAlive(_this->CGdFigure, source_index);
 ```
 
 ---
 
 ### isFlagSet
 
+This function can be used to check whether the certain flag was raised over a figure.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`figure_index`: The index of the figure for which we need to check the flag.   
+`figure_index`: The index of a figure for which we're going to check the flag.   
 `flag`: The flag to check.   
 
 **Function Signature:**
@@ -384,17 +388,19 @@ bool isFlagSet(SF_CGdFigure *figure, uint16_t figure_index, GdFigureFlags flag);
 **Example Usage:**
 
 ```cpp
-
+boolean figure_invulnerable = figureAPI->isFlagSet(_this->battleData.CGdFigure, target_index, UNKILLABLE);
 ```
 
 ---
 
 ### rescaleHealth
 
+This function can be used in order to maintain the same ratio of current and maximum health after changing the figure's maximum health.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`figure_id`: The index of the figure whose health to rescale.   
+`figure_id`: The index of the figure which health we're going to rescale.   
 `max_health`: The new maximum health value.   
 
 **Function Signature:**
@@ -406,17 +412,19 @@ void rescaleHealth(SF_CGdFigure *figure, uint16_t figure_id, uint16_t max_health
 **Example Usage:**
 
 ```cpp
-
+figureAPI->rescaleHealth(_this->SF_CGdFigure, target_index, max_health);
 ```
 
 ---
 
 ### rescaleMana
 
+This function can be used in order to maintain the same ratio of current and maximum mana after changing the figure's maximum mana.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`figure_id`: The index of the figure whose mana to rescale.   
+`figure_id`: The index of the figure which mana we're going to rescale.   
 `max_mana`: The new maximum mana value.   
 
 **Function Signature:**
@@ -428,20 +436,22 @@ void rescaleMana(SF_CGdFigure *figure, uint16_t figure_id, uint16_t max_mana);
 **Example Usage:**
 
 ```cpp
-
+figureAPI->rescaleMana(_this->SF_CGdFigure, target_index, max_mana);
 ```
 
 ---
 
 ### setAggroValue
 
+This function can be used to adjust (increase or decrease) the amount of aggressiveness of one figure towards another.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`figure_id`: The index of the figure for which we want to set the aggro value.   
-`target_index`: The target index related to aggro.   
+`figure_id`: The index of the source figure which aggressiveness value we're going to change.  
+`target_index`: The index of the target figure towards which we're going to change the source aggressiveness value.
 `aggroValue`: The new aggro value.   
-`unkn`: An unknown parameter.   
+`unkn`: Currently unknown, pass it as 0 for safe use.   
 
 **Function Signature:**
 
@@ -452,18 +462,20 @@ void setAggroValue(SF_CGdFigure *, uint16_t figure_id, uint16_t target_index, ui
 **Example Usage:**
 
 ```cpp
-
+figureAPI->setAggroValue(_this->CGdFigure, target.entity_index, source_index, 12000, 0);
 ```
 
 ---
 
 ### setJobToDoCount
 
+This function can be used to assign a new job to a figure.
+
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`target_index`: The target index of the job.   
-`value`: The new count value to set.   
+`target_index`: The target index of a figure.  
+`value`: The index of a new job. The possible indexes are stored inside of [Figure Jobs enum.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Figure-Functions#figurejobs)
 
 **Function Signature:**
 
@@ -474,18 +486,20 @@ void setJobToDoCount(SF_CGdFigure *figure, uint16_t target_index, uint16_t value
 **Example Usage:**
 
 ```cpp
-
+figureAPI->setJobToDoCount(_this->CGdFigure, target_index, kGdJobPunch);
 ```
 
 ---
 
 ### setTask
 
+This function can be used to assign a new task to a figure. 
+
 **Parameters:**
 
 `_figure`: Pointer to the Figure global object.   
 `figure_index`: The index of the figure for which to set the task.   
-`figureTask`: The task to assign to the figure.   
+`figureTask`: The index of the task to be assigned to the figure. It can be accessed via [CGdFigureTask enum.]((https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Figure-Functions#cgdfiguretask))
 
 **Function Signature:**
 
@@ -496,7 +510,7 @@ void setTask(SF_CGdFigure *_figure, uint16_t figure_index, CGdFigureTask figureT
 **Example Usage:**
 
 ```cpp
-
+figureAPI->setJobToDoCount(_this->CGdFigure, target_index, TASK_PET);
 ```
 
 ---
@@ -506,8 +520,8 @@ void setTask(SF_CGdFigure *_figure, uint16_t figure_index, CGdFigureTask figureT
 **Parameters:**
 
 `figure`: Pointer to the Figure global object.   
-`target`: The target index or identifier for which we want to set the walk speed.   
-`value`: The new speed value to apply.
+`target`: The index of a figure which speed we want to set.
+`value`: The new speed value.
 
 **Function Signature:**
 
@@ -518,7 +532,7 @@ bool setWalkSpeed(SF_CGdFigure *figure, uint16_t target, uint16_t value);
 **Example Usage:**
 
 ```cpp
-
+figureAPI->setWalkSpeed(_this->SF_CGdFigure, source_index, 200);
 ```
 
 --- 
@@ -526,27 +540,43 @@ bool setWalkSpeed(SF_CGdFigure *figure, uint16_t target, uint16_t value);
 
 ### subMana
 
+This function is used to subtract a specified amount from the figure's mana.
+
 **Parameters:**
 
 `_this`: Pointer to the Figure global object.   
-`param_1`: The first parameter related to subtracting mana.   
-`param_2`: The second parameter related to the mana operation.   
+`figure_index`: The index of a figure which mana we're going to subtract from. 
+`amount`: The amount we're going to subtract from the figure's mana.
 
 **Function Signature:**
 
 ```cpp
-void subMana(SF_CGdFigure *_this, uint16_t param_1, uint32_t param_2);
+void subMana(SF_CGdFigure *_this, uint16_t figure_index, uint32_t amount);
 ```
 
 **Example Usage:**
 
 ```cpp
-
+figureAPI->subMana(_this->CGdFigure, target_index, mana_left);
 ```
 
 # Enums
 
-### FigureJobs
+### CGdFigureTask
+
+```cpp
+    TASK_WORKER = 2,
+    TASK_WOODCUTTER = 3,
+    TASK_QUARRY = 4,
+    TASK_MINE = 5,
+    TASK_FORGE = 6,
+    TASK_HERO = 9,
+    TASK_MAINCHAR = 10,
+    TASK_NPC = 11,
+    TASK_PET = 12,
+    TASK_HUNTING_LODGE = 14,
+    TASK_MERCHANT = 17
+```
 
 ### StatisticDataKey
 
@@ -568,4 +598,164 @@ void subMana(SF_CGdFigure *_this, uint16_t param_1, uint32_t param_2);
     WALK_SPEED,
     FIGHT_SPEED,
     CAST_SPEED
+```
+
+### FigureJobs
+
+```cpp
+    kGdJobDefault = 0,
+    kGdJobNone = 0,
+    kGdJobGroupNothing = 1,
+    kGdJobNothing = 1,
+    kGdJobStepAside = 2,
+    kGdJobGroupWalk = 2,
+    kGdJobOfferMe = 3,
+    kGdJobShrineWorkerCheckDrop = 4,
+    kGdJobCarpenterWork = 5,
+    kGdJobWalkToBasePoint = 6,
+    kGdJobCastPreResolve = 7,
+    kGdJobWalkToAttackMonument = 8,
+    kGdJobCattleBreederWalkToDeliverGood = 9,
+    kGdJobWoodCutterStoopToDropLog = 10,
+    kGdJobCattleBreederCheckDrop = 11,
+    kGdJobWoodCutterCheckDrop = 12,
+    kGdJobGotoBuildingForWork = 13,
+    kGdJobStartWorkAtBuilding = 14,
+    kGdJobCattleBreederWalkHome = 15,
+    kGdJobCorpseCollectorWalkToCorpse = 16,
+    kGdJobBuilderWalkToBuildPos = 17,
+    kGdJobBuilderBuild = 18,
+    kGdJobCorpseCollectorSearchForWork = 19,
+    kGdJobStoneMinerCheckDrop = 20,
+    kGdJobMinerCheckResource = 21,
+    kGdJobFarmerWalkToDeliverGood = 22,
+    kGdJobWoodCutterSearchTree = 23,
+    kGdJobWoodCutterWalkToTree = 24,
+    kGdJobWoodCutterCheckTree = 25,
+    kGdJobWoodCutterCutTree = 26,
+    kGdJobWoodCutterWalkHome = 27,
+    kGdJobClubMakerSearchForWork = 28,
+    kGdJobMinerWalkToWork = 29,
+    kGdJobStoneMinerStoopToDropStone = 30,
+    kGdJobCorpseCollectorCheckCorpse = 31,
+    kGdJobStoneMinerSearchStone = 32,
+    kGdJobStoneMinerWalkToStone = 33,
+    kGdJobStoneMinerCheckStone = 34,
+    kGdJobStoneMinerCrushStone = 35,
+    kGdJobStoneMinerWalkHome = 36,
+    kGdJobClubMakerWork = 37,
+    kGdJobGoto = 38,
+    kGdJobWalkToTarget = 39,
+    kGdJobHitTarget = 40,
+    kGdJobDie = 41,
+    kGdJobWarriorNothing = 42,
+    kGdJobCast = 43,
+    kGdJobCarpenterSearchForWork = 44,
+    kGdJobMinerWalkHome = 45,
+    kGdJobMinerCheckDrop = 46,
+    kGdJobSmelterSearchForWork = 47,
+    kGdJobSmelterWork = 48,
+    kGdJobMinerWalkToDeliverGood = 49,
+    kGdJobCarrierCheckDrop = 50,
+    kGdJobGathererSearchResource = 51,
+    kGdJobShrineWorkerSearchForWork = 52,
+    kGdJobShrineWorkerWalkToMana = 53,
+    kGdJobShrineWorkerTakeMana = 54,
+    kGdJobShrineWorkerWalkHome = 55,
+    kGdJobFoodWorkerSearchForWork = 56,
+    kGdJobFoodWorkerWork = 57,
+    kGdJobGathererWalkToResource = 58,
+    kGdJobGathererCheckResource = 59,
+    kGdJobGathererWork = 60,
+    kGdJobGathererWalkHome = 61,
+    kGdJobPriestSearchForWork = 62,
+    kGdJobPriestWork = 63,
+    kGdJobFarmerCheckDrop = 64,
+    kGdJobFarmerCheckHarvest = 65,
+    kGdJobGathererWalkToDeliverGood = 66,
+    kGdJobGathererCheckDrop = 67,
+    kGdJobEnterBuilding = 68,
+    kGdJobExitBuilding = 69,
+    kGdJobHunterCheckTarget = 70,
+    kGdJobHitTargetRange1 = 71,
+    kGdJobStoneMinerWalkToDeliverGood = 72,
+    kGdJobWalkToObject = 73,
+    kGdJobHitTargetRange2 = 74,
+    kGdJobForesterCheckPlant = 75,
+    kGdJobForesterSearchForWork = 76,
+    kGdJobForesterWalkToWork = 77,
+    kGdJobForesterPlant = 78,
+    kGdJobForesterWalkHome = 79,
+    kGdJobCorpseCollectorWalkHome = 80,
+    kGdJobMeleeAbility = 81,
+    kGdJobFarmerWaitForWork = 82,
+    kGdJobOrcRegenerate = 83,
+    kGdJobFarmerWalkToSow = 84,
+    kGdJobFarmerSow = 85,
+    kGdJobFarmerWalkHomeSow = 86,
+    kGdJobCorpseCollectorCutCorpse = 87,
+    kGdJobCorpseCollectorWalkToDeliverGood = 88,
+    kGdJobFarmerWalkToHarvest = 89,
+    kGdJobFarmerHarvest = 90,
+    kGdJobFarmerWalkHomeHarvest = 91,
+    kGdJobCorpseCollectorCheckDrop = 92,
+    kGdJobWoodCutterWalkToDeliverGood = 93,
+    kGdJobShrineWorkerCheckMana = 94,
+    kGdJobFisherSearchForWork = 95,
+    kGdJobFisherWalkToWork = 96,
+    kGdJobFisherCheckResource = 97,
+    kGdJobFisherWork = 98,
+    kGdJobFisherWalkHome = 99,
+    kGdJobFisherWalkToDeliverGood = 100,
+    kGdJobFisherCheckDrop = 101,
+    kGdJobWalkToPortal = 102,
+    kGdJobPreCast = 103,
+    kGdJobBuilderSearchForWork = 104,
+    kGdJobReleaseDelay = 105,
+    kGdJobPetIdle = 106,
+    kGdJobPetWalkToMaster = 107,
+    kGdJobAnimalIdle = 108,
+    kGdJobAnimalWalkToNewPlace = 109,
+    kGdJobWalkToNPC = 110,
+    kGdJobCriticalHit = 111,
+    kGdJobMinerSearchResource = 112,
+    kGdJobMinerWork = 113,
+    kGdJobMinerStoopToDropGood = 114,
+    kGdJobFeignDeath = 115,
+    kGdJob116 = 116,
+    kGdJob117 = 117,
+    kGdJob118 = 118,
+    kGdJobSmithSearchForWork = 119,
+    kGdJobSmithWork = 120,
+    kGdJobHunterCheckCorpse = 121,
+    kGdJobHunterCutCorpse = 122,
+    kGdJobHunterCheckDrop = 123,
+    kGdJobCorpseRot = 124,
+    kGdJobManualWalkToTarget = 125,
+    kGdJobHunterSearchForWork = 126,
+    kGdJobHunterWalkToTarget = 127,
+    kGdJobHunterHitTarget = 128,
+    kGdJobHunterWalkToCorpse = 129,
+    kGdJob130 = 130,
+    kGdJob131 = 131,
+    kGdJobHunterWalkHome = 132,
+    kGdJobHunterWalkToDeliverGood = 133,
+    kGdJobCattleBreederSearchForWork = 134,
+    kGdJobCattleBreederFeed = 135,
+    kGdJob136 = 136,
+    kGdJobCorpseRotWithLoot = 137,
+    kGdJobCastResolve = 138,
+    kGdJobWalkToMaster = 139,
+    kGdJobCheckBattleSleep = 140,
+    kGdJobWalkToAttackBuilding = 141,
+    kGdJobWarTowerIdle = 142,
+    kGdJobGotHit = 143,
+    kGdJobWalkBack = 144,
+    kGdJobStrafeLeft = 145,
+    kGdJobStrafeRight = 146,
+    kGdJobStoop = 147,
+    kGdJobStandup = 148,
+    kGdJobStrike = 149,
+    kGdJobStab = 150,
+    kGdJobPunch = 151,
 ```
