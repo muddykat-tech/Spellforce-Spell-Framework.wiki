@@ -196,8 +196,6 @@ registrationAPI->linkTypeHandler(ignite_spell, &ignite_spelltype_handler);
 
 ### registerSpell
 
----
-
 **Parameters:**
 
 `Spell`: Pointer to the `SFSpell` structure representing the spell.  
@@ -218,7 +216,73 @@ SFSpell *ignite_spell = registrationAPI->registerSpell(242);
 SFSpell *shield_wall_spell = registrationAPI->registerSpell(SHIELD_WALL_LINE);
 ```
 
-## Handlers declarations
+## Handlers declaration
+
+### Deal Damage Handler
+
+The Deal Damage Handler is called whenever a figure gets damaged, provided the attacked figure is currently under the effect of a spell which was linked to the Deal Damage handler during mod initialization.
+
+The function implementing the Deal Damage handler should be declared as follows:
+
+```cpp
+uint16_t __thiscall interference_deal_damage_handler(SF_CGdFigureToolbox *_toolbox, uint16_t source, uint16_t target, uint16_t current_damage, uint16_t is_spell_damage, uint32_t is_ranged_damage, uint16_t spell_id)
+``` 
+
+---
+
+### Spell Effect Handler
+
+The function implementing the Spell Effect handler should be declared as follows:
+
+```cpp
+``` 
+
+---
+
+### Spell End Handler
+
+
+The function implementing the Spell End handler should be declared as follows:
+
+```cpp
+``` 
+
+### On Hit Handler
+
+
+The function implementing the On Hit handler should be declared as follows:
+
+```cpp
+``` 
+
+---
+
+### Spell Refresh Handler
+
+
+The function implementing the Spell Refresh handler should be declared as follows:
+
+```cpp
+``` 
+
+---
+
+### Spell Subeffect Handler
+
+The function implementing the Spell Subeffect handler should be declared as follows:
+
+```cpp
+``` 
+
+---
+
+### Spell Type Handler
+
+
+The function implementing the Spell Effect handler should be declared as follows:
+
+```cpp
+``` 
 
 # Enums
 
