@@ -41,7 +41,7 @@ registrationAPI->applySpellTag(arrows_reflection_spell, TARGET_ONHIT_SPELL);
 
 ### linkDealDamageHandler
 
-This functions is used to link a spell to its Deal Damage handler. This handler will be triggered whenever the target affected by this spell's effect will take damage. The `Phase` parameter will determine the exact moment when this handler is triggered: before or after damage is applied.
+This functions is used to link a spell to its Deal Damage handler. This handler is triggered whenever the target affected by this spell takes damage. The `Phase` parameter will determine the exact moment when this handler is triggered: before or after damage is applied.
 
 **Parameters:**
 
@@ -111,9 +111,11 @@ registrationAPI->linkEndHandler(ignite_spell, &ignite_spellend_handler);
 
 ### linkOnHitHandler
 
-The On Hit handler is triggered whenever a creature affected with a spell linked to this handler makes a hit. Alternatively, this handler gets triggered when the creature affected was hit, provided the spell behavior was alternated by applying the spell tag `TARGET_ONHIT_SPELL`.
+This function is used to link a spell to the On Hit handler. It is triggered whenever a creature makes a hit, given the creature is currently under the effect of a spell linked to this handler.
 
-    registrationAPI->applySpellTag(arrows_reflection_spell, TARGET_ONHIT_SPELL);
+Alternatively, this handler gets triggered when the creature affected was hit, provided the spell behavior was alternated with applying the spell tag `TARGET_ONHIT_SPELL`.
+
+The `Phase` parameter will determine the exact phase of the damage calculation when this handler is triggered.
 
 **Parameters:**
 
@@ -185,7 +187,10 @@ registrationAPI->linkSubEffectHandler(static_spell, &static_sub_effect_handler);
 
 ### linkTypeHandler
 
-This function is used to link a spell to a corresponding Spell Type handler, which is used to link the spell with its Spell Type. In its turn the Spell Type  with its unique game logic known as Spell Job.
+This function is used to link a spell to a corresponding Spell Type handler. This handler is used to connect the unique instance of a spell to its Spell Type, which determines the spell general behavior (e. g. Fireball lvl. 20 is a spell, while Fireball is a Spell Type). 
+
+In its turn the Spell Type links the spell with the unique game logic known as Spell Job. Though most Spell Types possess distinct Spell Jobs,
+some Spell Types (first and foremost, governing aura spells) share the single Spell Job among each other.
 
 **Parameters:**
 
@@ -276,6 +281,11 @@ void __thiscall custom_spell_end_handler(SF_CGdSpell *_this, uint16_t spell_inde
 
 ### On Hit Handler
 
+The On Hit handler is triggered whenever a creature makes a hit, provided the creature is currently under the effect of a spell linked to this handler.
+
+Alternatively, this handler gets triggered when the creature affected was hit if the spell behavior was alternated with applying the spell tag `TARGET_ONHIT_SPELL`.
+
+The `Phase` parameter will determine the exact phase of the damage calculation when this handler is triggered.
 
 The function implementing the On Hit handler should be declared as follows:
 
