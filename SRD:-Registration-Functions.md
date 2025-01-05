@@ -154,6 +154,8 @@ registrationAPI->linkRefreshHandler(shield_wall_group_spell, &shield_wall_group_
 
 ### linkSubEffectHandler
 
+The Spell Subeffect handler can be used to nest an additional logic within the main logic of a spell.
+
 **Parameters:**
 
 `Spell`: Pointer to the `SFSpell` structure representing the spell.  
@@ -174,6 +176,8 @@ registrationAPI->linkSubEffectHandler(static_spell, &static_sub_effect_handler);
 ---
 
 ### linkTypeHandler
+
+The Spell Type handler is necessary to assign a spell its spell job. The spell job is a number which represents the core logic of a given spell type. Though mostly each spell type corresponds to an unique spell job, some spell types (e. g. spell types governing auras) share the single spell job with each other.
 
 **Parameters:**
 
@@ -216,7 +220,7 @@ SFSpell *ignite_spell = registrationAPI->registerSpell(242);
 SFSpell *shield_wall_spell = registrationAPI->registerSpell(SHIELD_WALL_LINE);
 ```
 
-## Handlers declaration
+## Handlers Declaration
 
 ### Deal Damage Handler
 
@@ -225,16 +229,24 @@ The Deal Damage Handler is called whenever a figure gets damaged, provided the a
 The function implementing the Deal Damage handler should be declared as follows:
 
 ```cpp
-uint16_t __thiscall interference_deal_damage_handler(SF_CGdFigureToolbox *_toolbox, uint16_t source, uint16_t target, uint16_t current_damage, uint16_t is_spell_damage, uint32_t is_ranged_damage, uint16_t spell_id)
+uint16_t __thiscall custom_spell_deal_damage_handler(SF_CGdFigureToolbox *_toolbox, uint16_t source, uint16_t target, uint16_t current_damage, uint16_t is_spell_damage, uint32_t is_ranged_damage, uint16_t spell_id)
+{
+return current_damage; // this handler obligatory has to return some value, otherwise the damage calculation gets unpredictable
+}
 ``` 
 
 ---
 
 ### Spell Effect Handler
 
+The Spell Effect handler is used to link a spell of a given type to a function which runs the main logic for a spell. 
+
 The function implementing the Spell Effect handler should be declared as follows:
 
 ```cpp
+void __thiscall custom_spell_effect_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+}
 ``` 
 
 ---
@@ -242,10 +254,17 @@ The function implementing the Spell Effect handler should be declared as follows
 ### Spell End Handler
 
 
+The Spell End handler is automatically called by engine when the spell has to be stopped, but hasn't been terminated in the right manner as part of Spell Effect handler.
+
 The function implementing the Spell End handler should be declared as follows:
 
 ```cpp
+void __thiscall custom_spell_end_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+}
 ``` 
+
+---
 
 ### On Hit Handler
 
@@ -253,35 +272,54 @@ The function implementing the Spell End handler should be declared as follows:
 The function implementing the On Hit handler should be declared as follows:
 
 ```cpp
+uint16_t __thiscall custom_spell_onhit_handler(SF_CGdFigureJobs *_this, uint16_t source_index, uint16_t target_index, uint16_t damage)
+{
+return damage; // this handler obligatory has to return some value, otherwise the damage calculation gets unpredictable
+}
 ``` 
 
 ---
 
 ### Spell Refresh Handler
 
+The Spell Refresh handler is used to determine whether the target has already been affected by a previous instance of the same spell or by another spell that provides a similar effect that interferes with the effect we are going to apply to the affected target. This handler is triggered with a wrapper function [spellAPI->checkCanApply(*SF_CGdSpell, spell_index)](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#checkcanapply) which is typically called within a Spell Effect handler during the initial tick.
 
 The function implementing the Spell Refresh handler should be declared as follows:
 
 ```cpp
+int __thiscall iceblade_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+return 1;
+}
 ``` 
 
 ---
 
 ### Spell Subeffect Handler
 
+The Spell Subeffect handler is used to nest an additional logic within the main logic of a spell.
+
 The function implementing the Spell Subeffect handler should be declared as follows:
 
 ```cpp
+void __thiscall custom_spell_sub_effect_handler(SF_CGDEffect *_this, uint16_t effect_index)
+{
+}
 ``` 
 
 ---
 
 ### Spell Type Handler
 
+The Spell Type handler is used to assign a spell its job, which defines the spell core logic. Additionally, the Spell Type handler can be used to initialize starting parameters of the spell such as current tick and so on.
 
-The function implementing the Spell Effect handler should be declared as follows:
+The function implementing the Spell Type handler should be declared as follows:
 
 ```cpp
+void __thiscall custom_spell_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    _this->active_spell_list[spell_index].spell_job = CUSTOM_JOB;
+}
 ``` 
 
 # Enums
