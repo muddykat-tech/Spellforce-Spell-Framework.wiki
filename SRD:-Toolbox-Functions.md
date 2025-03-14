@@ -23,7 +23,7 @@ This function extends a spell instance to another figure. It makes the game engi
 
 **Parameters:**
 
-`CGdFigureToolbox`: The pointer to the toolbox global object.
+`CGdFigureToolbox`: The pointer to the toolbox global object.  
 `figure_index`: The index of the figure to which the spell is added.  
 `spell_index`: The index of the spell being added.  
 
@@ -83,11 +83,11 @@ This function should be used instead of `dealDamage` when damage is going to be 
 
 **Parameters:**
 
-`CGdBuildingToolbox`: The pointer to the building toolbox global object.   
-`figure_id`: The ID of the figure that is dealing damage.  
-`building_id`: The ID of the structure that is receiving damage.  
-`damage`: The amount of damage to be dealt.  
-`is_spell_damage`: A flag indicating whether the damage is coming from a spell.  
+`CGdBuildingToolbox`: The pointer to the building toolbox global object.     
+`figure_id`: The ID of the figure that is dealing damage.    
+`building_id`: The ID of the structure that is receiving damage.    
+`damage`: The amount of damage to be dealt.    
+`is_spell_damage`: A flag indicating whether the damage is coming from a spell.    
 
 **Function Signature:**
 
@@ -114,13 +114,13 @@ This function is used in order to deal damage to a figure.
 
 **Parameters:**
 
-`CGdFigureToolbox`: The pointer to the toolbox global object. 
-`source_index`: The index of the figure that is dealing damage.  
-`target_index`: The index of the figure that is receiving damage.  
-`damage`: The amount of damage to be dealt.  
-`is_spell_damage`: A flag indicating whether the damage is from a spell.  
-`param5`: Currently unused. Pass it 0 for safety reasons.
-`param6`: Currently unused. Pass it 0 for safety reasons.  
+`CGdFigureToolbox`: The pointer to the toolbox global object.   
+`source_index`: The index of the figure that is dealing damage.    
+`target_index`: The index of the figure that is receiving damage.    
+`damage`: The amount of damage to be dealt.    
+`is_spell_damage`: A flag indicating whether the damage is from a spell.    
+`param5`: Currently unused. Pass it 0 for safety reasons.  
+`param6`: Currently unused. Pass it 0 for safety reasons.    
 
 **Function Signature:**
 
@@ -144,9 +144,9 @@ This function is used check whether the two figures are being friendly towards e
 
 **Parameters:**
 
-`CGdFigureToolbox`: The pointer to the toolbox global object.  
-`source_index`: The index of the source figure.  
-`target_index`: The index of the target figure.  
+`CGdFigureToolbox`: The pointer to the toolbox global object.    
+`source_index`: The index of the source figure.    
+`target_index`: The index of the target figure.    
 
 **Function Signature:**
 
@@ -157,7 +157,7 @@ uint16_t figuresCheckFriendly(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t so
 **Example Usage:**
 
 ```cpp
-bool isAlly = toolboxAPI->figuresCheckFriendly(_this->CGdFigureToolBox, source_index, target_index);
+uint16_t isAlly = toolboxAPI->figuresCheckFriendly(_this->CGdFigureToolBox, source_index, target_index);
 ```
 
 ---
@@ -170,9 +170,9 @@ This function is used check whether the two figures are being friendly towards e
 
 **Parameters:**
 
-`CGdFigureToolbox`: The pointer to the toolbox global object.
-`source_index`: The index of the source figure.  
-`target_index`: The index of the target figure.  
+`CGdFigureToolbox`: The pointer to the toolbox global object.  
+`source_index`: The index of the source figure.    
+`target_index`: The index of the target figure.    
 
 **Function Signature:**
 
@@ -183,7 +183,7 @@ uint16_t figuresCheckHostile(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t sou
 **Example Usage:**
 
 ```cpp
-bool isEnemy = toolboxAPI->figuresCheckHostile(_this->CGdFigureToolBox, source_index, target_index);
+uint16_t isEnemy = toolboxAPI->figuresCheckHostile(_this->CGdFigureToolBox, source_index, target_index);
 ```
 
 ---
@@ -196,9 +196,9 @@ This function is used check whether the two figures are neutral towards each oth
 
 **Parameters:**
 
-`CGdFigureToolbox`: The pointer to the toolbox global object. 
-`source_index`: The index of the source figure.  
-`target_index`: The index of the target figure.  
+`CGdFigureToolbox`: The pointer to the toolbox global object.   
+`source_index`: The index of the source figure.    
+`target_index`: The index of the target figure.    
 
 **Function Signature:**
 
@@ -209,7 +209,7 @@ uint16_t figuresCheckNeutral(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t sou
 **Example Usage:**
 
 ```cpp
-bool isNeutral = toolboxAPI->figuresCheckNeutral(_this->CGdFigureToolBox, source_index, target_index);
+uint16_t isNeutral = toolboxAPI->figuresCheckNeutral(_this->CGdFigureToolBox, source_index, target_index);
 ```
 
 ---
@@ -222,12 +222,12 @@ This function is used to make a figure play animation corresponding to the certa
 
 **Parameters:**
 
-`CGdFigureJobs`: The pointer to the figure jobs global object.
-`figure_id`: The ID of the figure for which the job is being set.  
-`new_job`: The ID of the job which must be assigned to the figure.  
-`param_3`: Currently unused. Pass it as 0 for safety reasons. 
-`param_4`: Currently unused. Pass it as 0 for safety reasons.  
-`param_5`: Currently unused. Pass it as 0 for safety reasons.  
+`CGdFigureJobs`: The pointer to the figure jobs global object.  
+`figure_id`: The ID of the figure for which the job is being set.    
+`new_job`: The ID of the job which must be assigned to the figure.    
+`param_3`: Currently unused. Pass it as 0 for safety reasons.   
+`param_4`: Currently unused. Pass it as 0 for safety reasons.    
+`param_5`: Currently unused. Pass it as 0 for safety reasons.    
 
 **Function Signature:**
 
@@ -251,11 +251,11 @@ This function finds the position closest to the sector and writes it to the vari
 
 **Parameters:**
 
-`_this`: The pointer to the world toolbox global object.
-`param_1`: The pointer to the starting coordinate from which to find the closest free position.  
-`param_2`: The pointer to the destination coordinate.  
-`sector`: The sector of the game world being considered for position finding.  
-`return_value`: The pointer where the closest free position will be stored.  
+`_this`: The pointer to the world toolbox global object.  
+`param_1`: The pointer to the starting coordinate from which to find the closest free position.    
+`param_2`: The pointer to the destination coordinate.    
+`sector`: The sector of the game world being considered for position finding.    
+`return_value`: The pointer where the closest free position will be stored.    
 
 **Function Signature:**
 
@@ -266,35 +266,42 @@ bool findClosestFreePosition(SF_CGdWorldToolBox* _this, SF_Coord *param_1, SF_Co
 **Example Usage:**
 
 ```cpp
-toolboxAPI->findClosestFreePosition(_this->CGdWorldToolBox, &summon_pos, &offset, sector, &real_pos)
+toolboxAPI->findClosestFreePosition(_this->CGdWorldToolBox, &summon_pos, &offset, sector, &real_pos);
 ```
 
 ---
 
 ### getFigureFromWorld
 
+**Description:**
+
+This function is used to retrieve the ID of a figure which occupies the specified X-Y coordinates. 
+
 **Parameters:**
 
 `CGdFigureToolbox`: The pointer to the world toolbox global object.  
-`param1`: First query parameter (specific usage should be clarified).  
-`param2`: Second query parameter (specific usage should be clarified).  
-`param3`: Third query parameter (specific usage should be clarified).  
+`posX`: The figure X position. 
+`posY`: The figure Y position. 
+`param3`: Currently unused. Pass it as 0 for safety.
 
 **Function Signature:**
 
 ```cpp
-uint16_t getFigureFromWorld(void *CGdWorldToolBox, uint16_t param1, uint16_t param2, uint32_t param3);
+uint16_t getFigureFromWorld(void *CGdWorldToolBox, uint16_t posX, uint16_t posY, uint32_t param3);
 ```
 
 **Example Usage:**
 
 ```cpp
-
+uint16_t target_index = toolboxAPI.getFigureFromWorld(_this->SF_CGdWorldToolBox, cell_x, cell_y, 0);
 ```
 
 ---
 
 ### getNextNode
+
+**Description:**
+
 
 **Parameters:**
 
@@ -310,12 +317,16 @@ uint16_t getNextNode(uint32_t *CGdDoubleLinkedList, uint16_t current_node);
 **Example Usage:**
 
 ```cpp
-
+spell_job_node = toolboxAPI->getNextNode(figureToolbox->CGdDoubleLinkedList, spell_job_node);
 ```
 
 ---
 
 ### getSpellIndexFromDLL
+
+**Description:**
+
+This function can be used to obtain the index of a spell by its starting node.
 
 **Parameters:**
 
@@ -331,19 +342,23 @@ uint16_t getSpellIndexFromDLL(uint32_t *CGdDoubleLinkedList, uint16_t spell_job_
 **Example Usage:**
 
 ```cpp
-
+uint16_t spell_index = toolboxAPI->getSpellIndexFromDLL((uint32_t*) _this->battleData.CGdDoubleLinkList, spell_node);
 ```
 
 ---
 
 ### getSpellIndexOfType
 
+**Description:**
+
+This function can be used to obtain the index of the spell of the given spell type. The function returns spell index of the first spell fitting the criteria, or 0 if there is no such spell.
+
 **Parameters:**
 
-`CGdFigureToolbox`: The pointer to the toolbox global object.
-`target_index`: The index of the target figure.  
-`spell_line`: The spell line for which the index is being queried.  
-`last_known_index`: The last known spell index.  
+`CGdFigureToolbox`: The pointer to the toolbox global object.   
+`target_index`: The index of the figure affected with the spell of the given type.  
+`spell_line`: The spell type ID to which the spell in query belongs.   
+`last_known_index`: The index of the last spell applied to the target figure. Better to pass it 0 for cases when you're unsure about.   
 
 **Function Signature:**
 
@@ -354,17 +369,21 @@ uint16_t getSpellIndexOfType(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t tar
 **Example Usage:**
 
 ```cpp
-
+uint16_t shield_wall_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, target_index, SHIELD_WALL_LINE, spell_index);
 ```
 
 ---
 
 ### hasAuraActive
 
+**Description:**
+
+This function can be used to check whether the figure is being the source of a spell with aura type currently.
+
 **Parameters:**
 
-`_this`: The pointer to the toolbox global object.
-`figure_id`: The index of the figure which aura we're checking.
+`_this`: The pointer to the toolbox global object.   
+`figure_id`: The index of the figure which we're checking for having aura active.
 
 **Function Signature:**
 
@@ -375,18 +394,22 @@ bool hasAuraActive (SF_CGdFigureToolbox *_this, uint16_t figure_id);
 **Example Usage:**
 
 ```cpp
-bool hasAura = (SF_CGdFigureToolbox *_this, uint16_t figure_id);
+bool hasAura = toolboxAPI->hasAuraActive(_this->SF_CGdFigureToolBox, source_index);
 ```
 
 ---
 
 ### hasSpellOnIt
 
+**Description:**
+
+This function can be used to check whether the figure is currently affected with a spell of the given spell type. It returns 0 (false) for the unaffected figure and 1 for figure under effect of the given spell.
+
 **Parameters:**
 
-`CGdFigureToolbox`: The pointer to the toolbox global object.
-`figure_index`: The index of the figure being checked for spells.  
-`spell_line_id`: The ID of the spell line being queried.  
+`CGdFigureToolbox`: The pointer to the toolbox global object.   
+`figure_index`: The index of the figure being checked for having the spell active.  
+`spell_line_id`: The spell type ID of the spell in check. 
 
 **Function Signature:**
 
@@ -397,16 +420,20 @@ uint32_t hasSpellOnIt(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t figure_ind
 **Example Usage:**
 
 ```cpp
-
+uint32 = hasShieldwall = toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, SHIELD_WALL_UNIVERSAL_LINE)
 ```
 
 ---
 ### isTargetable
 
+**Description:**
+
+This function is used to check whether the figure can be targeted with any actions, including attacks or spell casting.
+
 **Parameters:**
 
-`CGdFigureToolbox`: The pointer to the toolbox global object.
-`figure_index`: The index of the figure which we are checking for being targetable.
+`CGdFigureToolbox`: The pointer to the toolbox global object.    
+`figure_index`: The index of the figure which we are checking for being targetable.   
 
 **Function Signature:**
 
@@ -417,39 +444,75 @@ bool isTargetable(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t figure_index);
 **Example Usage:**
 
 ```cpp
+bool isTargetable =  toolboxAPI->isTargetable(_this->SF_CGdFigureToolBox, target_index);
+```
 
+---
+
+### isUnitMelee
+
+**Description:**
+
+This function can be used to check whether the unit 
+
+**Parameters:**
+
+`CGdFigureToolbox`: The pointer to the toolbox global object.   
+`figure_index`: The index of the figure which we are checking for being melee.   
+
+**Function Signature:**
+
+```cpp
+bool isTargetable(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t figure_index);
+```
+
+**Example Usage:**
+
+```cpp
+bool isMelee =  toolboxAPI->isUnitMelee(_this->SF_CGdFigureToolBox, target_index);
 ```
 
 ---
 
 ### removeSpellFromList
 
+**Description:**
+
+This function can be used to remove the spell from the target figure. The game engine will regard the figure as unaffected with the given instance of a spell. Please note, this function doesn't stop the spell. It only removes it from the list of active spells over the figure. 
+
+The spell logic will continue to execute each tick until the spell terminates itself with the `setEffectDone` command. Additionally, any effect previously applied to the target must be removed separately.
+
+
 **Parameters:**
 
-`CGdFigureToolbox`: The pointer to the toolbox global object.
-`param_1`: The first parameter related to the spell being removed (specific usage should be clarified).  
-`param_2`: The second parameter related to the spell being removed (specific usage should be clarified).  
+`CGdFigureToolbox`: The pointer to the toolbox global object.   
+`target_index`: The index of a figure from which the spell will be removed.   
+`spell_index`: The index of a spell which has to be removed from the figure.   
 
 **Function Signature:**
 
 ```cpp
-uint32_t removeSpellFromList(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t param_1, uint16_t param_2);
+uint32_t removeSpellFromList(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t target_index, uint16_t spell_index);
 ```
 
 **Example Usage:**
 
 ```cpp
-
+toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, target_index, spell_index);
 ```
 
 ---
 
 ### rescaleLevelStats
 
+**Description:**
+
+This function should be used to recalculate unit's statistics after any of its attributes have been modified with `addBonusMultToStatistic` command. It should be used in both cases: when the attribute has been altered and when it has been returned to its original state.
+
 **Parameters:**
 
-`CGdFigureToolbox`: The pointer to the toolbox global object.
-`figure_index`: The index of the figure whose statistics are to be adjusted.  
+`CGdFigureToolbox`: The pointer to the toolbox global object.   
+`figure_index`: The index of the figure which statistics have to be adjusted.  
 
 **Function Signature:**
 
@@ -460,5 +523,5 @@ void rescaleLevelStats(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t figure_in
 **Example Usage:**
 
 ```cpp
-
+toolboxAPI->rescaleLevelStats(_this->SF_CGdFigureToolBox, target_index);
 ```
