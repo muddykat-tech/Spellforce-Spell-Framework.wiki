@@ -260,9 +260,9 @@ This function is used to retrieve the ID of a figure which occupies the specifie
 **Parameters:**
 
 `CGdFigureToolbox`: The pointer to the world toolbox global object.  
-`posX`: The figure X position. 
-`posY`: The figure Y position. 
-`param3`: Currently unused. Pass it as 0 for safety.
+`posX`: The figure X position.  
+`posY`: The figure Y position.  
+`param3`: Currently unused. Pass it as 0 for safety.  
 
 **Function Signature:**
 
