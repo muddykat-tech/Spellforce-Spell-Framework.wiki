@@ -12,6 +12,8 @@ Spell Instance
 
 Spell Line
 
+Spell Node
+
 Spell Job
 
 Spell Info
@@ -51,6 +53,8 @@ Figure Action
 Figure Job
 
 Figure Statistic
+
+Toolbox
 
 Action
 
