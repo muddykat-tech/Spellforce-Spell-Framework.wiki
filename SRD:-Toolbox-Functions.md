@@ -17,8 +17,6 @@ This is done in the following way: ```toolboxAPI = sfsf->toolboxAPI;```
 
 ### addSpellToFigure
 
-**Description:**
-
 This function extends a spell instance to another figure. It makes the game engine regard both the source and new targets as affected by the same spell instance. The spell will be displayed in the UI of all affected units. Please note, this function does not automatically provide actual spell effect to the newly affected targets. In order to provide spell effect to them, the spell logic must be handled separately for each new target.
 
 **Parameters:**
@@ -42,8 +40,6 @@ toolboxAPI->addSpellToFigure(_this->SF_CGdFigureToolBox, target_index, spell_ind
 ---
 
 ### addUnit
-
-**Description:**
 
 This function is used to spawn a given unit in the game world. The function allows to specify the coordinates of a spawn, the figure's faction, figure's type and other parameters (see below). 
 
@@ -77,8 +73,6 @@ summon_index = toolboxAPI->addUnit(_this, real_pos.X, real_pos.Y, owner, creatur
 
 ### buildingDealDamage
 
-**Description:**
-
 This function should be used instead of `dealDamage` when damage is going to be dealt to a building.
 
 **Parameters:**
@@ -108,8 +102,6 @@ if (target.entity_type == 2)
 
 ### dealDamage
 
-**Description:**
-
 This function is used in order to deal damage to a figure. 
 
 **Parameters:**
@@ -138,8 +130,6 @@ toolboxAPI->dealDamage(_this->SF_CGdFigureToolBox, source_index, target_index, s
 
 ### figuresCheckFriendly
 
-**Description:**
-
 This function is used check whether the two figures are being friendly towards each other.
 
 **Parameters:**
@@ -163,8 +153,6 @@ uint16_t isAlly = toolboxAPI->figuresCheckFriendly(_this->CGdFigureToolBox, sour
 ---
 
 ### figuresCheckHostile
-
-**Description:**
 
 This function is used check whether the two figures are being friendly towards each other.
 
@@ -190,8 +178,6 @@ uint16_t isEnemy = toolboxAPI->figuresCheckHostile(_this->CGdFigureToolBox, sour
 
 ### figuresCheckNeutral
 
-**Description:**
-
 This function is used check whether the two figures are neutral towards each other.
 
 **Parameters:**
@@ -215,8 +201,6 @@ uint16_t isNeutral = toolboxAPI->figuresCheckNeutral(_this->CGdFigureToolBox, so
 ---
 
 ### figureSetNewJob
-
-**Description:**
 
 This function is used to make a figure play animation corresponding to the certain activity. The full list of Job IDs can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Figure-Functions#figurejobs).
 
@@ -245,8 +229,6 @@ toolboxAPI->figureSetNewJob(_this->CGdFigureJobs, target_index, kGdJobWalkToObje
 
 ### findClosestFreePosition
 
-**Description:**
-
 This function finds the position closest to the sector and writes it to the variable of your choice.
 
 **Parameters:**
@@ -273,8 +255,6 @@ toolboxAPI->findClosestFreePosition(_this->CGdWorldToolBox, &summon_pos, &offset
 
 ### getFigureFromWorld
 
-**Description:**
-
 This function is used to retrieve the ID of a figure which occupies the specified X-Y coordinates. 
 
 **Parameters:**
@@ -300,9 +280,6 @@ uint16_t target_index = toolboxAPI.getFigureFromWorld(_this->SF_CGdWorldToolBox,
 
 ### getNextNode
 
-**Description:**
-
-
 **Parameters:**
 
 `CGdDoubleLinkedList`: The pointer to the double linked list from which the next node is retrieved.  
@@ -323,8 +300,6 @@ spell_job_node = toolboxAPI->getNextNode(figureToolbox->CGdDoubleLinkedList, spe
 ---
 
 ### getSpellIndexFromDLL
-
-**Description:**
 
 This function can be used to obtain the index of a spell by its starting node.
 
@@ -348,8 +323,6 @@ uint16_t spell_index = toolboxAPI->getSpellIndexFromDLL((uint32_t*) _this->battl
 ---
 
 ### getSpellIndexOfType
-
-**Description:**
 
 This function can be used to obtain the index of the spell of the given spell type. The function returns spell index of the first spell fitting the criteria, or 0 if there is no such spell.
 
@@ -375,8 +348,6 @@ uint16_t shield_wall_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGd
 ---
 
 ### hasAuraActive
-
-**Description:**
 
 This function can be used to check whether the figure is being the source of a spell with aura type currently.
 
@@ -426,8 +397,6 @@ uint32 = hasShieldwall = toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, ta
 ---
 ### isTargetable
 
-**Description:**
-
 This function is used to check whether the figure can be targeted with any actions, including attacks or spell casting.
 
 **Parameters:**
@@ -451,8 +420,6 @@ bool isTargetable =  toolboxAPI->isTargetable(_this->SF_CGdFigureToolBox, target
 
 ### isUnitMelee
 
-**Description:**
-
 This function can be used to check whether the unit 
 
 **Parameters:**
@@ -475,8 +442,6 @@ bool isMelee =  toolboxAPI->isUnitMelee(_this->SF_CGdFigureToolBox, target_index
 ---
 
 ### removeSpellFromList
-
-**Description:**
 
 This function can be used to remove the spell from the target figure. The game engine will regard the figure as unaffected with the given instance of a spell. Please note, this function doesn't stop the spell. It only removes it from the list of active spells over the figure. 
 
@@ -507,7 +472,9 @@ toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, target_index, spell_
 
 **Description:**
 
-This function should be used to recalculate unit's statistics after any of its attributes have been modified with `addBonusMultToStatistic` command. It should be used in both cases: when the attribute has been altered and when it has been returned to its original state.
+This function should be used to recalculate unit's statistics after any of its attributes have been modified with `addBonusMultToStatistic` command. 
+
+This function should be used in both cases: when the attribute has been altered and when it has been returned to its original state.
 
 **Parameters:**
 
