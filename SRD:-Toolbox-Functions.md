@@ -420,7 +420,7 @@ bool isTargetable =  toolboxAPI->isTargetable(_this->SF_CGdFigureToolBox, target
 
 ### isUnitMelee
 
-This function can be used to check whether the unit 
+This function can be used to check whether the unit fights in melee only. The function returns **false** if the unit fights in ranged and melee, and **true** if the unit fights in melee only.
 
 **Parameters:**
 
@@ -474,7 +474,7 @@ toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, target_index, spell_
 
 This function should be used to recalculate unit's stats (health, mana, etc.) after any of its attributes have been modified with `addBonusMultToStatistic` command. 
 
-This function should be used in both cases: when the attribute has been altered and when it has been returned to its original state.
+This function should be used in both cases: when the attribute has been altered and when it has been returned to its original value.
 
 **Parameters:**
 
