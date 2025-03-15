@@ -15,82 +15,17 @@ This is done in the following way: ```aiAPI = sfsf->aiAPI;```
 
 # Functions
 
-### getTargetAction
+### AC60AddOrGetEntity
 
 **Parameters:**
 
-`figure`: Pointer to the figure for which the action is being retrieved.   
-`action`: Pointer to the action being targeted.   
-`figure_id`: ID of the figure.
+`_autoclass60`: Pointer to the autoclass.   
+`entity_index`: Index of the entity.
 
 **Function Signature:**
 
 ```cpp
-SF_SGtFigureAction *getTargetAction(SF_CGdFigure *figure, SF_SGtFigureAction *action, uint16_t figure_id);
-```
-
-**Example Usage:**
-
-```cpp
-
-```
-
----
-
-### getFigureAction
-
-**Parameters:**
-
-`figure`: Pointer to the figure from which the action is being retrieved.   
-`action`: Pointer to the action being referenced.   
-`figure_id`: ID of the figure.   
-`action_index`: Index of the action in the figure's actions.
-
-**Function Signature:**
-
-```cpp
-SF_SGtFigureAction *getFigureAction(SF_CGdFigure *figure, SF_SGtFigureAction *action, uint16_t figure_id, uint8_t action_index);
-```
-
-**Example Usage:**
-
-```cpp
-
-```
-
----
-
-### setAICurrentActionRanking
-
-**Parameters:**
-
-`_this`: Pointer to the battle development global object.   
-`rank`: The rank to be assigned to the action. 
-
-**Function Signature:**
-
-```cpp
-void setAICurrentActionRanking(SF_CGdBattleDevelopment *_this, int rank);
-```
-
-**Example Usage:**
-
-```cpp
-
-```
-
----
-
-### getAICurrentActionRanking
-
-**Parameters:**
-
-`_this`: Pointer to the battle development global object. 
-
-**Function Signature:**
-
-```cpp
-int getAICurrentActionRanking(SF_CGdBattleDevelopment *_this);
+void *AC60AddOrGetEntity(void *_autoclass60, uint16_t entity_index);
 ```
 
 **Example Usage:**
@@ -145,16 +80,17 @@ void getActionStats(SF_CGdBattleDevelopment *_this, uint16_t *minRange, uint16_t
 
 ---
 
-### isAIVectorEmpty
+
+### getAICurrentActionRanking
 
 **Parameters:**
 
-`_this`: Pointer to the global object.
+`_this`: Pointer to the battle development global object. 
 
 **Function Signature:**
 
 ```cpp
-bool isAIVectorEmpty(void *_this);
+int getAICurrentActionRanking(SF_CGdBattleDevelopment *_this);
 ```
 
 **Example Usage:**
@@ -248,17 +184,19 @@ uint16_t getCastType(void* resource, uint16_t spellID);
 
 ---
 
-### AC60AddOrGetEntity
+### getFigureAction
 
 **Parameters:**
 
-`_autoclass60`: Pointer to the autoclass.   
-`entity_index`: Index of the entity.
+`figure`: Pointer to the figure from which the action is being retrieved.   
+`action`: Pointer to the action being referenced.   
+`figure_id`: ID of the figure.   
+`action_index`: Index of the action in the figure's actions.
 
 **Function Signature:**
 
 ```cpp
-void *AC60AddOrGetEntity(void *_autoclass60, uint16_t entity_index);
+SF_SGtFigureAction *getFigureAction(SF_CGdFigure *figure, SF_SGtFigureAction *action, uint16_t figure_id, uint8_t action_index);
 ```
 
 **Example Usage:**
@@ -313,6 +251,48 @@ SF_Coord *getPositionToCastEnemy(SF_CGdBattleDevelopment *_this, SF_Coord *param
 
 ---
 
+### getTargetAction
+
+**Parameters:**
+
+`figure`: Pointer to the figure for which the action is being retrieved.   
+`action`: Pointer to the action being targeted.   
+`figure_id`: ID of the figure.
+
+**Function Signature:**
+
+```cpp
+SF_SGtFigureAction *getTargetAction(SF_CGdFigure *figure, SF_SGtFigureAction *action, uint16_t figure_id);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### isAIVectorEmpty
+
+**Parameters:**
+
+`_this`: Pointer to the global object.
+
+**Function Signature:**
+
+```cpp
+bool isAIVectorEmpty(void *_this);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
 ### isUnknownWorldFeature
 
 **Parameters:**
@@ -329,6 +309,27 @@ SF_Coord *getPositionToCastEnemy(SF_CGdBattleDevelopment *_this, SF_Coord *param
 
 ```cpp
 bool isUnknownWorldFeature(SF_CGdWorldToolBox *toolBox, uint16_t figure_index, SF_Coord *param2, SF_Coord *param3, uint32_t param4, SF_Coord *param5, uint16_t param6);
+```
+
+**Example Usage:**
+
+```cpp
+
+```
+
+---
+
+### setAICurrentActionRanking
+
+**Parameters:**
+
+`_this`: Pointer to the battle development global object.   
+`rank`: The rank to be assigned to the action. 
+
+**Function Signature:**
+
+```cpp
+void setAICurrentActionRanking(SF_CGdBattleDevelopment *_this, int rank);
 ```
 
 **Example Usage:**
