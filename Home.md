@@ -4,9 +4,15 @@ https://muddykat-tech.github.io/Spellforce-Spell-Framework/
 
 API Documentation:
 ## Table of Contents
-1. [Effect Functions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Effect-Functions)
-2. [Registration Fucntions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Registration-Functions)
-3. [Spell Functions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions)
+1. [AI Functions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-AI-Functions)
+2. [Effect Functions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Effect-Functions)
+3. [Figure Functions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Figure-Functions)
+4. [General helpers](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-General-Helpers-(under-construction))
+5. [Glossary](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Glossary-(Under-construction))
+6. [Iterator Functions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Iterator-Functions)
+7. [Registration Fucntions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Registration-Functions)
+8. [Spell Functions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions)
+9. [Toolbox Functions](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Toolbox-Functions)
 
 ## How to:
 
