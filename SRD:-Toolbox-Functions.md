@@ -43,7 +43,7 @@ toolboxAPI->addSpellToFigure(_this->SF_CGdFigureToolBox, target_index, spell_ind
 
 This function is used to spawn a given unit in the game world. The function allows to specify the coordinates of a spawn, the figure's faction, figure's type and other parameters (see below). 
 
-Once the function is completed, it returns the target index of a spawned figure. 
+Once the function is completed, it will return the target index of a spawned unit. 
 
 **Parameters:**
 
@@ -73,7 +73,7 @@ summon_index = toolboxAPI->addUnit(_this, real_pos.X, real_pos.Y, owner, creatur
 
 ### buildingDealDamage
 
-This function should be used instead of `dealDamage` when damage is going to be dealt to a building.
+This function is used to deal damage to a building. This function works the same as `dealDamage`, but must be used instead of `dealDamage` when damage targets a building.
 
 **Parameters:**
 
@@ -81,7 +81,7 @@ This function should be used instead of `dealDamage` when damage is going to be 
 `figure_id`: The ID of the figure that is dealing damage.    
 `building_id`: The ID of the structure that is receiving damage.    
 `damage`: The amount of damage to be dealt.    
-`is_spell_damage`: A flag indicating whether the damage is coming from a spell.    
+`is_spell_damage`: A flag indicating whether the damage delivered should be regarded as spell damage. 
 
 **Function Signature:**
 
@@ -102,7 +102,7 @@ if (target.entity_type == 2)
 
 ### dealDamage
 
-This function is used in order to deal damage to a figure. 
+This function is used in order to deal damage to a figure. This function works only to deal damage to units. In order to damage a building, you should use `buildingDealDamage` instead. 
 
 **Parameters:**
 
@@ -110,7 +110,7 @@ This function is used in order to deal damage to a figure.
 `source_index`: The index of the figure that is dealing damage.    
 `target_index`: The index of the figure that is receiving damage.    
 `damage`: The amount of damage to be dealt.    
-`is_spell_damage`: A flag indicating whether the damage is from a spell.    
+`is_spell_damage`: A flag indicating whether the damage delivered should be regarded as spell damage.  
 `param5`: Currently unused. Pass it 0 for safety reasons.  
 `param6`: Currently unused. Pass it 0 for safety reasons.    
 
@@ -130,7 +130,7 @@ toolboxAPI->dealDamage(_this->SF_CGdFigureToolBox, source_index, target_index, s
 
 ### figuresCheckFriendly
 
-This function is used check whether the two figures are being friendly towards each other.
+This function is used check whether two figures are friendly towards each other. This function will return **true** if figures belong to the same faction and **false** for all other cases.
 
 **Parameters:**
 
@@ -154,7 +154,7 @@ uint16_t isAlly = toolboxAPI->figuresCheckFriendly(_this->CGdFigureToolBox, sour
 
 ### figuresCheckHostile
 
-This function is used check whether the two figures are being friendly towards each other.
+This function is used check whether two figures are being hostile towards each other. This function will return **true** if figures are hostile to each other and **false** for all other cases.
 
 **Parameters:**
 
@@ -178,7 +178,7 @@ uint16_t isEnemy = toolboxAPI->figuresCheckHostile(_this->CGdFigureToolBox, sour
 
 ### figuresCheckNeutral
 
-This function is used check whether the two figures are neutral towards each other.
+This function is used check whether the two figures are neutral towards each other. This function will return **true** if figures belong to different factions, but aren't hostile to each other and **false** for all other cases.
 
 **Parameters:**
 
@@ -273,7 +273,7 @@ uint16_t getFigureFromWorld(void *CGdWorldToolBox, uint16_t posX, uint16_t posY,
 **Example Usage:**
 
 ```cpp
-uint16_t target_index = toolboxAPI.getFigureFromWorld(_this->SF_CGdWorldToolBox, cell_x, cell_y, 0);
+uint16_t target_index = toolboxAPI->getFigureFromWorld(_this->SF_CGdWorldToolBox, cell_x, cell_y, 0);
 ```
 
 ---
@@ -349,12 +349,12 @@ uint16_t shield_wall_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGd
 
 ### hasAuraActive
 
-This function can be used to check whether the figure is being the source of a spell with aura type currently.
+This function can be used to check whether the figure is currently being the source of any spell with aura type.
 
 **Parameters:**
 
 `_this`: The pointer to the toolbox global object.   
-`figure_id`: The index of the figure which we're checking for having aura active.
+`figure_id`: The index of the figure which we're checking for having active aura.
 
 **Function Signature:**
 
@@ -391,7 +391,7 @@ uint32_t hasSpellOnIt(SF_CGdFigureToolbox *CGdFigureToolbox, uint16_t figure_ind
 **Example Usage:**
 
 ```cpp
-uint32 = hasShieldwall = toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, SHIELD_WALL_UNIVERSAL_LINE)
+uint32 = hasShieldwall = toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, SHIELD_WALL_UNIVERSAL_LINE);
 ```
 
 ---
@@ -472,7 +472,7 @@ toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, target_index, spell_
 
 **Description:**
 
-This function should be used to recalculate unit's statistics after any of its attributes have been modified with `addBonusMultToStatistic` command. 
+This function should be used to recalculate unit's stats (health, mana, etc.) after any of its attributes have been modified with `addBonusMultToStatistic` command. 
 
 This function should be used in both cases: when the attribute has been altered and when it has been returned to its original state.
 
