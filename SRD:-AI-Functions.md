@@ -339,3 +339,23 @@ void setAICurrentActionRanking(SF_CGdBattleDevelopment *_this, int rank);
 ```
 
 # Types
+
+### CGdAIBattleData
+
+```cpp
+    SF_CGdBuilding *CGdBuilding;                /**< Pointer to the building data. */
+    void *CGdBuildingToolBox;                   /**< ToolBox for managing building-related operations. */
+    SF_CGdFigure *CGdFigure;                    /**< Pointer to the Global Figure data structure . */
+    SF_CGdFigureJobs *CGdFigureJobs;            /**< Pointer to the Global Figure Job data structure. */
+    SF_CGdFigureToolbox *CGdFigureToolBox;      /**< Toolbox for figure-related operations. */
+```
+
+
+### SF_CGdBattleDevelopment
+```cpp
+{
+    void *vfTable;                  /**< Virtual function table pointer. */
+    void *battleFactory;            /**< Pointer to the battle factory object. */
+    CGdAIBattleData battleData;     /**< Detailed AI battle data. */
+} 
+```
