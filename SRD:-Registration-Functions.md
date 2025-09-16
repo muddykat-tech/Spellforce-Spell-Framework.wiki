@@ -208,6 +208,32 @@ registrationAPI->linkTypeHandler(ignite_spell, &ignite_spelltype_handler);
 
 ---
 
+### registerBuilding
+
+This function registers the building within the Spellforce Framework and makes the game load the building data from its json file. 
+
+**Note**: it is impossible to add new buildings into game data, because the number of building types it remembers is hardcoded to be 213. Therefore, custom buildings can be added only as separate json files. 
+
+It's necessary to call this function during mod registration, because this is the only way to make the game see the building which doesn't exist within game data.
+
+**Parameters:**
+
+`json_name`: The json filename which contains building parameters such as health, resource costs, faction and defines building collisions. The json must be placed in `sfsf/%modname%/buildings/` folder. The filename must be passed as argument without extenstion (w/o `.json`).
+
+**Function Signature:**
+
+```cpp
+SFBuilding *registerBuilding(const char* json_name);
+```
+
+**Example Usage:**
+
+```cpp
+SFBuilding *dwarf_tower = registrationAPI->registerBuilding("dwarf_hammer_tower");
+```
+
+---
+
 ### registerSpell
 
 This function registers the spell within the Spellforce Framework, making the spell visible for the framework. This means that whenever game event related to the spell occurs, the framework triggers the corresponding Spell handler, provided the handler was linked to the spell before.
