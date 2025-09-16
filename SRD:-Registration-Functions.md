@@ -63,7 +63,7 @@ registrationAPI->linkDealDamageHandler(interference_spell, &interference_deal_da
 ---
 
 ### linkEffectHandler
-
+d
 This function is used to link a spell to the handler which implements its game logic. 
 
 **Parameters:**
@@ -212,13 +212,17 @@ registrationAPI->linkTypeHandler(ignite_spell, &ignite_spelltype_handler);
 
 This function registers the building within the Spellforce Framework and makes the game load the building data from its json file. 
 
-**Note**: it is impossible to add new buildings into game data, because the number of building types it remembers is hardcoded to be 213. Therefore, custom buildings can be added only as separate json files. 
+**Note**: it is impossible to add new buildings into game data, because the number of building types it knows is hardcoded to be 213. Therefore, custom buildings can be added only as separate json files. 
 
 It's necessary to call this function during mod registration, because this is the only way to make the game see the building which doesn't exist within game data.
 
 **Parameters:**
 
-`json_name`: The json filename which contains building parameters such as health, resource costs, faction and defines building collisions. The json must be placed in `sfsf/%modname%/buildings/` folder. The filename must be passed as argument without extenstion (w/o `.json`).
+`json_name`: The json filename which contains building parameters such as health, resource costs, faction and defines building collisions. 
+
+The building data must be placed in `sfsf/%modname%/buildings/` folder. It must be file of .json extension.
+
+The filename must be passed as argument without extenstion (w/o `.json`).
 
 **Function Signature:**
 
