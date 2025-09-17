@@ -253,6 +253,29 @@ toolboxAPI->findClosestFreePosition(_this->CGdWorldToolBox, &summon_pos, &offset
 
 ---
 
+### getDistance
+
+This function is used to obtain the distance between two points in the world.
+
+**Parameters:**
+
+`pointA`: The pointer to SF_Coord variable that stores the X-Y coordinates of the first point.
+`pointB`: The pointer to SF_Coord variable that stores the X-Y coordinates of the second point.
+
+**Function Signature:**
+
+```cpp
+uint32_t getDistance(SF_Coord *pointA, SF_Coord *pointB);
+```
+
+**Example Usage:**
+
+```cpp
+uint16_t distance = toolboxAPI->getDistance(&tower_position, &target_position);
+```
+
+---
+
 ### getFigureFromWorld
 
 This function is used to retrieve the ID of a figure which occupies the specified X-Y coordinates. 
