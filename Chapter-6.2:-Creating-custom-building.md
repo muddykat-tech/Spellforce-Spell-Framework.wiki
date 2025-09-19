@@ -18,8 +18,20 @@ The JSON possesses following fields:
 
 | Field       | Description | Acceptable values |
 | ----------- | ----------- | ----------- |
-| building_required      | Title       |
-| can_enter   | Text        |
+| building_required      | The ID of building which you must have built before in order to construct. Vanilla buildings within *GameData.cff* occupy numbers in range 1-213, and custom buildings can have any number higher than that, provided this number isn't already taken       |
+| can_enter   | This boolean defines whether units can enter the building        | True if unit can enter the building |
+| center_x      | The center of model rotation along X axis       |
+| center_y  | The center of model rotation along Y axis        |
+| collision_count      | This field determines whether the building is subject to collisions. | 0 when the building doesn't have collision, and always 1 when it does |
+| Collisions  | This field contains an array of coordinates (points) that outline the collision boundary of the buildings.  | Array of objects containing X, Y values represented as integers |
+| description_id | |
+| flags | |
+| health | |
+| id | |
+| name_id | |
+| race | |
+| resources | |
+| slot_count | An amount of units which can enter the tower | Integer, 0 and above |
 
 # Lua Scripts
 
@@ -53,6 +65,10 @@ Then you should open the `modding\script` folder and find file named `sql_buildi
 ```sql
 [214] = {mesh={"building_dwarf_tower_hammer", }, selectionscaling=5},
 ```
-This line would link the building with its model. The mesh name should match the mesh filename spelled without .msb extension.
+This line would assign the building its unique ID, as well as link the building with its model. The number in square brackets must be 214 or higher, because IDs in 1-213 range are used by vanilla buildings. 
+
+The mesh name should match the mesh filename spelled without .msb extension.
+
+Selection scaling can be anything below 20, because otherwise the tower would get overtly big.
 
 # GameData.cff
