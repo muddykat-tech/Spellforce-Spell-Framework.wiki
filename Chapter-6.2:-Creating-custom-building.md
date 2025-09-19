@@ -6,7 +6,7 @@ This chapter explains how to initialize a custom tower and assign it a custom AI
 
 The building appearance is assembled of three kinds of assets: 3D model, textures, animations. The assets should be placed in folders `mesh`, `texture`, `animation` within the Spellforce main folder respectively.
 
-The dwarf tower assets can be downloaded in [example folder.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/indev/examples/dwarf_tower/assets.7z)
+The handful set of assets designed specifically for this example can be downloaded [here.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/indev/examples/dwarf_tower/assets.7z)
 
 # JSON
 
@@ -24,13 +24,13 @@ The JSON possesses following fields:
 | center_y  | The center of model rotation along Y axis        |
 | collision_count      | This field determines whether the building is subject to collisions. | 0 when the building doesn't have collision, and always 1 when it does |
 | Collisions  | This field contains an array of coordinates (points) that outline the collision boundary of the buildings.  | Array of objects containing X, Y values represented as integers |
-| description_id | |
-| flags | |
-| health | |
-| id | |
-| name_id | |
-| race | |
-| resources | |
+| description_id | The link to record within text data storing building description | Integer |
+| flags | | Integer |
+| health | The building maximum amount of health | Integer above 0 |
+| id | The building ID. Should be anything above 214, since range 1-213 is occupied by vanilla buildings | Integer, 214 and above | 
+| name_id | The link to record within text data storing building name | Integer |
+| race | The ID of a faction to which the building belongs to. More IDs can be checked with GameData editor in section 2022 "Race stats" | 1 - humans, 2 - dwarves, 3 - elves, 4 - trolls, 5 - orcs, 6 - dark elves. |
+| resources | An object containing array named "list", which stores resource costs described as integer "amount" and string "type". Also contains field number specifying number of resources kinds (?) required to construct the building.   | ```"resources": { list: [ { "amount": 200, "type": stone } ], "number": 1``` } |
 | slot_count | An amount of units which can enter the tower | Integer, 0 and above |
 
 # Lua Scripts
