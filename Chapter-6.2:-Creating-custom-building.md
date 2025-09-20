@@ -18,17 +18,17 @@ The JSON possesses following fields:
 
 | Field       | Description | Acceptable values |
 | ----------- | ----------- | ----------- |
-| building_required      | The ID of building which you must have built before in order to construct. Vanilla buildings within *GameData.cff* occupy numbers in range 1-213, and custom buildings can have any number higher than that, provided this number isn't already taken       | Integer |
-| can_enter   | This boolean defines whether units can enter the building        | True if unit can enter the building |
-| center_x      | The center of model rotation along X axis       |
-| center_y  | The center of model rotation along Y axis        |
+| building_required      | The ID of building which you must have built before in order to construct. Vanilla buildings within *GameData.cff* occupy numbers in range 1-213, and custom buildings can have any number higher than that, provided this number isn't already taken.       | Integer |
+| can_enter   | This boolean defines whether units can enter the building.        | True if unit is allowed to enter into the building. |
+| center_x      | The center of model rotation along X axis.       |
+| center_y  | The center of model rotation along Y axis.        |
 | collision_count      | This field determines whether the building is subject to collisions. | 0 when the building doesn't have collision, and always 1 when it does |
-| Collisions  | This field contains an array of coordinates (points) that outline the collision boundary of the buildings.  | Array of objects containing X, Y values represented as integers |
-| description_id | The link to record within text data storing building description | Integer |
+| Collisions  | This field contains an array of coordinates (points) that outline the collision boundary of the buildings.  | Array of points defined with X, Y values represented as integers. Also, "collisions" object has got "shadow" property which accepts values "true" or "false". |
+| description_id | The ID of a text data record that stores building description. | Integer |
 | flags | | Integer |
-| health | The building maximum amount of health | Integer above 0 |
-| id | The building ID. Should be anything above 214, since range 1-213 is occupied by vanilla buildings | Integer, 214 and above | 
-| name_id | The link to record within text data storing building name | Integer |
+| health | The building maximum amount of health. | Integer above 0 |
+| id | The building ID. Should be anything above 213, since range 1-213 is occupied by vanilla buildings. | Integer, 214 and above | 
+| name_id | The ID of a text data record that stores building name. | Integer |
 | race | The ID of a faction to which the building belongs to. More IDs can be checked with GameData editor in section 2022 "Race stats" | 1 - humans, 2 - dwarves, 3 - elves, 4 - trolls, 5 - orcs, 6 - dark elves. |
 | resources | An object containing array named "list", which stores resource costs described as integer "amount" and string "type". Also contains field number specifying number of resources kinds (?) required to construct the building.   | ```"resources": { list: [ { "amount": 200, "type": stone } ], "number": 1``` } |
 | slot_count | An amount of units which can enter the tower | Integer, 0 and above |
