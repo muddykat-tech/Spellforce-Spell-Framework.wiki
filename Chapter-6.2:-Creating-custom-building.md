@@ -2,13 +2,13 @@ This chapter explains how to initialize a custom tower and assign it a custom AI
 
 
 
-# Assets
+# Adding Assets
 
 The building appearance is assembled of three kinds of assets: 3D model, textures, animations. The assets should be placed in folders `mesh`, `texture`, `animation` within the Spellforce main folder respectively.
 
 The handful set of assets designed specifically for this example can be downloaded [here.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/indev/examples/dwarf_tower/assets.7z)
 
-# JSON
+# Making JSON for building parameters
 
 The building game data can be represented as JSON file. It contains building parameters, and its collisions. The most convenient way to create JSON is to get template, and customize it according to mod needs.
 
@@ -18,7 +18,7 @@ The JSON possesses following fields:
 
 | Field       | Description | Acceptable values |
 | ----------- | ----------- | ----------- |
-| building_required      | The ID of building which you must have built before in order to construct. Vanilla buildings within *GameData.cff* occupy numbers in range 1-213, and custom buildings can have any number higher than that, provided this number isn't already taken       |
+| building_required      | The ID of building which you must have built before in order to construct. Vanilla buildings within *GameData.cff* occupy numbers in range 1-213, and custom buildings can have any number higher than that, provided this number isn't already taken       | Integer |
 | can_enter   | This boolean defines whether units can enter the building        | True if unit can enter the building |
 | center_x      | The center of model rotation along X axis       |
 | center_y  | The center of model rotation along Y axis        |
@@ -33,7 +33,7 @@ The JSON possesses following fields:
 | resources | An object containing array named "list", which stores resource costs described as integer "amount" and string "type". Also contains field number specifying number of resources kinds (?) required to construct the building.   | ```"resources": { list: [ { "amount": 200, "type": stone } ], "number": 1``` } |
 | slot_count | An amount of units which can enter the tower | Integer, 0 and above |
 
-# Lua Scripts
+# Editing Lua Scripts
 
 The scripts which register game objects are stored complied within game files. However, if you've downloaded the Spellforce beta version, there will be a folder called `modding` within the Spellforce main folder. This folder contains decompiled scripts. Those scripts can be edited in order add new models, animations, spell visual effects and so on. 
 
@@ -47,7 +47,9 @@ SpellEffect
   hit = "ThrowHammerTower"
 }
 ```
-Then you should open `object_effect_test.lua` in the same folder. Scroll down and add the following lines to it.
+This would associate specific Spell Type (line = 249) with visual effect.
+
+Then you should open `object_effect_test.lua` in the same folder. Scroll down and insert the following lines below.
 ```lua
 NewMovie(1)
 Translation { min = {0,0,0} }
@@ -61,6 +63,8 @@ NewObject{mesh=flics.hammer,  movie=pMovie, restriction=kDrwCsProjectile, bone=k
 EffectSave("ThrowHammerTower")
 ```
 
+Those lines determine the visual effect which was linked to Spell Type governing Hammer Throw in previous paragraph.
+
 Then you should open the `modding\script` folder and find file named `sql_building.lua` inside. Scroll its down and add the following line below the "blade tower" numbered 213.
 ```sql
 [214] = {mesh={"building_dwarf_tower_hammer", }, selectionscaling=5},
@@ -69,6 +73,6 @@ This line would assign the building its unique ID, as well as link the building 
 
 The mesh name should match the mesh filename spelled without .msb extension.
 
-Selection scaling can be anything below 20, because otherwise the tower would get overtly big.
+Selection scaling essentially can be anything below 20. The number can go higher, but it would make the building overtly big.
 
-# GameData.cff
+# Editing GameData.cff
