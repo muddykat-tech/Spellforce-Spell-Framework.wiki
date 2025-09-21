@@ -264,7 +264,7 @@ SFSpell *ignite_spell = registrationAPI->registerSpell(242);
 SFSpell *shield_wall_spell = registrationAPI->registerSpell(SHIELD_WALL_LINE);
 ```
 
-## Handlers Declaration
+## Handler Declarations
 
 ### Deal Damage Handler
 
