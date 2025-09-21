@@ -37,7 +37,7 @@ The JSON possesses following fields:
 
 The scripts which register game objects are stored complied within game files. However, if you've downloaded the Spellforce beta version, there will be a folder called `modding` within the Spellforce main folder. This folder contains decompiled scripts. Those scripts can be edited in order add new models, animations, spell visual effects and so on. 
 
-Open the `modding` folder and then the `\object` subfolder. Open `object_effect_register.lua` inside of it. Scroll to the bottom and add the following lines. 
+Open the `modding` folder and then the `\object` subfolder. Open `object_effect_register.lua` inside of it. Find the line `SpellEffect{line=kGdSpellLineWaveOfIce,			cast="CastIce",		resolve="ResolveIce",				projectile="WaveIce"}` and place the following lines below it: 
 
 ```lua
 SpellEffect
@@ -66,13 +66,21 @@ EffectSave("ThrowHammerTower")
 Those lines determine the visual effect which was linked to Spell Type governing Hammer Throw in previous paragraph.
 
 Then you should open the `modding\script` folder and find file named `sql_building.lua` inside. Scroll its down and add the following line below the "blade tower" numbered 213.
-```sql
-[214] = {mesh={"building_dwarf_tower_hammer", }, selectionscaling=5},
+```lua
+[214] = {mesh={"building_dwarf_hammer_tower", "building_dwarf_forge_decal", "building_dwarf_forge_frame", }, selectionscaling=3},
 ```
 This line would assign the building its unique ID, as well as link the building with its model. The number in square brackets must be 214 or higher, because IDs in 1-213 range are used by vanilla buildings. 
 
 The mesh name should match the mesh filename spelled without .msb extension.
 
 Selection scaling essentially can be anything below 20. The number can go higher, but it would make the building overtly big.
+
+Find file name `sql_unit.lua` inside. Navigate down and add the following line below of Bergteufel numbered 2996:
+
+```lua
+[2997] = {r=255, g=255, b=255, a=255, name="AI dwarf hammer thrower (DO NOT PLACE)"},
+```
+
+Number 2997 corresponds to ID of the unit which is going to be attached to the tower. If you have mods which add custom units to the game, then this number can be any other. It's only important for it to match with the dwarf hammer thrower within *GameData.cff*.
 
 # Editing GameData.cff
