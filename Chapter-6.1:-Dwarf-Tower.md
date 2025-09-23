@@ -31,9 +31,9 @@ For this example we're going to create a custom tower for the Dwarves race. The 
 
 Also, this example is still going to be related with making custom spells, because in Spellforce tower projectiles are simulated with attacking spells in most cases. Hence, we would need to create custom spell type and a spell which deals damage to the target. The damage will have type physical, so we'd also learn how to simulate physical attacks when they're actually made with spell.
 
-Creating custom building requires a lot of preparatory work made with `GameData.cff` and with other game files.  We recommend to visit [the second part of this chapter](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-6.2:-Creating-Custom-Building) where all necessary steps are explained.
+Creating custom building requires a lot of preparatory work made with `GameData.cff` and with other game files.  We recommend to visit [the second part of this chapter](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-6.2:-Creating-Custom-Building) where all necessary steps are explained in detail.
 
-In short, in order to add a custom building to the game you need to complete the following steps:
+Listing it here, in order to add a custom building to the game you need to complete the following steps:
 
 * You should create a new Spell Type for the Hammer Throw spell in GameData.cff
 
@@ -51,7 +51,9 @@ In short, in order to add a custom building to the game you need to complete the
 
 * You should create (duplicate from vanilla units assigned to towers) a unit that will run dwarf tower AI in GameData.cff
 
-Because it's a lot of tedious and soporific work, you can simply obtain necessary files here (sorry, not yet). Also we've prepared game data dependency which you can simply merge with GameData.cff and get spell, project and a unit altogether. Please, make sure there are no conflicts with other mods when merging the files.
+Because it's a lot of tedious and soporific work, you can simply obtain necessary files in our repository. They come together with prepared game data dependency which you can simply merge with `GameData.cff` and get spell, project and a unit altogether. Please, make sure there are no conflicts with other mods when merging the files. 
+
+You can download prepared assets here (sorry, not yet).
 
 # Coding part
 
@@ -59,23 +61,81 @@ Because it's a lot of tedious and soporific work, you can simply obtain necessar
 
 ## Initialization
 
-The initialization follows virtually the same template as before. You should make the initial declarations (announce global variables for the framework structures, make macros for custom Spell Type and Spell Job) and create three main functions such as `DllMain`, `RegisterMod` and `InitModule`. To ease the job, you could use the default spell template from the repository [here.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/template/spellforce_template.cpp)
+The initialization follows virtually the same template as before. You should make the initial declarations (announce global variables for the framework structures, make macros for custom Spell Type and Spell Job) and create three main functions such as `DllMain`, `RegisterMod` and `InitModule`. To ease the initial steps, you could use the default spell template from the repository [here.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/template/spellforce_template.cpp)
 
-
-
-
-The section of `InitModule` function with handlers linking will look like this:
+However, here come a few caveats. When registering a mod, the mod name argument is no longer purely cosmetic. The framework will load JSON representing building game data from a folder that matches the specified mod name.
 
 ```
+extern "C" __declspec(dllexport) SFMod *RegisterMod(SpellforceSpellFramework *framework)
+{
+return framework->createModInfo("Dwarf Tower", "1.0.0", "Author name", "A mod designed to demonstrate creation of custom building which is going to be Dwarf Tower controlled by an advanced AI.");
+}
+```
+
+For example, for mod called `Dwarf Tower` JSON file with custom building data must be located in *%Spellforce/sfsf/**Dwarf Tower**/* folder.
+
+Let's register Building Functions pointer in global scope of the mod. It can be done as following:
+
+`BuildingFunctions *buildingAPI;`.
+
+Also, let's define Spell Type and Spell Job numbers for Hammer Throw custom spell also within the global scope:
+```
+#define DWARF_HAMMER_TOWER_LINE 0xf9 // 0xf9 = 249
+#define DWARF_HAMMER_TOWER_JOB 0xb0 // 0xb0 = 176
+```
+
+The `InitModule` function must be extended with registration of buildingAPI. This can be done in the following way:
+
+`buildingAPI = sfsf->buildingAPI;`
+
+
+Then we must register the custom building type as part of `InitModule function`. All vanilla buildings are stored within `GameData.cff`. But we have to go other way around, because amount of buildings that can be loaded from `GameData.cff` is hardcoded to number **213** and the most of slots are occupied with vanilla buildings. 
+
+It is worth noting that slots 35, 50, 54, 97, 101, 105 are free and slot 37 is taken for unused placeholder ("Elf Druid Guild" using Elf Archer Tower model). Nonetheless, it makes sense to begin learning how to add custom building with other way which allows to introduce custom buildings in excess of hardcoded limit.
+
+Registering building is done in the way similar to how we registered custom spell types previously. The custom building type ID can be anything in range 214-256. For the purposes of this example let's go with number 222.
+
+Let's declare a pointer to SFBuilding structure and assign registerBuilding function result to it.
+
+`SFBuilding *dwarf_tower = registrationAPI->registerBuilding(214);`
+
+Then we have to link the custom building with its game data stored within JSON in the mod folder. Let's pass the pointer to Dwarf Tower and assign it's a name of JSON. Please note, that you shouldn't specify `.json` extension, it's added automatically.
+
+`registrationAPI->linkBuildingJSON(dwarf_tower, "dwarf_tower_hammer");`
+
+Let's move on to the handlers. Spell Type, Spell Effect and Spell End handlers are well known, there is nothing new to tell about them. However, we've got two other handlers.
+
+First of them is Single Target AI handler. This handler is called repeatedly for all targets in sight of a unit which possesses specific spell linked 
+
+
+
+
+
+The full code of `InitModule` function will be this:
+
+```
+extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *framework)
+{
+    sfsf = framework;
+    spellAPI = sfsf->spellAPI;
+    toolboxAPI = sfsf->toolboxAPI;
+    figureAPI = sfsf->figureAPI;
+    iteratorAPI = sfsf->iteratorAPI;
+    registrationAPI = sfsf->registrationAPI;
+    aiAPI = sfsf->aiAPI;
+    buildingAPI = sfsf->buildingAPI;
+    logger = sfsf->logAPI;
+
+
     SFSpell *dwarf_hammer_tower_spell = registrationAPI->registerSpell(DWARF_HAMMER_TOWER_LINE);
     SFBuilding *dwarf_tower = registrationAPI->registerBuilding(214);
-
     registrationAPI->linkBuildingJSON(dwarf_tower, "dwarf_tower_hammer"); // we pass filename without extension, '.json' is appended automatically
     registrationAPI->linkTypeHandler(dwarf_hammer_tower_spell, &dwarf_hammer_tower_type_handler);
     registrationAPI->linkEffectHandler(dwarf_hammer_tower_spell, DWARF_HAMMER_TOWER_JOB, &dwarf_hammer_tower_effect_handler);
     registrationAPI->linkEndHandler(dwarf_hammer_tower_spell, &dwarf_hammer_tower_end_handler);
     registrationAPI->linkSingleTargetAIHandler(dwarf_hammer_tower_spell, &dwarf_hammer_tower_ai_handler);
     registrationAPI->linkBuildingDoneHandler(dwarf_tower, &dwarf_hammer_tower_done_handler);
+}
 ```
 
 
