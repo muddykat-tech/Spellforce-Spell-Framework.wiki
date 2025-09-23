@@ -3,11 +3,15 @@
 **1. Before you start**
 * You should create a new Spell Type for the Hammer Throw spell in _GameData.cff_.
 * You should create at least one spell using the new Spell Type.
-* Edit lua-scripts to register custom building assets 
+* You should create a unit which will be assigned to a custom tower to run its AI. This unit can be duplicated from one of vanilla units assigned to watchtowers
+* You should add Hammer Throw spell to this unit's spell-list
+* Edit lua-scripts to register building assets
+* Edit lua-scripts to register tower unit
+* Edit lua-scripts to register Hammer Throw visual effect
 
 **2. Mod Registration Phase**
 * Register a building within the framework
-* Make the game engine hook custom building
+* Link the custom building with its game data in JSON file
 
 **3. Implementing common handlers**
 * Create Spell Type Handler which links Spell Type to respective Spell Job
@@ -24,8 +28,6 @@ Before you start working on your code, we recommend that you complete the follow
 * You should create a new Spell Type for the Hammer Throw spell in GameData.cff.
 
 * You should create at least one spell using the new Spell Type.
-
-* You should link the new spell to an existing scroll or create the new spell scroll for this.
 
 
 # Coding part
