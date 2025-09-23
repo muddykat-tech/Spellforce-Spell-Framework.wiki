@@ -322,11 +322,10 @@ spell_job_node = toolboxAPI->getNextNode(figureToolbox->CGdDoubleLinkedList, spe
 
 ---
 
----
 
 ### getPhysDamageReduction
 
-This function returns the physical damage reduction percentage provided to the figure by its armor rating.
+This function returns the physical damage reduction amount provided to the figure by its armor rating. The reduction is expressed as percentage of damage total.
 
 **Parameters:**
 
