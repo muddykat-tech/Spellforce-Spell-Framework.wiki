@@ -322,6 +322,34 @@ spell_job_node = toolboxAPI->getNextNode(figureToolbox->CGdDoubleLinkedList, spe
 
 ---
 
+---
+
+### getPhysDamageReduction
+
+This function returns the physical damage reduction percentage provided to the figure by its armor rating.
+
+**Parameters:**
+
+`SF_CGdFigureToolbox`: The pointer to the figure toolbox global object. 
+`source_index`: The index of the figure that is dealing damage.    
+`target_index`: The index of the figure that is receiving damage. 
+`action_id`: The index of the spell type that is used to deal damage.
+
+**Function Signature:**
+
+```cpp
+uint16_t getPhysDamageReduction(SF_CGdFigureToolbox *_this, uint16_t source_index, uint16_t target_index,  uint16_t action_id);
+```
+
+**Example Usage:**
+
+```cpp
+uint16_t reduction_percent = toolboxAPI->getPhysDamageReduction(_this->SF_CGdFigureToolBox, source_index, target_index, kGdSpellLineRockBullet);
+damage = ((uint32_t)(damage * reduction_percent + 5000)) / 10000;
+```
+
+---
+
 ### getSpellIndexFromDLL
 
 This function can be used to obtain the index of a spell by its starting node.
