@@ -327,6 +327,9 @@ spell_job_node = toolboxAPI->getNextNode(figureToolbox->CGdDoubleLinkedList, spe
 
 This function returns the physical damage reduction amount provided to the figure by its armor rating. The reduction is expressed as percentage of damage total.
 
+**Note:** Due to rounding specifics the reduction percentage must be applied to base damage according to the following formula: `((damage * reduction percentage) + 5000) / 10000`.
+
+
 **Parameters:**
 
 `SF_CGdFigureToolbox`: The pointer to the figure toolbox global object.   
@@ -344,7 +347,11 @@ uint16_t getPhysDamageReduction(SF_CGdFigureToolbox *_this, uint16_t source_inde
 
 ```cpp
 uint16_t reduction_percent = toolboxAPI->getPhysDamageReduction(_this->SF_CGdFigureToolBox, source_index, target_index, kGdSpellLineRockBullet);
+```
 
+**NB:** The percentage must be applied to damage in the following way, because of its rounding specifics:
+
+```cpp
 damage = ((uint32_t)(damage * reduction_percent + 5000)) / 10000;
 ```
 
