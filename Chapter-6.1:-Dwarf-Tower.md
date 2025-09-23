@@ -5,6 +5,9 @@
 * You should create at least one spell using the new Spell Type
 * You should create a unit which will be assigned to a custom tower to run its AI. This unit can be duplicated from one of vanilla units assigned to watchtowers
 * You should add Hammer Throw spell to this unit's spell-list
+* You should create or download 3D assets for the tower
+* You should create JSON file representing tower game data
+* You should create a project (a scroll) that can be used by dwarf workers to construct the tower
 * Edit lua-scripts to register building assets
 * Edit lua-scripts to register tower unit
 * Edit lua-scripts to register Hammer Throw visual effect
@@ -22,15 +25,33 @@
 
 # Before you start
 
+In this chapter we'll learn how to make a custom building. It's a bit unusual chapter, because before we've been only creating new spell effects or alternating vanilla spells. However, adding custom buildings is also possible with the Spellforce Framework.
 
-Before you start working on your code, we recommend that you complete the following steps:
+For this example we're going to create a custom tower for the Dwarves race. The tower throws hammers at nearby enemies, and we're going to tweak its AI a little bit: the tower will cherry-pick a target with the lowest health and finish them first. 
 
-* You should create a new Spell Type for the Hammer Throw spell in GameData.cff.
+Also, this example is still going to be related with making custom spells, because in Spellforce tower projectiles are simulated with attacking spells in most cases. Hence, we would need to create custom spell type and a spell which deals damage to the target. The damage will have type physical, so we'd also learn how to simulate physical attacks when they're actually made with spell.
 
-* You should create at least one spell using the new Spell Type.
+Creating custom building requires a lot of preparatory work made with `GameData.cff` and with other game files.  We recommend to visit [the second part of this chapter](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-6.2:-Creating-Custom-Building) where all necessary steps are explained.
 
-The preparatory steps are explained in [the second part of this chapter](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-6.2:-Creating-Custom-Building).
+In short, in order to add a custom building to the game you need to complete the following steps:
 
+* You should create a new Spell Type for the Hammer Throw spell in GameData.cff
+
+* You should create at least one spell using the new Spell Type
+
+* You should reserve a number for custom building type. This number can be anything in range 214-256. In this example we'll use 214 as the ID of Dwarf Tower
+
+* You should download or create 3D-model for the tower
+
+* You should register assets within lua scripts
+
+* You should make JSON file representing custom building game data
+
+* You should create a project that can be used by a worker in order to construct dwarf tower
+
+* You should create (duplicate from vanilla units assigned to towers) a unit that will run dwarf tower AI in GameData.cff
+
+Because it's a lot of tedious and soporific work, you can simply obtain necessary files here (sorry, not yet). Also we've prepared game data dependency which you can simply merge with GameData.cff and get spell, project and a unit altogether. Please, make sure there are no conflicts with other mods when merging the files.
 
 # Coding part
 
