@@ -160,7 +160,7 @@ extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *frame
 
 ### Spell Type handler
 
-The Spell Type handler is going to be the simplest handler ever amongst the handlers we've created before. Because the spell is instant, we don't have to initialize its any data. We only have to associate the instance of a spell with respective Spell Job. After that, the handler is done.
+The Spell Type handler is going to be the simplest ever amongst the Spell Type handlers we've created before. Because the spell is instant, we don't have to initialize any data of its. We only have to associate the instance of a spell with respective Spell Job. After that, the handler is done.
 
 ```
 void __thiscall dwarf_hammer_tower_type_handler(SF_CGdSpell *_this, uint16_t spell_index)`
