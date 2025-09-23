@@ -53,9 +53,8 @@ The section of `InitModule` function with handlers linking will look like this:
     registrationAPI->linkBuildingDoneHandler(dwarf_tower, &dwarf_hammer_tower_done_handler);
 ```
 
-The On Hit handler is registered with the `linkOnHitHandler` function of registration API. The last argument can take values from _PHASE_0_ to _PHASE_5_. We recommend to use the phase 4 or phase 5 for the Iceblade, because we want to bypass only armor rating with our spell. We don't want to interrupt the other spells which also affect the damage.
 
-The Spell Type handler will remain the same as for previous persistent spells we made. We must link the Spell Type with its Spell Job and initialize the XData key within the spell which controls spell ticks counter.
+The Spell Type handler is going to be the simplest handler ever amongst the handlers we've created before. Because the spell is instant, we don't have to initialize its any data. We only have to associate the instance of a spell with respective Spell Job. After that, the handler is done.
 
 ```
 void __thiscall dwarf_hammer_tower_type_handler(SF_CGdSpell *_this, uint16_t spell_index)`
