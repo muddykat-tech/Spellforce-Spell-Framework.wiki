@@ -322,6 +322,20 @@ SFSpell *shield_wall_spell = registrationAPI->registerSpell(SHIELD_WALL_LINE);
 
 ## Handler Declarations
 
+### Building Done Handler
+
+The Building Done Handler is called at the moment when the building construction is finished. It can be used for various purposes: for example to initialize some of building XData or to attach a garrison unit to a watchtower when it's constructed.
+
+The function implementing the Building Done Handler should be declared as follows:
+
+```cpp
+void __thiscall dwarf_hammer_tower_done_handler(SF_CGdBuildingToolbox *_this,uint16_t building_index)
+{
+}
+``` 
+
+---
+
 ### Deal Damage Handler
 
 The Deal Damage Handler is called whenever a figure gets damaged, provided the attacked figure is currently under the effect of a spell which was linked to the Deal Damage handler during mod initialization.
