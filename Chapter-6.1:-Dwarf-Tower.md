@@ -21,7 +21,7 @@
 
 Before you start working on your code, we recommend that you complete the following steps:
 
-* You should create a new Spell Type for the Iceblade spell in GameData.cff.
+* You should create a new Spell Type for the Hammer Throw spell in GameData.cff.
 
 * You should create at least one spell using the new Spell Type.
 
@@ -42,11 +42,15 @@ The initialization follows virtually the same template as before. You should mak
 The section of `InitModule` function with handlers linking will look like this:
 
 ```
-    registrationAPI->linkTypeHandler(iceblade_spell, &iceblade_type_handler);
-    registrationAPI->linkEffectHandler(iceblade_spell, ICEBLADE_JOB, &iceblade_effect_handler);
-    registrationAPI->linkRefreshHandler(iceblade_spell, &iceblade_refresh_handler);
-    registrationAPI->linkOnHitHandler(iceblade_spell, &iceblade_onhit_handler, PHASE_4);
-    registrationAPI->linkEndHandler(iceblade_spell, &iceblade_end_handler);
+    SFSpell *dwarf_hammer_tower_spell = registrationAPI->registerSpell(DWARF_HAMMER_TOWER_LINE);
+    SFBuilding *dwarf_tower = registrationAPI->registerBuilding(214);
+
+    registrationAPI->linkBuildingJSON(dwarf_tower, "dwarf_tower_hammer"); // we pass filename without extension, '.json' is appended automatically
+    registrationAPI->linkTypeHandler(dwarf_hammer_tower_spell, &dwarf_hammer_tower_type_handler);
+    registrationAPI->linkEffectHandler(dwarf_hammer_tower_spell, DWARF_HAMMER_TOWER_JOB, &dwarf_hammer_tower_effect_handler);
+    registrationAPI->linkEndHandler(dwarf_hammer_tower_spell, &dwarf_hammer_tower_end_handler);
+    registrationAPI->linkSingleTargetAIHandler(dwarf_hammer_tower_spell, &dwarf_hammer_tower_ai_handler);
+    registrationAPI->linkBuildingDoneHandler(dwarf_tower, &dwarf_hammer_tower_done_handler);
 ```
 
 The On Hit handler is registered with the `linkOnHitHandler` function of registration API. The last argument can take values from _PHASE_0_ to _PHASE_5_. We recommend to use the phase 4 or phase 5 for the Iceblade, because we want to bypass only armor rating with our spell. We don't want to interrupt the other spells which also affect the damage.
