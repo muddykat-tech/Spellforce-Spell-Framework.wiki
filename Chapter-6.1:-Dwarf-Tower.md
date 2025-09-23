@@ -1,8 +1,8 @@
 # Cheatsheet
 
 **1. Before you start**
-* You should create a new Spell Type for the Hammer Throw spell in _GameData.cff_.
-* You should create at least one spell using the new Spell Type.
+* You should create a new Spell Type for the Hammer Throw spell in _GameData.cff_
+* You should create at least one spell using the new Spell Type
 * You should create a unit which will be assigned to a custom tower to run its AI. This unit can be duplicated from one of vanilla units assigned to watchtowers
 * You should add Hammer Throw spell to this unit's spell-list
 * Edit lua-scripts to register building assets
@@ -17,7 +17,7 @@
 * Create Spell Type Handler which links Spell Type to respective Spell Job
 * Create Spell Effect Handler which governs spell logic
 * Create Building Done Handler which attaches garrison unit to tower to make it shooting enemies
-* Create Single Target AI Handler which makes the tower unit attack enemies with Hammer Throw spell
+* Create Single Target AI Handler which makes the attached unit attack enemies with Hammer Throw spell
 
 
 # Before you start
@@ -28,6 +28,8 @@ Before you start working on your code, we recommend that you complete the follow
 * You should create a new Spell Type for the Hammer Throw spell in GameData.cff.
 
 * You should create at least one spell using the new Spell Type.
+
+The preparatory steps are explained in [the second part of this chapter](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-6.2:-Creating-Custom-Building).
 
 
 # Coding part
