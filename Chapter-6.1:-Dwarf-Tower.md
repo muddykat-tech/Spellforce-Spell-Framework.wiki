@@ -57,6 +57,13 @@ You can download prepared assets here (sorry, not yet).
 
 # Coding part
 
+Describing the process very short, Spellforce towers work in the following way: when the tower is constructed, it's assigned with a unit which runs tower AI. The units knows a spell that simulates tower projectile. We also want our tower to have advanced AI, so within this example we'd explain how to tweak its AI using AI functions. Thus, we have to complete a few steps to get our tower fully working:
+
+1. Register the custom Spell Type for the Hammer Throw spell.
+1. Register the custom Building Type for the Dwarf Tower.
+1. Write necessary logic to load essential game data for the Dwarf Tower.
+1. At the moment the Dwarf Tower is built, attach a unit running its AI to it.
+1. Write Single Target AI handler that will make tower unit behave more smart than its counterparts.
 
 
 ## Initialization
@@ -122,7 +129,7 @@ Then we have to make a Building Done handler. This handler is called at the mome
 
 ```registrationAPI->linkBuildingDoneHandler(dwarf_tower, &dwarf_hammer_tower_done_handler);```
 
-It would be explained below what this handler should consist of.
+It will be explained below what this handler should consist of.
 
 In the end, the full code of `InitModule` function will be this:
 
@@ -151,6 +158,7 @@ extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *frame
 }
 ```
 
+### Spell Type handler
 
 The Spell Type handler is going to be the simplest handler ever amongst the handlers we've created before. Because the spell is instant, we don't have to initialize its any data. We only have to associate the instance of a spell with respective Spell Job. After that, the handler is done.
 
