@@ -335,7 +335,9 @@ This function returns the physical damage reduction amount provided to the figur
 `SF_CGdFigureToolbox`: The pointer to the figure toolbox global object.   
 `source_index`: The index of the figure that is dealing damage.      
 `target_index`: The index of the figure that is receiving damage.   
-`action_id`: The index of the spell type that is used to deal damage.  
+`action_id`: The index of the spell type that is used to deal damage. 
+
+**NB:** Though intuitively it might seem other way, it's been specially tested. The result is that source index stands for attacker and target index stands for defender (the figure that is receiving damage).  
 
 **Function Signature:**
 
