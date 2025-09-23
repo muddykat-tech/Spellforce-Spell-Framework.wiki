@@ -39,6 +39,64 @@ registrationAPI->applySpellTag(arrows_reflection_spell, TARGET_ONHIT_SPELL);
 
 ---
 
+### linkBuildingDoneHandler
+
+This function is used to link the building type with the building handler which is triggered at the moment when the building construction is finished. For example, this handler is used to attach units to watchtowers.
+
+**Parameters:**
+
+`building`: The pointer to the custom building type registered within the Spellforce Framework.
+`handler`: Pointer to the Building Done Handler function.
+
+**Function Signature:**
+
+```cpp
+void linkBuildingDoneHandler(SFBuilding *building, building_done_handler_ptr handler);
+```
+
+**Example Usage:**
+
+```cpp
+registrationAPI->linkBuildingDoneHandler(dwarf_tower, &dwarf_hammer_tower_done_handler);
+```
+
+---
+
+### linkBuildingJSON
+
+This function makes the game load the building game data from the json file.
+
+**Note**: it is unreliable to add new buildings through `GameData.cff`, because the number of building types the game engine can load from it is hardcoded to be 213. 
+
+**Note:** Building slot 35, 50, 54, 97, 101, 105 are free. 
+
+Building slot 37 is registered for "Elf Druid Guild" but remains unused too. It is race 3 (playable elf), but has no model bar placeholder archer tower.
+
+Because the most of slots are taken by vanilla buildings, it's better to keep custom buildings as separate json files stored within the mod folder.  
+
+**Parameters:**
+
+`building`: The pointer to the custom building type registered within the Spellforce Framework.
+`json_name`: The json filename which contains building parameters such as health, resource costs, faction and defines building collisions. 
+
+The building data must be placed in `sfsf/%modname%/buildings/` folder. It must be file of .json extension.
+
+The filename must be passed as argument without extenstion (w/o `.json`).
+
+**Function Signature:**
+
+```cpp
+void linkBuildingJSON(SFBuilding *building, const char *building_json_name);
+```
+
+**Example Usage:**
+
+```cpp
+registrationAPI->linkBuildingJSON(dwarf_tower, "dwarf_tower_hammer");
+```
+
+---
+
 ### linkDealDamageHandler
 
 This functions is used to link a spell to its Deal Damage handler. This handler is triggered whenever the target affected by this spell takes damage. The `Phase` parameter will determine the exact moment when this handler is triggered: before or after damage is applied.
@@ -210,30 +268,28 @@ registrationAPI->linkTypeHandler(ignite_spell, &ignite_spelltype_handler);
 
 ### registerBuilding
 
-This function registers the building within the Spellforce Framework and makes the game load the building data from its json file. 
+This function registers the building within the Spellforce Framework and makes the game engine acknowledge the custom building type. 
 
-**Note**: it is impossible to add new buildings into game data, because the number of building types it knows is hardcoded to be 213. Therefore, custom buildings can be added only as separate json files. 
+This is another way of adding a custom building type, since the amount of slots for building types within *GameData.cff* is hardcoded to be 213 and the most slots are occupied by vanilla buildings. 
 
-It's necessary to call this function during mod registration, because this is the only way to make the game see the building which doesn't exist within game data.
+**Note:** Building slot 35, 50, 54, 97, 101, 105 are free. 
+
+Building slot 37 is registered for "Elf Druid Guild" but remains unused too. It is race 3 (playable elf), but has no model bar placeholder archer tower. 
 
 **Parameters:**
 
-`json_name`: The json filename which contains building parameters such as health, resource costs, faction and defines building collisions. 
-
-The building data must be placed in `sfsf/%modname%/buildings/` folder. It must be file of .json extension.
-
-The filename must be passed as argument without extenstion (w/o `.json`).
+`building_type`: The index of custom building type represented as an integer in range 214-256. Numbers in range 1-213 are used by game engine, and shouldn't be to avoid conflicts.
 
 **Function Signature:**
 
 ```cpp
-SFBuilding *registerBuilding(const char* json_name);
+SFBuilding *registerBuilding(uint8_t building_type);
 ```
 
 **Example Usage:**
 
 ```cpp
-SFBuilding *dwarf_tower = registrationAPI->registerBuilding("dwarf_hammer_tower");
+SFBuilding *dwarf_tower = registrationAPI->registerBuilding(214);
 ```
 
 ---
