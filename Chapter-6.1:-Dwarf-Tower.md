@@ -76,7 +76,7 @@ For example, for mod called `Dwarf Tower` JSON file with custom building data mu
 
 Let's register Building Functions pointer in global scope of the mod. It can be done as following:
 
-`BuildingFunctions *buildingAPI;`.
+```BuildingFunctions *buildingAPI;```.
 
 Also, let's define Spell Type and Spell Job numbers for Hammer Throw custom spell also within the global scope:
 ```
@@ -84,12 +84,17 @@ Also, let's define Spell Type and Spell Job numbers for Hammer Throw custom spel
 #define DWARF_HAMMER_TOWER_JOB 0xb0 // 0xb0 = 176
 ```
 
-The `InitModule` function must be extended with registration of buildingAPI. This can be done in the following way:
-
-`buildingAPI = sfsf->buildingAPI;`
 
 
-Then we must register the custom building type as part of `InitModule function`. All vanilla buildings are stored within `GameData.cff`. But we have to go other way around, because amount of buildings that can be loaded from `GameData.cff` is hardcoded to number **213** and the most of slots are occupied with vanilla buildings. 
+The `InitModule` function must be extended with registration of buildingAPI. This can be done in the following way.
+
+```buildingAPI = sfsf->buildingAPI;```
+
+Let's get back to `InitModule` function and register custom spell which will simulate tower projectile.
+
+```SFSpell *dwarf_hammer_tower_spell = registrationAPI->registerSpell(DWARF_HAMMER_TOWER_LINE);```
+
+Then we must register the custom building. All vanilla buildings are stored within `GameData.cff`. But we have to go other way around, because amount of buildings that can be loaded from `GameData.cff` is hardcoded to number **213** and the most of slots are occupied with vanilla buildings. 
 
 It is worth noting that slots 35, 50, 54, 97, 101, 105 are free and slot 37 is taken for unused placeholder ("Elf Druid Guild" using Elf Archer Tower model). Nonetheless, it makes sense to begin learning how to add custom building with other way which allows to introduce custom buildings in excess of hardcoded limit.
 
@@ -97,21 +102,29 @@ Registering building is done in the way similar to how we registered custom spel
 
 Let's declare a pointer to SFBuilding structure and assign registerBuilding function result to it.
 
-`SFBuilding *dwarf_tower = registrationAPI->registerBuilding(214);`
+```SFBuilding *dwarf_tower = registrationAPI->registerBuilding(214);```
 
 Then we have to link the custom building with its game data stored within JSON in the mod folder. Let's pass the pointer to Dwarf Tower and assign it's a name of JSON. Please note, that you shouldn't specify `.json` extension, it's added automatically.
 
-`registrationAPI->linkBuildingJSON(dwarf_tower, "dwarf_tower_hammer");`
+```registrationAPI->linkBuildingJSON(dwarf_tower, "dwarf_tower_hammer");```
 
 Let's move on to the handlers. Spell Type, Spell Effect and Spell End handlers are well known, there is nothing new to tell about them. However, we've got two other handlers.
 
-First of them is Single Target AI handler. This handler is called repeatedly for all targets in sight of a unit which possesses specific spell linked 
+First of them is Single Target AI handler. This handler is called repeatedly for all targets in sight of a unit which possesses specific spell linked to this handler. The linking is done as following.
 
+```
+registrationAPI->linkSingleTargetAIHandler(dwarf_hammer_tower_spell, &dwarf_hammer_tower_ai_handler);
+```
 
+We pass the pointer to the custom spell and then the pass to function implementing the handler.
 
+Then we have to make a Building Done handler. This handler is called at the moment when building construction is finished. In vanilla this handler is used to attach units to towers at the moment when towers are built. We're going to go the same way.
 
+```registrationAPI->linkBuildingDoneHandler(dwarf_tower, &dwarf_hammer_tower_done_handler);```
 
-The full code of `InitModule` function will be this:
+It would be explained below what this handler should consist of.
+
+In the end, the full code of `InitModule` function will be this:
 
 ```
 extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *framework)
@@ -169,6 +182,8 @@ void __thiscall dwarf_hammer_tower_end_handler(SF_CGdSpell *_this, uint16_t spel
 ### Building done handler
 
 buildingAPI->attachTowerUnit(_this, building_index, 0xbb5);
+
+### Single Target AI handler
 
 
 
