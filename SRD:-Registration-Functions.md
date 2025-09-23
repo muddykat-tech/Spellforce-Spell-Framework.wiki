@@ -45,8 +45,8 @@ This function is used to link the building type with the building handler which 
 
 **Parameters:**
 
-`building`: The pointer to the custom building type registered within the Spellforce Framework.
-`handler`: Pointer to the Building Done Handler function.
+`building`: The pointer to the custom building type registered within the Spellforce Framework.  
+`handler`: Pointer to the Building Done Handler function. 
 
 **Function Signature:**
 
@@ -76,7 +76,7 @@ Because the most of slots are taken by vanilla buildings, it's better to keep cu
 
 **Parameters:**
 
-`building`: The pointer to the custom building type registered within the Spellforce Framework.
+`building`: The pointer to the custom building type registered within the Spellforce Framework.  
 `json_name`: The json filename which contains building parameters such as health, resource costs, faction and defines building collisions. 
 
 The building data must be placed in `sfsf/%modname%/buildings/` folder. It must be file of .json extension.
@@ -270,7 +270,7 @@ registrationAPI->linkTypeHandler(ignite_spell, &ignite_spelltype_handler);
 
 This function registers the building within the Spellforce Framework and makes the game engine acknowledge the custom building type. 
 
-This is another way of adding a custom building type, since the amount of slots for building types within *GameData.cff* is hardcoded to be 213 and the most slots are occupied by vanilla buildings. 
+This is another way of adding a custom building type, since the amount of slots for building types which are loaded from `GameData.cff` is hardcoded to be 213. Most of the slots there are occupied with vanilla buildings. 
 
 **Note:** Building slot 35, 50, 54, 97, 101, 105 are free. 
 
