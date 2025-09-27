@@ -471,6 +471,6 @@ If the handler's target isn't the same as the figure with the lowest health, we 
 
 The game will automatically the handler for another target at sight. When it will be the proper target, the tower will cast Hammer Throw on it.
 
-The AI handler is completed, and so the all handlers are. The custom building is fully implemented, and it has got advanced AI comparing to vanilla towers. If all assets are present, then the mod is ready for testing. If there were some complications with adding assets, we've prepared [tutorial](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-6.2:-Creating-Custom-Building) in which we explained what assets are necessary for new building and how to add them into the game. Feel free to read!
+The coding part is completed. The custom building is fully implemented, and it has got advanced AI comparing to vanilla towers. If all assets are present, the mod is ready for testing. If there were some complications with adding assets, we've prepared [tutorial](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-6.2:-Creating-Custom-Building) in which we explained what assets are necessary for new building and how to add them into the game. Feel free to read!
 
 The full source code of this example can be downloaded [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/indev/examples/dwarf_tower/dwarf_tower.cpp).
