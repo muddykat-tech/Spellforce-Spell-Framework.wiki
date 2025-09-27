@@ -338,6 +338,43 @@ void __thiscall dwarf_hammer_tower_done_handler(SF_CGdBuildingToolbox *_this,uin
 
 ### Single Target AI handler
 
+We want the Dwarf Tower to aim at the enemies with the lowest health first. It means we should work with AI handlers, but even if we didn't want to make our tower that smart, we'd still need to touch AI handlers in order to make tower unit use the spell.
+
+Every spell in order to be used by units needs to be linked with at least a single AI handler which controls in what circumstances the spell must be used. For spell controlling hammer throw, we'll need only one AI handler. 
+
+It's going to be Single Target AI handler. It's getting called when a unit encounters other units at line of sight, and decides what to do against/with every unit in the list separately. It works for all units and buildings in sight, doesn't matter hostile, friendly or neutral.
+
+The handler is declared in the following way:
+
+```
+uint32_t __thiscall dwarf_hammer_tower_ai_handler(SF_CGdBattleDevelopment *_this, uint16_t target_index, uint16_t spell_line, SF_CGdResourceSpell *spell_data)
+{
+```
+
+When the handler is called, it provides us a set of parameters. The first is Battle Development global object. It contains the index of the figure for which the handler is triggered, and lists of figure/building entities, grouped respectively as ally figures, enemy figures, ally buildings, and other buildings. 
+
+Then it's the index of the target figure at which the spell is going to be aimed, and it's the spell line (Spell Type) of a spell for which the handler was called.
+
+When the handler is finished, it must return some integer value determining the priority of casting the spell in the given circumstances. 0 means the spell won't be applied. 1 stands for medium-priority, and 2 stands for the highest priority. Then handlers for other spells available will be triggered, and the spell with the highest priority will be cast. 
+
+It's also worth of noting, that things such as whether unit has enough of mana to cast or whether spell cooldown is off, are handled by game engine automatically. Gladly, you don't need to bother with those details.
+
+Before proceeding to the neat part, let's cut off scenarios when this spell shouldn't be used at all. 
+
+```
+    if ((_this->battleData.enemy_figures.entityCount == 0)||
+        (_this->battleData.current_figure == target_index))
+    {
+        return 0;
+    }
+```
+
+We don't need further calculations at two cases: when the tower sees no enemies around, hence enemy figures entity count is equal to 0. We also don't need to do any calculations, if the handler is checked for the target with the same index as the spell source (`current_figure` in handler terminology).
+
+In those cases we return 0 and interrupt the handler.
+
+
+
 The full code of the handler will look like this:
 
 ```
