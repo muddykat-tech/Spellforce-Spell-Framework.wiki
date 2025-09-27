@@ -275,7 +275,7 @@ Now we have to check whether the attack triggering the handler was melee. To do 
     figureAPI->getTargetAction(_this->CGdFigure, &action, source_index);
 ```
 
-Sadly, the function `isMeleeAttack` hasn't been made yet. We'd have to work with numbers defining action's type manually. The values `10000` and `0x2711` correspond to the melee attack.
+Sadly, the function `isMeleeAttack` hasn't been made yet. We'd have to work with numbers defining action's type manually. The values `10000` and `0x2711 (10001)` correspond to the melee attack.
 
 ```
     bool isMeleeAttack = 0;
