@@ -319,7 +319,7 @@ void __thiscall dwarf_hammer_tower_end_handler(SF_CGdSpell *_this, uint16_t spel
 }
 ```
 
-### Building Done handler
+## Building Done handler
 
 This handler is called only at the moment when construction of the building is finished. It can be used for various purposes: initializing building parameters, controlling building animations and attaching a unit that is necessary to run tower's AI to tower. 
 
@@ -336,7 +336,7 @@ void __thiscall dwarf_hammer_tower_done_handler(SF_CGdBuildingToolbox *_this,uin
 }
 ```
 
-### Single Target AI handler
+## Single Target AI handler
 
 We want the Dwarf Tower to aim at the enemies with the lowest health first. It means we should work with AI handlers, but even if we didn't want to make our tower that smart, we'd still need to touch AI handlers in order to make tower unit use the spell.
 
