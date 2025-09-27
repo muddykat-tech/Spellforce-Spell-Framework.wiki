@@ -199,7 +199,7 @@ Before applying damage to a target, let's make sure that target is alive, hostil
     if ((figureAPI->isAlive(_this->SF_CGdFigure, target_index))
         || (toolboxAPI->isTargetable(_this->SF_CGdFigureToolBox, target_index))
         || (toolboxAPI->figuresCheckHostile(_this->SF_CGdFigureToolBox, source_index, target_index))
-        || ((_this->SF_CGdFigure->figures[target_index].owner) != -1))
+        || ((int16_t)(_this->SF_CGdFigure->figures[target_index].owner) != -1))
     {
 ```
 
@@ -229,7 +229,9 @@ uint16_t damage = spell_data.params[0];
 
 Because we're simulating physical attack (tower getting hit by throwing hammer), damage must be reduced by armor rating of a target. In order the necessary adjustment, we can use new function of toolbox API named `getPhysDamageReduction`. It automatically compares attacker and defender statistics, and returns the multiplier. 
 
-The last argument for `getPhysDamageReduction` function is `action ID`, which can be either action type ID (`10000` and `10001` for melee attack, `10002` for ranged attack) or Spell Type ID. Some vanilla spells are hardcoded to completely ignore armor (e. g. *Rock Bullet* with ID **139**), hence this argument is how this function recognizes the damage source.
+The last argument for `getPhysDamageReduction` function is `action ID`, which can be either action type ID (**10000** and **10001** for melee attack, **10002** for ranged attack) or Spell Type ID. Some vanilla spells are hardcoded to completely ignore armor (e. g. *Rock Bullet* with ID **139**), hence this argument is how the function recognizes the damage source.
+
+We should pass Hammer Throw Spell Type ID as source of damage.
 
 ```
 uint16_t reduction_percent = toolboxAPI->getPhysDamageReduction(_this->SF_CGdFigureToolBox, source_index, target_index, DWARF_HAMMER_TOWER_LINE);
@@ -277,7 +279,7 @@ The full code of Spell Effect handler will look like this:
     if ((figureAPI->isAlive(_this->SF_CGdFigure, target_index))
         || (toolboxAPI->isTargetable(_this->SF_CGdFigureToolBox, target_index))
         || (toolboxAPI->figuresCheckHostile(_this->SF_CGdFigureToolBox, source_index, target_index))
-        || ((_this->SF_CGdFigure->figures[target_index].owner) != -1))
+        || ((int16_t)(_this->SF_CGdFigure->figures[target_index].owner) != -1))
      {
 
                 uint32_t unused;
@@ -336,6 +338,64 @@ void __thiscall dwarf_hammer_tower_done_handler(SF_CGdBuildingToolbox *_this,uin
 
 ### Single Target AI handler
 
+The full code of the handler will look like this:
+
+```
+uint32_t __thiscall dwarf_hammer_tower_ai_handler(SF_CGdBattleDevelopment *_this, uint16_t target_index, uint16_t spell_line, SF_CGdResourceSpell *spell_data)
+{
+    if ((_this->battleData.enemy_figures.entityCount == 0)||
+        (_this->battleData.current_figure == target_index))
+    {
+        return 0;
+    }
 
 
-The full source code of this example can be downloaded [here]().
+    struct {
+                uint16_t figure_index = 0; 
+                uint32_t health = 0x7fff;  
+
+           } lowest_hp_figure;
+
+
+    for (uint16_t i = 0; i < _this->battleData.enemy_figures.entityCount; i++)
+    {
+        uint32_t max_radius = spell_data->max_range;
+        uint32_t min_radius = spell_data->min_range;
+
+
+        SF_Coord tower_position = _this->battleData.CGdFigure->figures[_this->battleData.current_figure].position;
+
+
+        uint16_t enemy_figure = _this->battleData.enemy_figures.data[i].entity_index;
+
+        SF_Coord target_position = _this->battleData.CGdFigure->figures[enemy_figure].position;
+
+
+        uint32_t distance = toolboxAPI->getDistance (&tower_position, &target_position);
+
+        uint16_t enemy_health = _this->battleData.CGdFigure->figures[enemy_figure].health.base_val * (figureAPI->getCurrentHealthPercent(_this->battleData.CGdFigure, enemy_figure)) / 100;
+
+        if ((enemy_health < lowest_hp_figure.health) && // we seek for the figure with the health lower than the health we assumed as minimal
+            (lowest_hp_figure.figure_index != _this->battleData.current_figure) && // we ignore tower's own health, because it's forbidden from attacking itself
+            (distance >= min_radius) && (distance <= max_radius) &&  // we ignore all figures outside of spell range
+            (figureAPI->isAlive(_this->battleData.CGdFigure, enemy_figure))) // we check for the target figure to be alive
+            {
+                lowest_hp_figure.figure_index = enemy_figure;
+                lowest_hp_figure.health = enemy_health;
+            }
+
+    }
+
+    if (lowest_hp_figure.figure_index == target_index)
+    {
+        return 2;
+    }
+    else
+    {
+        return 0;
+    }
+
+}
+```
+
+The full source code of this example can be downloaded [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/indev/examples/dwarf_tower/dwarf_tower.cpp).
