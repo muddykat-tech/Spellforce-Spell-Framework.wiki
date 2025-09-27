@@ -60,9 +60,9 @@ You can download prepared assets here (sorry, not yet).
 Describing the process very short, Spellforce towers work in the following way: when the tower is constructed, it's assigned with a unit which runs tower AI. The units knows a spell that simulates tower projectile. We also want our tower to have advanced AI, so within this example we'd explain how to tweak its AI using AI functions. Thus, we have to complete a few steps to get our tower fully working:
 
 1. Register the custom Spell Type for the Hammer Throw spell.
-1. Register the custom Building Type for the Dwarf Tower.
+1. Register the custom Building Type for the Dwarf Tower building.
 1. Write necessary logic to load essential game data for the Dwarf Tower.
-1. At the moment the Dwarf Tower is built, attach a unit running its AI to it.
+1. At the moment the Dwarf Tower is built, attach a unit to it that runs tower's AI.
 1. Write Single Target AI handler that will make tower unit behave more smart than its counterparts.
 
 
@@ -174,6 +174,55 @@ void __thiscall dwarf_hammer_tower_type_handler(SF_CGdSpell *_this, uint16_t spe
 
 ### Spell Effect handler
 
+```
+   // we pull the pointer for this instance of spell
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+    uint16_t target_index = spell->target.entity_index;
+    uint16_t source_index = spell->source.entity_index;
+
+
+    SF_SpellEffectInfo effect_info;
+    effect_info.spell_id = spell->spell_id;
+    effect_info.job_id = spell->spell_job;
+
+
+    SF_CGdResourceSpell spell_data;
+    spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
+
+    uint16_t isAlive = figureAPI->isAlive(_this->SF_CGdFigure, target_index);
+    uint16_t isTargetable =  toolboxAPI->isTargetable(_this->SF_CGdFigureToolBox, target_index);
+    uint16_t isHostile = toolboxAPI->figuresCheckHostile(_this->SF_CGdFigureToolBox, source_index, target_index);
+    uint16_t isOwner = _this->SF_CGdFigure->figures[target_index].owner;
+
+
+    // we've got a lot of technical conditions which can prevent spell cast, so if we don't meet at least one of them, spell fails
+    if (isAlive != 0 || isTargetable != 0 || isHostile != 0 || isOwner != -1)
+     {
+
+                uint32_t unused;
+
+                SF_CGdTargetData relative_data;
+                relative_data.position.X = 0;
+                relative_data.position.Y = 0;
+                relative_data.entity_type = 1;
+                relative_data.entity_index = target_index;
+
+
+                SF_Rectangle aux_data;
+                aux_data.partA = 0;
+                aux_data.partB = 0;
+
+
+                spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 10, &aux_data);
+                uint16_t damage = spell_data.params[0];
+                uint16_t reduction_percent = toolboxAPI->getPhysDamageReduction(_this->SF_CGdFigureToolBox, source_index, target_index, DWARF_HAMMER_TOWER_LINE);
+                damage = ((uint32_t)(damage * reduction_percent + 5000)) / 10000;
+                toolboxAPI->dealDamage(_this->SF_CGdFigureToolBox, source_index, target_index, damage, 0, 0, 0);
+                spellAPI->setEffectDone(_this, spell_index, 0);
+                return;
+     }
+}
+```
 
 ### Spell End handler
 
@@ -187,9 +236,22 @@ void __thiscall dwarf_hammer_tower_end_handler(SF_CGdSpell *_this, uint16_t spel
 }
 ```
 
-### Building done handler
+### Building Done handler
 
-buildingAPI->attachTowerUnit(_this, building_index, 0xbb5);
+This handler is called only at the moment when construction of the building is finished. It can be used for various purposes: initializing building parameters, controlling building animations and attaching a unit that is necessary to run tower's AI to tower. 
+
+To familiarize with all functions which this handler provides, you could check for vanilla Building Done handlers [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/indev/src/internal/handlers/sf_building_done_handlers.cpp).
+
+The handler itself is going to be surprisingly short. It gives us Building Toolbox global object and the index of a building which was just constructed. We run `attachTowerUnit` function from `buildingAPI` group and link unit ID to building index.
+
+In this case, we should provide unit ID according to *GameData.cff* instead of figure index. The figure for virtual unit will be created automatically with this function. The full handler code will look like this:
+
+```
+void __thiscall dwarf_hammer_tower_done_handler(SF_CGdBuildingToolbox *_this,uint16_t building_index)
+{
+    buildingAPI->attachTowerUnit(_this, building_index, 0xbb5); // 0xbb5 in hex stands for 2997, the ID of unit which is going to simulate tower garrison
+}
+```
 
 ### Single Target AI handler
 
