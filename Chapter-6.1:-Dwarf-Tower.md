@@ -373,44 +373,66 @@ We don't need further calculations at two cases: when the tower sees no enemies 
 
 In those cases we return 0 and interrupt the handler.
 
-
-
-The full code of the handler will look like this:
+If we didn't get into one of dead-ends, we can proceed to the actual AI part. To find which figure has the lowest health possible, we'd need to perform typical sorting from highest value to the lowest. Because we need to remember both figure index and its health, it will be convenient to store them within the structure.
 
 ```
-uint32_t __thiscall dwarf_hammer_tower_ai_handler(SF_CGdBattleDevelopment *_this, uint16_t target_index, uint16_t spell_line, SF_CGdResourceSpell *spell_data)
-{
-    if ((_this->battleData.enemy_figures.entityCount == 0)||
-        (_this->battleData.current_figure == target_index))
-    {
-        return 0;
-    }
-
-
     struct {
                 uint16_t figure_index = 0; 
                 uint32_t health = 0x7fff;  
 
            } lowest_hp_figure;
+```
 
+If you remember from [Chapter 4: Iceblade](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-4:-Iceblade-(under%E2%80%90construction)), 0x7fff is the highest health which a unit theoretically can have. In fact, usually units have much lesser health, so this value will definitely get overwritten.
 
+Let's begin searching through enemy figures in the list provided to us by Battle Development.
+
+```
     for (uint16_t i = 0; i < _this->battleData.enemy_figures.entityCount; i++)
     {
+```
+
+The AI Handler returns all figures at sight. However, the spell radius can be much smaller than tower's sight. Let's also take this in consideration, when we determine the eligible target.
+
+```
         uint32_t max_radius = spell_data->max_range;
-        uint32_t min_radius = spell_data->min_range;
-
-
+        uint32_t min_radius = spell_data->min_range
         SF_Coord tower_position = _this->battleData.CGdFigure->figures[_this->battleData.current_figure].position;
+```
 
+Battle Data has its own set of indexes for units which got caught in sight. However, we don't know their other data. We can access their data with Figure global object, but to use that we need to obtain the unit's real figure index.
 
-        uint16_t enemy_figure = _this->battleData.enemy_figures.data[i].entity_index;
+We can do it in the following manner.
 
+```
+uint16_t enemy_figure = _this->battleData.enemy_figures.data[i].entity_index;
+```
+
+We access property `entity_index` of array `data` of `enemy_figures` entity list of Battle Data. Sounds a bit elongated, but that's how it works. Since now `enemy_figure` will be what we used to call `target_index` in other functions.
+
+**NB:** we can't name this variable `target_index`, because `target_index` is reserved for the figure at which the spell will be fired if we decide so. On the contrary, `enemy_figure` will be used only for the figure which health and other data we're currently considering.
+
+The toolbox API provides function `getDistance` which can be used to calculate the distance between two points in the game world. Let's use it to calculate distance between tower and its supposed target.
+
+```
         SF_Coord target_position = _this->battleData.CGdFigure->figures[enemy_figure].position;
-
-
         uint32_t distance = toolboxAPI->getDistance (&tower_position, &target_position);
+```
 
-        uint16_t enemy_health = _this->battleData.CGdFigure->figures[enemy_figure].health.base_val * (figureAPI->getCurrentHealthPercent(_this->battleData.CGdFigure, enemy_figure)) / 100;
+Let's get enemy figure's health. Unfortunately, there is no way to access figure's current health directly. We have to get its base value and then deduce the current value by applying figure's current health percent to it.
+
+```
+uint16_t enemy_health = _this->battleData.CGdFigure->figures[enemy_figure].health.base_val * (figureAPI->getCurrentHealthPercent(_this->battleData.CGdFigure, enemy_figure)) / 100;
+```
+
+Let's sum up all conditions we require from the target:
+
+1. It must has the health lower than the the lowest health we've determined before.
+1. It must not have the same index as the source of a spell, because the tower can't attack itself.
+1. It must be within spell range.
+1. It must be still alive, because sometimes the handler catches dead figures which are still on the map.
+
+```
 
         if ((enemy_health < lowest_hp_figure.health) && // we seek for the figure with the health lower than the health we assumed as minimal
             (lowest_hp_figure.figure_index != _this->battleData.current_figure) && // we ignore tower's own health, because it's forbidden from attacking itself
@@ -422,17 +444,33 @@ uint32_t __thiscall dwarf_hammer_tower_ai_handler(SF_CGdBattleDevelopment *_this
             }
 
     }
+```
 
+If the new figure meets all conditions, we remember its figure index and its health, and keep going through the list.
+
+When we considered all possible figures, let's decide whether the spell must be applied or not.
+
+If the handler's target is the same as the figure with the lowest health in range of the spell, then we must cast the spell. We return `2` as priority.
+
+```
     if (lowest_hp_figure.figure_index == target_index)
     {
         return 2;
     }
+```
+
+If the handler's target isn't the same as the figure with the lowest health, we deny casting. 
+
+```
     else
     {
         return 0;
     }
-
 }
 ```
+
+The game will automatically the handler for another target at sight. When it will be the proper target, the tower will cast Hammer Throw on it.
+
+The AI handler is completed, and so the all handlers are. The custom building is fully implemented, and it has got advanced AI comparing to vanilla towers. If all assets are present, then the mod is ready for testing. If there were some complications with adding assets, we've prepared [tutorial](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-6.2:-Creating-Custom-Building) in which we explained what assets are necessary for new building and how to add them into the game. Feel free to read!
 
 The full source code of this example can be downloaded [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/indev/examples/dwarf_tower/dwarf_tower.cpp).
