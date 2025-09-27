@@ -174,8 +174,92 @@ void __thiscall dwarf_hammer_tower_type_handler(SF_CGdSpell *_this, uint16_t spe
 
 ### Spell Effect handler
 
+The Spell Effect handler is going to be pretty simple. In this example the spell is going to be instant, hence there is no need to bother with spell tick count unless like in previous example. We're going to just calculate damage and deliver it to a target.
+
+First, let's declare variables to ease the work with the handler and load spell parameters from *GameData.cff*.
+
 ```
-   // we pull the pointer for this instance of spell
+void __thiscall dwarf_hammer_tower_effect_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+    uint16_t target_index = spell->target.entity_index;
+    uint16_t source_index = spell->source.entity_index;
+
+    SF_SpellEffectInfo effect_info;
+    effect_info.spell_id = spell->spell_id;
+    effect_info.job_id = spell->spell_job;
+
+    SF_CGdResourceSpell spell_data;
+    spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
+```
+
+Before applying damage to a target, let's make sure that target is alive, hostile and doesn't belong to neutral faction. Though AI handler is going to filter the most of unsuitable targets out, it's better to make additional check to be absolutely sure about how the spell works:
+
+```
+    if ((figureAPI->isAlive(_this->SF_CGdFigure, target_index))
+        || (toolboxAPI->isTargetable(_this->SF_CGdFigureToolBox, target_index))
+        || (toolboxAPI->figuresCheckHostile(_this->SF_CGdFigureToolBox, source_index, target_index))
+        || ((_this->SF_CGdFigure->figures[target_index].owner) != -1))
+    {
+```
+
+Let's apply visual effect to the target:
+
+```
+                uint32_t unused;
+                SF_CGdTargetData relative_data;
+                relative_data.position.X = 0;
+                relative_data.position.Y = 0;
+                relative_data.entity_type = 1;
+                relative_data.entity_index = target_index;
+
+                SF_Rectangle aux_data;
+                aux_data.partA = 0;
+                aux_data.partB = 0;
+
+                spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 10, &aux_data);
+```
+
+Finally, it's time to deliver damage to the target. Let's obtain damage from spell parameters.
+
+```
+uint16_t damage = spell_data.params[0];
+```
+
+
+Because we're simulating physical attack (tower getting hit by throwing hammer), damage must be reduced by armor rating of a target. In order the necessary adjustment, we can use new function of toolbox API named `getPhysDamageReduction`. It automatically compares attacker and defender statistics, and returns the multiplier. 
+
+The last argument for `getPhysDamageReduction` function is `action ID`, which can be either action type ID (`10000` and `10001` for melee attack, `10002` for ranged attack) or Spell Type ID. Some vanilla spells are hardcoded to completely ignore armor (e. g. *Rock Bullet* with ID **139**), hence this argument is how this function recognizes the damage source.
+
+```
+uint16_t reduction_percent = toolboxAPI->getPhysDamageReduction(_this->SF_CGdFigureToolBox, source_index, target_index, DWARF_HAMMER_TOWER_LINE);
+```
+
+The obtained value must be applied according to the following formula:
+
+```
+damage = ((uint32_t)(damage * reduction_percent + 5000)) / 10000;
+```
+
+We've got the final damage. Let's apply it to the target.
+
+```
+toolboxAPI->dealDamage(_this->SF_CGdFigureToolBox, source_index, target_index, damage, 0, 0, 0);
+```
+
+After that we stop handler, since there is nothing more to do.
+
+```
+                spellAPI->setEffectDone(_this, spell_index, 0);
+                return;
+     }
+}
+```
+
+
+The full code of Spell Effect handler will look like this: 
+
+```
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
     uint16_t target_index = spell->target.entity_index;
     uint16_t source_index = spell->source.entity_index;
@@ -189,14 +273,11 @@ void __thiscall dwarf_hammer_tower_type_handler(SF_CGdSpell *_this, uint16_t spe
     SF_CGdResourceSpell spell_data;
     spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
 
-    uint16_t isAlive = figureAPI->isAlive(_this->SF_CGdFigure, target_index);
-    uint16_t isTargetable =  toolboxAPI->isTargetable(_this->SF_CGdFigureToolBox, target_index);
-    uint16_t isHostile = toolboxAPI->figuresCheckHostile(_this->SF_CGdFigureToolBox, source_index, target_index);
-    uint16_t isOwner = _this->SF_CGdFigure->figures[target_index].owner;
-
-
     // we've got a lot of technical conditions which can prevent spell cast, so if we don't meet at least one of them, spell fails
-    if (isAlive != 0 || isTargetable != 0 || isHostile != 0 || isOwner != -1)
+    if ((figureAPI->isAlive(_this->SF_CGdFigure, target_index))
+        || (toolboxAPI->isTargetable(_this->SF_CGdFigureToolBox, target_index))
+        || (toolboxAPI->figuresCheckHostile(_this->SF_CGdFigureToolBox, source_index, target_index))
+        || ((_this->SF_CGdFigure->figures[target_index].owner) != -1))
      {
 
                 uint32_t unused;
