@@ -39,6 +39,53 @@ registrationAPI->applySpellTag(arrows_reflection_spell, TARGET_ONHIT_SPELL);
 
 ---
 
+### linkAOEAIHandler
+
+This function is used to link an AOE spell to its AI handler. This handler will be automatically triggered whenever a unit possessing this spell considers using it against a single target or against a group of enemies. The handler allows to tune unit behavior depending on under what circumstances the spell must be used.
+
+
+**Parameters:**
+
+`Spell`: Pointer to the `SFSpell` structure representing the spell.  
+`Handler`: Pointer to the AOE AI handler function.
+
+**Function Signature:**
+
+```cpp
+void linkAOEAIHandler(SFSpell *spell, ai_aoe_handler_ptr handler);
+```
+
+**Example Usage:**
+
+```cpp
+registrationAPI->linkAOEAIHandler(shield_wall_universal_spell, &shield_wall_universal_ai_aoe_handler);
+```
+
+---
+
+### linkAvoidanceAIHandler
+
+This function is used to link the spell to its Avoidance AI handler. This handler is automatically triggered whenever a unit possessing specific spell gets engaged into melee combat. This handler can be used to make the unit flee from combat or negate/avoid hostility in some other way.
+
+**Parameters:**
+
+`Spell`: Pointer to the `SFSpell` structure representing the spell.  
+`Handler`: Pointer to the Spell Refresh handler function.
+
+**Function Signature:**
+
+```cpp
+void linkAvoidanceAIHandler(SFSpell *spell, ai_avoidance_handler_ptr handler);
+```
+
+**Example Usage:**
+
+```cpp
+registrationAPI->linkAvoidanceAIHandler(shield_wall_universal_spell, &shield_wall_universal_ai_aoe_handler);
+```
+
+---
+
 ### linkBuildingDoneHandler
 
 This function is used to link the building type with the building handler which is triggered at the moment when the building construction is finished. For example, this handler is used to attach units to watchtowers.
@@ -196,6 +243,31 @@ registrationAPI->linkOnHitHandler(iceblade_spell, &iceblade_onhit_handler, PHASE
 ---
 
 ### linkRefreshHandler
+
+This function is used to link the spell to its Spell Refresh handler. The refresh handler is used to determine whether the target has already been affected by a previous instance of the same spell or by another spell that provides a similar effect that interferes with the effect we are going to apply to the affected target. 
+
+This handler is triggered with a wrapper function `spellAPI->checkCanApply(*SF_CGdSpell, spell_index)`[(see here)](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/SRD:-Spell-Functions#checkcanapply) which is typically called within a Spell Effect handler during the initial tick.
+
+**Parameters:**
+
+`Spell`: Pointer to the `SFSpell` structure representing the spell.  
+`Handler`: Pointer to the Spell Refresh handler function.
+
+**Function Signature:**
+
+```cpp
+void linkRefreshHandler(SFSpell *spell, refresh_handler_ptr handler);
+```
+
+**Example Usage:**
+
+```cpp
+registrationAPI->linkRefreshHandler(shield_wall_group_spell, &shield_wall_group_refresh_handler);
+```
+
+---
+
+### linkSingleTargetAIHandler
 
 This function is used to link the spell to its Spell Refresh handler. The refresh handler is used to determine whether the target has already been affected by a previous instance of the same spell or by another spell that provides a similar effect that interferes with the effect we are going to apply to the affected target. 
 
