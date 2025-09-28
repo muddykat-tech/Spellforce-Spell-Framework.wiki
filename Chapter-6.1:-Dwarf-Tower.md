@@ -355,7 +355,7 @@ When the handler is called, it provides us a set of parameters. The first is Bat
 
 Then it's the index of the target figure at which the spell is going to be aimed, and it's the spell line (Spell Type) of a spell for which the handler was called.
 
-When the handler is finished, it must return some integer value determining the priority of casting the spell in the given circumstances. 0 means the spell won't be applied. 1 stands for medium-priority, and 2 stands for the highest priority. Then handlers for other spells available will be triggered, and the spell with the highest priority will be cast. 
+When the handler is finished, it must return some integer value determining the priority of casting the spell in the given circumstances. **0** means the spell won't be applied. **1** stands for the highest priority, and the higher the number, the lesser the priority is. Then handlers for other spells available will be triggered, and the spell which got the lowest number (but not **0**) will be cast. 
 
 It's also worth of noting, that things such as whether unit has enough of mana to cast or whether spell cooldown is off, are handled by game engine automatically. Gladly, you don't need to bother with those details.
 
