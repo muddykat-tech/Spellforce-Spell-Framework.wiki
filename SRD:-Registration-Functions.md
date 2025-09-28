@@ -446,11 +446,15 @@ void __thiscall dwarf_hammer_tower_done_handler(SF_CGdBuildingToolbox *_this, ui
 }
 ``` 
 
+The full list of vanilla Building Done handlers can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/indev/src/internal/handlers/sf_building_done_handlers.cpp).
+
 ---
 
 ### Deal Damage Handler
 
 The Deal Damage Handler is called whenever a figure gets damaged, provided the attacked figure is currently under the effect of a spell which was linked to the Deal Damage handler during mod initialization.
+
+The handler provides Figure Toolbox global object, source index, target index, amount of incoming damage, flag determining whether damage belongs to spell, flag determining whether damage is ranged and the index of the spell, if damage is dealt by a spell.
 
 The function implementing the Deal Damage handler should be declared as follows:
 
@@ -460,6 +464,8 @@ uint16_t __thiscall custom_spell_deal_damage_handler(SF_CGdFigureToolbox *_toolb
 return current_damage; // this handler obligatory has to return some value, otherwise the damage calculation gets unpredictable
 }
 ``` 
+
+The full list of vanilla Deal Damage handlers can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/handlers/sf_spelldamage_handlers.cpp).
 
 ---
 
@@ -498,6 +504,8 @@ void __thiscall custom_spell_effect_handler(SF_CGdSpell *_this, uint16_t spell_i
 }
 ``` 
 
+The full list of vanilla Spell Effect handlers can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/handlers/sf_spelleffect_handlers.cpp).
+
 ---
 
 ### Spell End Handler
@@ -511,7 +519,9 @@ The function implementing the Spell End handler should be declared as follows:
 void __thiscall custom_spell_end_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
 }
-``` 
+```
+
+The full list of vanilla Spell Eтв handlers can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/handlers/sf_spellend_handlers.cpp). 
 
 ---
 
@@ -532,6 +542,8 @@ return damage; // this handler obligatory has to return some value, otherwise th
 }
 ``` 
 
+The full list of vanilla On Hit handlers can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/handlers/sf_onhit_handlers.cpp). 
+
 ---
 
 ### Spell Refresh Handler
@@ -549,6 +561,8 @@ return 1;
 }
 ``` 
 
+The full list of vanilla Spell Refresh handlers can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/handlers/sf_spellrefresh_handlers.cpp). 
+
 ---
 
 ### Spell Subeffect Handler
@@ -562,6 +576,8 @@ void __thiscall custom_spell_sub_effect_handler(SF_CGDEffect *_this, uint16_t ef
 {
 }
 ``` 
+
+The full list of vanilla Spell Subeffect handlers can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/handlers/sf_sub_effect_handlers.cpp).
 
 ---
 
@@ -578,9 +594,13 @@ void __thiscall custom_spell_handler(SF_CGdSpell *_this, uint16_t spell_index)
 }
 ``` 
 
+The full list of vanilla Spell Type handlers can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/handlers/sf_spelltype_handlers.cpp).
+
 # Enums
 
 ### SpellTag
+
+A spell tag can be used to alternate the default behavior of spell according to one of templates, those are listed below:
 
 ```
 	NONE = 0,
