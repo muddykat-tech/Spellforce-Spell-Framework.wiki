@@ -65,7 +65,7 @@ registrationAPI->linkAOEAIHandler(shield_wall_universal_spell, &shield_wall_univ
 
 ### linkAvoidanceAIHandler
 
-This function is used to link the spell to its Avoidance AI handler. This handler is automatically triggered whenever a unit possessing specific spell gets engaged into melee combat. This handler can be used to make the unit flee from combat or negate/avoid hostility in some other way.
+This function is used to link the spell to its Avoidance AI handler. This handler is automatically triggered whenever a unit possessing specific spell gets engaged into melee combat. This handler can be used to make the unit put on a defensive spell when it's just time or somehow avoid combat.
 
 **Parameters:**
 
@@ -81,7 +81,7 @@ void linkAvoidanceAIHandler(SFSpell *spell, ai_avoidance_handler_ptr handler);
 **Example Usage:**
 
 ```cpp
-registrationAPI->linkAvoidanceAIHandler(shield_wall_universal_spell, &shield_wall_universal_ai_aoe_handler);
+registrationAPI->linkAvoidanceAIHandler(invulnerability, &sf_ai_avoidance_invulnerability_handler);
 ```
 
 ---
@@ -394,14 +394,54 @@ SFSpell *shield_wall_spell = registrationAPI->registerSpell(SHIELD_WALL_LINE);
 
 ## Handler Declarations
 
-### Building Done Handler
+### AOE AI Handler
 
-The Building Done Handler is called at the moment when the building construction is finished. It can be used for various purposes: for example to initialize some of building XData or to attach a garrison unit to a watchtower when it's constructed.
+The AI ​​AOE handler is called when a unit sees at least one target, whether hostile or friendly. This handler allows the unit to decide whether to cast an AOE spell. 
 
-The function implementing the Building Done Handler should be declared as follows:
+The handler provides Battle Development global object which acts as collection of lists of all figures and buildings in unit's sight, grouped by their relationship to the initial unit (ally, hostile). The handler also provides the target's position and the spell data of a spell that will be cast.
+
+The handler must return an integer value that determines the priority of the spell in question. The value **0** stands for not casting the spell, **1** stands for the highest priority, and after that the higher value stands for the lower priority.
+
+The function implementing the AOE AI handler should be declared as follows:
 
 ```cpp
-void __thiscall dwarf_hammer_tower_done_handler(SF_CGdBuildingToolbox *_this,uint16_t building_index)
+uint32_t __thiscall shield_wall_universal_ai_aoe_handler(SF_CGdBattleDevelopment *_this, SF_Coord *position, uint16_t spell_line, SF_CGdResourceSpell *spell_data)
+{
+    return 1;
+}
+``` 
+
+The full list of vanilla AOE AI handlers can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/handlers/sf_ai_aoe_handlers.cpp).
+
+---
+
+### Avoidance AI Handler
+
+The Avoidance AI handler gets called when a unit possessing the spell becomes engaged in a melee combat. This handler controls such vanilla spells as Invulnerability, Hypnotize, Fire Shield, Ice Shield, Petrify, etc. It can be used to make the unit apply defensive spell in time, negate the hostile situation or escape it in some peculiar way. 
+
+The handler must return an integer value that determines the priority of the spell in question. The value **0** stands for not casting the spell, **1** stands for the highest priority, and after that the higher value stands for the lower priority.
+
+The function implementing the Avoidance AI handler should be declared as follows:
+
+```cpp
+uint32_t __thiscall sf_ai_avoidance_invulnerability_handler(CGdAIBattleData *_this, uint16_t figure_index, uint16_t spell_index)
+{
+    return 250;
+}
+``` 
+
+The full list of vanilla Avoidance AI handlers can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/handlers/sf_ai_avoidance_handlers.cpp).
+
+---
+
+### Building Done handler
+
+The Building Done handler is called at the moment when the building construction is finished. It can be used for various purposes: for example to initialize some of building XData or to attach a garrison unit to a watchtower when it's constructed.
+
+The function implementing the Building Done handler should be declared as follows:
+
+```cpp
+void __thiscall dwarf_hammer_tower_done_handler(SF_CGdBuildingToolbox *_this, uint16_t building_index)
 {
 }
 ``` 
@@ -420,6 +460,29 @@ uint16_t __thiscall custom_spell_deal_damage_handler(SF_CGdFigureToolbox *_toolb
 return current_damage; // this handler obligatory has to return some value, otherwise the damage calculation gets unpredictable
 }
 ``` 
+
+---
+
+### Single Target AI Handler
+
+This handler is called whenever a unit possessing the spell sees at least one target doesn't matter whether it's hostile or friendly. 
+
+The handler provides Battle Development global object which acts as collection of lists of all figures and buildings in unit's sight, grouped by their relationship to the initial unit (ally, hostile). 
+
+The handler provides the target index at which the spell will be aimed. Also, the spell provides the spell line (Spell Type ID) of a spell that will be cast.
+
+The handler must return an integer value that determines the priority of the spell in question. The value **0** stands for not casting the spell, **1** stands for the highest priority, and after that the higher value stands for the lower priority.
+
+The function implementing the Single Target AI handler should be declared as follows:
+
+```cpp
+uint32_t __thiscall shield_wall_universal_ai_handler(SF_CGdBattleDevelopment *_this, uint16_t target_index, uint16_t spell_line, SF_CGdResourceSpell *spell_data)
+{
+    return 1;
+}
+``` 
+
+The full list of vanilla Single Target AI handlers can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/handlers/sf_ai_spell_handlers.cpp).
 
 ---
 
