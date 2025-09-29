@@ -41,6 +41,64 @@ __*__ Building slots are 35, 50, 54, 97, 101, 105 are free. Building slot 37 is 
 
 # Editing GameData.cff
 
+## Making a spell
+
+In fact, the tower projectiles are simulated with spells. To make the Dwarf Tower, you have to create a custom spell that works against a single target. Let's call it Hammer Throw, because the tower we're making is going to garrison dwarven hammer-thrower.
+
+In more details creating a custom spell is explained in [Chapter 0](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-0:-Build-environment#creating-a-new-spell), section **Creating new spell.**
+
+You should repeat steps from there, aside from that you don't need to create a scroll carrying this spell, since we don't need to make this spell usable by player character. 
+
+Declare new Spell Type for Hammer Throw. Assign it flags, type and range as on the screenshot. 
+
+<img width="731" height="229" alt="image" src="https://github.com/user-attachments/assets/ca27c1d4-5b61-4921-8445-c9c4fdf645a6" />
+
+Then you should create respective spell for newly created Spell Type. It should have Requirements 1 fields set as **7** and **1** and **5**. Faction **1** stands for enemy, Target type **1** stands for a single figure.
+
+Casting time and recast time determines the tower's attack speed.
+
+Mana cost must be set to **0**, otherwise tower attacks would become inconsistent. This value can be experimented with, but it's better to put it as **0** currently for the sake of simplicity.
+
+Effect power should be set to 100.
+
+Parameter 0 is the only custom parameter the spell has. It stands for spell base damage before armor reduction is applied. 
+
+You can consult with the screenshot below to check whether every parameter is set correctly.
+
+<img width="1381" height="842" alt="image" src="https://github.com/user-attachments/assets/086e81de-cb11-4658-a034-a920f5c22aca" />
+
+The spell is ready for use. Now it must be added to a unit, which is going to control tower's AI.
+
+## Making tower unit
+
+When a tower is built in Spellforce, it gets assigned with a unit which runs its AI. The unit decides which target to attack and when with the spell that is made to simulate tower projectile.
+
+The Spellforce unit is built from two main records, which are held in sections *2024, Unit general data/link with unit stats* and *2005, Unit/hero stats*. Unit general data defines unit equipment and spells, and appearance, and Unit stats define unit parameters such as Strength, Agility, Intelligence, etc. 
+
+Because the unit is going to exist in game only virtually, and it's only purpose to cast spells, it will be enough to duplicate any of vanilla tower units. You can filter them among other units with search field. Open section *2025 Unit/hero stats*, enter searching word "Tower", pick "Text" group and then press "New search" button.
+
+<img width="499" height="960" alt="image" src="https://github.com/user-attachments/assets/5171bf97-5132-40c8-bd3f-ad6edf2bd5f6" />
+
+The editor will show all tower units which exist in game. Select any and press "copy button".
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/604fef6b-2437-449a-b4e4-8869327e7ca5" />
+
+Then click "Clear search" and press "Add button" which will be highlighted yellow, because there is a unit in clipboard. It will create unit which already has got stats, so you won't need to manually fill every parameter. 
+
+Replace new unit's Race ID with number 2 which stands for Dwarves.
+
+<img width="1380" height="845" alt="image" src="https://github.com/user-attachments/assets/206c210f-bf2a-4075-adca-1ec7b9ac8735" />
+
+When we've got unit stats, let's proceed to the section *2024, Unit general data/link with unit stats*. Copy-paste any suitable unit, and edit its Unit stats ID to match with ID of stats which you've made before. For this example unit stats list has ID 2964, and the unit has ID 2997 (vanilla units belong to range 1-2996).
+
+<img width="1368" height="797" alt="image" src="https://github.com/user-attachments/assets/f2bd071a-5f47-4f5c-be69-b663cfab1d78" />
+
+Then you should go to the tab "
+
+
+
+## Making building project
+
 # Registering Building and Unit
 
 The scripts which register game objects are stored complied within game files. However, if you've downloaded the Spellforce beta version, there will be a folder called `modding` within the Spellforce main folder. This folder contains decompiled scripts. Those scripts can be edited in order add new models, animations, spell visual effects and so on. 
