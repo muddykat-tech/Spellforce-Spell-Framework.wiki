@@ -31,13 +31,13 @@ The JSON possesses following fields:
 | name_id | The ID of a text data record that stores building name. | Integer |
 | race | The ID of a faction to which the building belongs to. More IDs can be checked with GameData editor in section 2022 "Race stats" | 1 - humans, 2 - dwarves, 3 - elves, 4 - trolls, 5 - orcs, 6 - dark elves. |
 | resources | An object containing array of resources called "list" and an integer field "number" which determines the number of resource types necessary to construct the building. |
-| list | Array of type-amount pairs containing data of required resources. | ```"resources": { list: [ { "amount": 200, "type": stone } ], "number": 1  }```  |
-| type | The json string representing type of resource that is required to construct the building | Possible types are "stone", "food", "wood", "iron", "moonsilver", "aria", "lenya"  |
-| amount | The json integer representing amount of resource of specified type that is required to construct the building. | Integer |
-| number |  An amount of resource types which are required to construct the building. |
+| resources.list | Array of type-amount pairs containing data of required resources. | ```"resources": { list: [ { "amount": 200, "type": stone } ], "number": 1  }```  |
+| resources.list[n].type | The json string representing type of resource that is required to construct the building | Possible types are "stone", "food", "wood", "iron", "moonsilver", "aria", "lenya"  |
+| resources.list[n].amount | The json integer representing amount of resource of specified type that is required to construct the building. | Integer |
+| resources.number |  An amount of resource types which are required to construct the building. |
 | slot_count | An amount of units which can enter the tower | Integer in range 0-256 |
 
-__*__ Building slots are 35, 50, 54, 97, 101, 105 are free. Building slot 37 is registered for "Elf Druid Guild" but is unused too. Its model is archer tower put there as placeholder and it can't be constructed by workers of the faction (3, elves) it is assigned to. 
+__*__ Building slots are 35, 50, 54, 97, 101, 105 are free. Building slot 37 is registered for "Elf Druid Guild" but is unused too, since it can't be constructed by workers of the faction (3, elves) it is assigned to and its model is archer tower put there only as placeholder. 
 
 # Editing GameData.cff
 
@@ -47,21 +47,21 @@ The scripts which register game objects are stored complied within game files. H
 
 Then you should open the `modding\script` folder and find file named `sql_building.lua` inside. Scroll its down and add the following line below the "blade tower" numbered 213.
 ```lua
-[214] = {mesh={"building_dwarf_hammer_tower", "building_dwarf_forge_decal", "building_dwarf_forge_frame", }, selectionscaling=3},
+[222] = {mesh={"building_dwarf_hammer_tower", "building_dwarf_forge_decal", "building_dwarf_forge_frame", }, selectionscaling=3},
 ```
-This line would assign the building its unique ID, as well as link the building with its model. The number in square brackets must be 214 or higher, because IDs in 1-213 range are used by vanilla buildings. 
+This line would assign the building its unique ID, as well as link the building with its model. The number in square brackets must be 214 or higher, because IDs in 1-213 range are used by vanilla buildings (except slots 35, 50, 54, 97, 101, 105 and 37 as explained above). 
 
 The mesh name should match the mesh filename spelled without .msb extension.
 
 Selection scaling essentially can be anything below 20. The number can go higher, but it would make the building overtly big.
 
-Find file name `sql_unit.lua` inside. Navigate down and add the following line below of Bergteufel numbered 2996:
+Find file name `sql_unit.lua` inside. Navigate down and add the following line below "Bergteufel" numbered 2996:
 
 ```lua
 [2997] = {r=255, g=255, b=255, a=255, name="AI dwarf hammer thrower (DO NOT PLACE)"},
 ```
 
-Number 2997 corresponds to ID of the unit which is going to be attached to the tower. If you have mods which add custom units to the game, then this number can be any other. It's only important for it to match with the dwarf hammer thrower within *GameData.cff*.
+Number 2997 corresponds to ID of the unit which is going to be attached to the tower. If you have mods which add custom units to the game, then this number can be any other. It's only important for it to match with the Dwarf Hammer Thrower within *GameData.cff*.
 
 # Registering Spell Visual Effect
 
