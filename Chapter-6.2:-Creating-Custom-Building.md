@@ -18,7 +18,7 @@ The JSON possesses following fields:
 
 | Field       | Description | Acceptable values |
 | ----------- | ----------- | ----------- |
-| building_required      | The ID of building which you must have built before in order to construct. Vanilla buildings within *GameData.cff* occupy numbers in range 1-213, and custom buildings can have any number higher than that, provided this number isn't already taken.*       | Integer in the range 214-256 |
+| building_required      | The ID of building which you must have built before in order to construct. Vanilla buildings within *GameData.cff* occupy numbers in range 1-213, and custom buildings can have any number higher than that, provided this number isn't already taken.__*__       | Integer in the range 214-256 |
 | can_enter   | This boolean defines whether units can enter the building.        | True if unit is allowed to enter into the building. |
 | center_x      | The center of model rotation along X axis. Also it's position of the worker if it's attached to building.  **NB:** Must be outside of any collision polygons, otherwise the building gets inaccessible.       |
 | center_y  | The center of model rotation along Y axis. Also it's the position of the worker if it's attached to building.  **NB:** Must be outside of any collision polygons, otherwise the building gets inaccessible.      |
@@ -26,14 +26,18 @@ The JSON possesses following fields:
 | Collisions  | This field contains an array of coordinates (points) that outline the collision boundary of the buildings.  | Array of points defined with X, Y values represented as integers. Also, "collisions" object has got "shadow" property which accepts values "true" or "false". |
 | description_id | The ID of a text data record that stores building description. | Integer |
 | flags | | Integer |
-| health | The building maximum amount of health. | Integer above 0 |
+| health | The building maximum amount of health. | Integer in range 1-32767 |
 | id | The building ID. Should be anything above 213, since range 1-213 is occupied by vanilla buildings. | Integer in the range 214-256 | 
 | name_id | The ID of a text data record that stores building name. | Integer |
 | race | The ID of a faction to which the building belongs to. More IDs can be checked with GameData editor in section 2022 "Race stats" | 1 - humans, 2 - dwarves, 3 - elves, 4 - trolls, 5 - orcs, 6 - dark elves. |
-| resources | An object containing array named "list", which stores resource costs described as integer "amount" and string "type". Also contains field number specifying number of resources kinds (?) required to construct the building.   | ```"resources": { list: [ { "amount": 200, "type": stone } ], "number": 1``` } |
-| slot_count | An amount of units which can enter the tower | Integer, 0 and above |
+| resources | An object containing array of resources called "list" and an integer field "number" which determines the number of resource types necessary to construct the building. |
+| list | Array of type-amount pairs containing data of required resources. | ```"resources": { list: [ { "amount": 200, "type": stone } ], "number": 1  }```  |
+| type | The json string representing type of resource that is required to construct the building | Possible types are "stone", "food", "wood", "iron", "moonsilver", "aria", "lenya"  |
+| amount | The json integer representing amount of resource of specified type that is required to construct the building. | Integer |
+| number |  An amount of resource types which are required to construct the building. |
+| slot_count | An amount of units which can enter the tower | Integer in range 0-256 |
 
-*****
+__*__ Building slots are 35, 50, 54, 97, 101, 105 are free. Building slot 37 is registered for "Elf Druid Guild" but is unused too. Its model is archer tower put there as placeholder and it can't be constructed by workers of the faction (3, elves) it is assigned to. 
 
 # Editing GameData.cff
 
