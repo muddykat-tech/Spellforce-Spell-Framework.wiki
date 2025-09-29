@@ -65,7 +65,7 @@ Parameter 0 is the only custom parameter the spell has. It stands for spell base
 
 You can consult with the screenshot below to check whether every parameter is set correctly.
 
-<img width="1381" height="842" alt="image" src="https://github.com/user-attachments/assets/086e81de-cb11-4658-a034-a920f5c22aca" />
+<img width="920" height="561" alt="image" src="https://github.com/user-attachments/assets/086e81de-cb11-4658-a034-a920f5c22aca" />
 
 The spell is ready for use. Now it must be added to a unit, which is going to control tower's AI.
 
@@ -81,18 +81,18 @@ Because the unit is going to exist in game only virtually, and it's only purpose
 
 The editor will show all tower units which exist in game. Select any stats and press "copy" button.
 
-<img width="1378" height="923" alt="image" src="https://github.com/user-attachments/assets/820a9086-a483-40f7-ac01-976f6ca43289" />
+<img width="920" height="561" alt="image" src="https://github.com/user-attachments/assets/820a9086-a483-40f7-ac01-976f6ca43289" />
 
 
 Then click "Clear search" and press "Add button" which will be highlighted yellow, because there is a unit in clipboard. It will create unit which already has got stats, so you won't need to manually fill every parameter. 
 
 Replace new unit's Race ID with number 2 which stands for Dwarves.
 
-<img width="1380" height="845" alt="image" src="https://github.com/user-attachments/assets/206c210f-bf2a-4075-adca-1ec7b9ac8735" />
+<img width="920" height="561" alt="image" src="https://github.com/user-attachments/assets/206c210f-bf2a-4075-adca-1ec7b9ac8735" />
 
 When we've got unit stats, let's proceed to the section *2024, Unit general data/link with unit stats*. Copy-paste any suitable unit, and edit its Unit stats ID to match with ID of stats which you've made before. For this example unit stats list has ID 2964, and the unit has ID 2997 (vanilla units belong to range 1-2996).
 
-<img width="1368" height="797" alt="image" src="https://github.com/user-attachments/assets/f2bd071a-5f47-4f5c-be69-b663cfab1d78" />
+<img width="920" height="561" alt="image" src="https://github.com/user-attachments/assets/f2bd071a-5f47-4f5c-be69-b663cfab1d78" />
 
 Then you should go to the tab "
 
