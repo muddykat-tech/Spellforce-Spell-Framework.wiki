@@ -77,12 +77,11 @@ The Spellforce unit is built from two main records, which are held in sections *
 
 Because the unit is going to exist in game only virtually, and it's only purpose to cast spells, it will be enough to duplicate any of vanilla tower units. You can filter them among other units with search field. Open section *2025 Unit/hero stats*, enter searching word "Tower", pick "Text" group and then press "New search" button.
 
-<img width="561" height="920" alt="image" src="https://github.com/user-attachments/assets/5171bf97-5132-40c8-bd3f-ad6edf2bd5f6" />
+<img width="582" height="978" alt="image" src="https://github.com/user-attachments/assets/260bec93-bb91-4567-87c6-8c462b6ec99c" />
 
 The editor will show all tower units which exist in game. Select any stats and press "copy" button.
 
 <img width="920" height="561" alt="image" src="https://github.com/user-attachments/assets/820a9086-a483-40f7-ac01-976f6ca43289" />
-
 
 Then click "Clear search" and press "Add button" which will be highlighted yellow, because there is a unit in clipboard. It will create unit which already has got stats, so you won't need to manually fill every parameter. 
 
@@ -90,12 +89,29 @@ Replace new unit's Race ID with number 2 which stands for Dwarves.
 
 <img width="920" height="561" alt="image" src="https://github.com/user-attachments/assets/206c210f-bf2a-4075-adca-1ec7b9ac8735" />
 
-When we've got unit stats, let's proceed to the section *2024, Unit general data/link with unit stats*. Copy-paste any suitable unit, and edit its Unit stats ID to match with ID of stats which you've made before. For this example unit stats list has ID 2964, and the unit has ID 2997 (vanilla units belong to range 1-2996).
+When we've got unit stats, let's proceed to the section *2024, Unit general data/link with unit stats*. Copy-paste any suitable unit and edit *Unit stats ID* field to match with the index of stats which you've made before.
+
+For this example unit stats list has ID **2964**, and the unit has ID **2997** (vanilla units belong to range 1-2996).
 
 <img width="920" height="561" alt="image" src="https://github.com/user-attachments/assets/f2bd071a-5f47-4f5c-be69-b663cfab1d78" />
 
-Then you should go to the tab "
+Then you should go to the Unit's Equipment tab and edit it accordingly.
 
+<img width="851" height="390" alt="image" src="https://github.com/user-attachments/assets/1fb89173-c7b7-4334-a0fd-1bd8fae588e6" />
+
+Don't mind it having human right hand, there is no right hand made specially for dwarves. All dwarven units are using human hands. 
+
+Edit the equipment and go back to unit's general data. 
+
+<img width="920" height="561" alt="image" src="https://github.com/user-attachments/assets/f2bd071a-5f47-4f5c-be69-b663cfab1d78" />
+
+After that you should go to Unit Spells tab.
+
+<img width="822" height="364" alt="image" src="https://github.com/user-attachments/assets/b7ffd1a4-f735-45e9-bc68-c18858ec35b1" />
+
+Select the empty record and change Spell ID there to index of a spell created before. In this example, it is numbered **3553** for example.
+
+The unit it's ready. Mark down its ID somewhere, because you'll need to reference it in mod's code to attach the unit to the tower as part of Building Done handler.
 
 
 ## Making building project
