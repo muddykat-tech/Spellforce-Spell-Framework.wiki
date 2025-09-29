@@ -85,7 +85,7 @@ The editor will show all tower units which exist in game. Select any stats and p
 
 Then click "Clear search" and press "Add button" which will be highlighted yellow, because there is a unit in clipboard. It will create unit which already has got stats, so you won't need to manually fill every parameter. 
 
-Replace new unit's Race ID with number 2 which stands for Dwarves.
+Replace new unit's Race ID with number 2 which stands for Dwarves faction.
 
 <img width="920" height="561" alt="image" src="https://github.com/user-attachments/assets/206c210f-bf2a-4075-adca-1ec7b9ac8735" />
 
