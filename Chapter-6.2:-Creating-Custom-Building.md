@@ -77,11 +77,12 @@ The Spellforce unit is built from two main records, which are held in sections *
 
 Because the unit is going to exist in game only virtually, and it's only purpose to cast spells, it will be enough to duplicate any of vanilla tower units. You can filter them among other units with search field. Open section *2025 Unit/hero stats*, enter searching word "Tower", pick "Text" group and then press "New search" button.
 
-<img width="499" height="960" alt="image" src="https://github.com/user-attachments/assets/5171bf97-5132-40c8-bd3f-ad6edf2bd5f6" />
+<img width="561" height="920" alt="image" src="https://github.com/user-attachments/assets/5171bf97-5132-40c8-bd3f-ad6edf2bd5f6" />
 
-The editor will show all tower units which exist in game. Select any and press "copy button".
+The editor will show all tower units which exist in game. Select any stats and press "copy" button.
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/604fef6b-2437-449a-b4e4-8869327e7ca5" />
+<img width="1378" height="923" alt="image" src="https://github.com/user-attachments/assets/820a9086-a483-40f7-ac01-976f6ca43289" />
+
 
 Then click "Clear search" and press "Add button" which will be highlighted yellow, because there is a unit in clipboard. It will create unit which already has got stats, so you won't need to manually fill every parameter. 
 
