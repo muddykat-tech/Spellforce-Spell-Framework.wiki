@@ -109,7 +109,7 @@ Registering building is done in the way similar to how we registered custom spel
 
 Let's declare a pointer to SFBuilding structure and assign registerBuilding function result to it.
 
-```SFBuilding *dwarf_tower = registrationAPI->registerBuilding(214);```
+```SFBuilding *dwarf_tower = registrationAPI->registerBuilding(222);```
 
 Then we have to link the custom building with its game data stored within JSON in the mod folder. Let's pass the pointer to Dwarf Tower and assign it's a name of JSON. Please note, that you shouldn't specify `.json` extension, it's added automatically.
 
