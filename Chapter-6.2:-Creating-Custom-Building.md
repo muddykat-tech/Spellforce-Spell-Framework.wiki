@@ -74,7 +74,7 @@ Effect power should be set to 100.
 
 Parameter 0 is the only custom parameter the spell has. It stands for spell base damage before armor reduction is applied. 
 
-You can consult with the screenshot below to check whether every parameter is set correctly.
+You can refer to the screenshot below to check if each parameter is correct.
 
 <img width="920" height="561" alt="image" src="https://github.com/user-attachments/assets/086e81de-cb11-4658-a034-a920f5c22aca" />
 
@@ -127,9 +127,56 @@ The unit it's ready. Mark down its ID somewhere, because you'll need to referenc
 
 ## Making building project
 
+The building can't be constructed out of nothing. Your character needs to obtain and equip building rune, in order to make tower available to be built by dwarven workers. 
+
+Fortunately, building projects are represented as a set of two scrolls: inventory one and its equipped version. They have their own type, so game engine doesn't confuse them with spell scrolls. However, the principle remains the very same.
+
+Open *2003, Item general info section*. Add two new items. The first item must have Item type set to 7 and 3, the second item must have Item type set to 9 and 3. 
+
+The former field determines Item type. 7 stands for unequipped building plan, 9 stands for instance of building plan when it's equipped to the hero. 
+
+<img width="774" height="704" alt="image" src="https://github.com/user-attachments/assets/593034a9-ff17-4689-8367-75b6dd198dab" />
+
+The latter field stands for building faction. Due to some error, this number must be **3** for building to be available for Dwarves, even though in general **3** stands for Elves faction.
+
+<img width="774" height="711" alt="image" src="https://github.com/user-attachments/assets/49b4380d-803d-4af9-880b-1056491e5efb" />
+
+Also, both scrolls must have building ID matching the index of the building which was used to register the building within the code. In this example, this number is **222**.
+
+<img width="697" height="243" alt="image" src="https://github.com/user-attachments/assets/955686ff-1f4d-49cd-a03e-5cf4f5474fd1" />
+
+
+Then you should link scrolls to each other. Select the first (uninstalled scroll) and press "Add scroll link for the item" button twice. Put the index of the second scroll to the field Installed item ID.
+
+<img width="835" height="159" alt="image" src="https://github.com/user-attachments/assets/88bbf8b9-84c7-4087-9e29-e621ce2463de" />
+
+Let's add UI to the scroll. The UI we register here would work as a frame for image of the tower loaded directly from custom assets.
+
+The unequipped instance of scroll requires two UI lines. Assign `ui_item_planscroll_dwarf` to the first one.
+
+<img width="835" height="395" alt="image" src="https://github.com/user-attachments/assets/5044a3d6-bfe6-44c8-b2cc-bbf81b427f1d" />
+
+Then make the second line, and assign `ui_btn_tower_dwarf` to it. 
+
+<img width="829" height="393" alt="image" src="https://github.com/user-attachments/assets/e633b7b6-e346-4145-8e31-0e477b934f12" />
+ 
+The equipped instance of scroll requires only one UI icon. 
+
+Go to its UI data and assign `ui_btn_tower_dwarf` to the line inside.
+
+<img width="836" height="396" alt="image" src="https://github.com/user-attachments/assets/8f6fe124-8f4f-4b6c-ba68-9aa7c7615d5d" />
+
+With that the building plan is complete.
+
+<img width="779" height="445" alt="image" src="https://github.com/user-attachments/assets/9aa2f36e-37ec-48b4-baf0-1d17cc2516ed" />
+
+Add it to the inventory of any familiar merchant. Then you can buy a scroll any time and test building in-game. But not before we complete the last part of this chapter.
+
 # Registering Building and Unit
 
-The scripts which register game objects are stored complied within game files. However, if you've downloaded the Spellforce beta version, there will be a folder called `modding` within the Spellforce main folder. This folder contains decompiled scripts. Those scripts can be edited in order add new models, animations, spell visual effects and so on. 
+To complete preparations, you'd also need to register building's assets for the game engine. Game data stored in JSON must be somehow linked with mesh, textures and animations. 
+
+The scripts which register game objects are stored compiled within game files. However, if you've downloaded the Spellforce beta version, there will be a folder called `modding` within the Spellforce main folder. This folder contains decompiled scripts. Those scripts can be edited in order add new models, animations, spell visual effects and so on. 
 
 Then you should open the `modding\script` folder and find file named `sql_building.lua` inside. Scroll its down and add the following line below the "blade tower" numbered 213.
 ```lua
@@ -179,5 +226,10 @@ EffectSave("ThrowHammerTower")
 
 Those lines determine the visual effect which was linked to Spell Type governing Hammer Throw in previous paragraph.
 
+---
 
+Now the custom tower is completely finished and ready for testing. You should buy a scroll from the merchant you added it to, equip it to the hero and go to any map which has the Dwarven Monument on it. 
 
+*Hint*: You can use command `Application: GiveMeGoods(1000)` in Spellforce console which can be opened with pressing 'Ctrl'+'['. 
+
+Tower should become available for construction for dwarven workers, and it will attack any enemies it sees in range. Good luck!
