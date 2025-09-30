@@ -1,4 +1,4 @@
-This chapter explains how to initialize a custom tower and assign it a custom AI. Each building requires game data defining its stats, abilities, resource costs and appearance. Since the game engine supports a maximum of 213 buildings, adding new ones requires using workaround methods. This section details the necessary data and the process for integrating a custom building into the game.
+This chapter explains how to create necessary game data and add assets for the custom building. Each building requires game data defining its stats, abilities, resource costs and appearance. Since the most of slots which are loaded from *GameData.cff* are taken by vanilla buildings, adding new ones requires using workaround methods. This section details the necessary data and the process for integrating a custom building into the game.
 
 
 
