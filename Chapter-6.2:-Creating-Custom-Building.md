@@ -239,6 +239,8 @@ Those lines determine the visual effect which was linked to Spell Type governing
 
 Now the custom tower is completely finished and ready for testing. You should buy a scroll from the merchant you added it to, equip it to the hero and go to any map which has the Dwarven Monument on it. 
 
-*Hint*: You can use command `Application: GiveMeGoods(1000)` in Spellforce console which can be opened with pressing 'Ctrl'+'['. 
+*Hint*: You can use command `Application: GiveMeGoods(1000)` in Spellforce console which can be opened with pressing 'Ctrl'+'['.
+
+<img width="794" height="570" alt="image" src="https://github.com/user-attachments/assets/5cd66fc9-0343-4c50-be7a-bb2be7b6e9d8" />
 
 Tower should become available for construction for dwarven workers, and it will attack any enemies it sees in range. Good luck!
