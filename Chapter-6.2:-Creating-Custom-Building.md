@@ -183,6 +183,10 @@ For example, you could add scroll to Offensive Mind Magic Merchant (**121**) who
 
 <img width="950" height="349" alt="image" src="https://github.com/user-attachments/assets/65510d8d-2023-4a2f-8057-770a3df2dfb1" />
 
+## Merging GameData assets
+
+We've compiled all steps described above into single GameData patch. In case you don't want to be bothered with doing all those steps manually, you can download it [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/indev/examples/dwarf_tower/dwarf_tower_dependency.cff). 
+
 
 # Registering Building and Unit
 
