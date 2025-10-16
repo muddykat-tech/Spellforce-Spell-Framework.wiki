@@ -212,7 +212,14 @@ To complete preparations, you'd also need to register building's assets for the 
 
 The scripts which register game objects are stored compiled within game files. However, if you've downloaded the Spellforce beta version, there will be a folder called `modding` within the Spellforce main folder. This folder contains decompiled scripts. Those scripts can be edited in order add new models, animations, spell visual effects and so on. 
 
-Then you should open the `modding\script` folder and find file named `sql_building.lua` inside. Scroll its down and add the following line below the "blade tower" numbered 213.
+You should open the `modding\Original scripts` folder, then `\script` subfolder, find files named `sql_building.lua` and `sql_unit.lua` there and copy them into `%Spellforce\script`. 
+
+You should move again to `modding\Original scripts` folder, open `\object` subfolder, find files `object_effect_register.lua` and `object_effect_test.lua` and copy them into `%Spellforce\object` folder. Those files are used to determine spell visual effects.
+
+Moving decompiled script into game folder will make Spellforce use edited versions of those scripts, and hence it will become possible to add new models and spell visuals to the game.
+
+When you've completed preparatory steps, you should open `sql_building.lua` Scroll its down and add the following line below the "blade tower" numbered 213.
+
 ```lua
 [222] = {mesh={"building_dwarf_hammer_tower", "building_dwarf_forge_decal", "building_dwarf_forge_frame", }, selectionscaling=3},
 ```
@@ -232,7 +239,9 @@ Number 2997 corresponds to ID of the unit which is going to be attached to the t
 
 # Registering Spell Visual Effect
 
-Open the `modding` folder and then the `\object` subfolder. Open `object_effect_register.lua` inside of it. Find the line `SpellEffect{line=kGdSpellLineWaveOfIce,			cast="CastIce",		resolve="ResolveIce",				projectile="WaveIce"}` and place the following lines below it: 
+Brief reminder, if you haven't do this before, you should move again to `modding\Original scripts` folder, open `\object` subfolder, find files `object_effect_register.lua` and `object_effect_test.lua` and copy them into `%Spellforce\object` folder. Those files are used to determine spell visual effects.
+
+You should open `object_effect_register.lua` within `%Spellforce\object`. Find the line `SpellEffect{line=kGdSpellLineWaveOfIce,			cast="CastIce",		resolve="ResolveIce",				projectile="WaveIce"}` and place the following lines below it: 
 
 ```lua
 SpellEffect
@@ -262,7 +271,7 @@ Those lines determine the visual effect which was linked to Spell Type governing
 
 ---
 
-Now the custom tower is completely finished and ready for testing. You should buy a scroll from the merchant you added it to, equip it to the hero and go to any map which has the Dwarven Monument on it. 
+Now the custom tower is fully complete and it's finally ready for testing. You should buy a scroll from the merchant you added it to, equip it to the hero and go to any map which has the Dwarven Monument on it. 
 
 *Hint*: You can use command `Application: GiveMeGoods(1000)` in Spellforce console which can be opened with pressing 'Ctrl'+'['.
 
