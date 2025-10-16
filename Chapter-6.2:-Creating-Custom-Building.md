@@ -177,9 +177,9 @@ With that the building plan is complete.
 
 Add it to the inventory of any familiar merchant. Then you can buy a scroll any time and test building in-game. The building plan will be accessible via "plans" section of merchant inventory.
 
-<img width="519" height="298" alt="image" src="https://github.com/user-attachments/assets/5058e964-6b94-47eb-b9b1-dccb1ad58bd2" />
+<img width="517" height="311" alt="image" src="https://github.com/user-attachments/assets/260dfed5-9871-402f-8650-3bdcfedb174b" />
 
-For example, you could add scroll to Defensive Mind Magic Merchant (**122**) who stands exactly in the middle of map called "Marketplace". Then you should place the scroll to character's plans section to Dwarves group. The building will become accessible in building menu of dwarven workers. 
+For example, you could add scroll to Offensive Mind Magic Merchant (**121**) who stands exactly in the middle of map called "Marketplace". Then you should place the scroll to character's plans section to Dwarves group. The building will become accessible in building menu of dwarven workers. 
 
 <img width="950" height="349" alt="image" src="https://github.com/user-attachments/assets/65510d8d-2023-4a2f-8057-770a3df2dfb1" />
 
