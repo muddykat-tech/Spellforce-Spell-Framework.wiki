@@ -183,10 +183,28 @@ For example, you could add scroll to Offensive Mind Magic Merchant (**121**) who
 
 <img width="950" height="349" alt="image" src="https://github.com/user-attachments/assets/65510d8d-2023-4a2f-8057-770a3df2dfb1" />
 
-## Merging GameData assets
+## Using GameData merge
 
-We've compiled all steps described above into single GameData patch. In case you don't want to be bothered with doing all those steps manually, you can download it [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/indev/examples/dwarf_tower/dwarf_tower_dependency.cff). 
+We've compiled all steps above into single patch which can be merged with main GameData file. In case you don't want to be bothered with doing all those steps manually, you can download it [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/indev/examples/dwarf_tower/dwarf_tower_dependency.cff). 
 
+In order to merge the patch with GameData you should open Spellforce editor by *shovel_knight*. Go the usual way you load Game Data, but pick *Load mode*: 'Merge' instead of 'Full'.
+
+<img width="637" height="587" alt="image" src="https://github.com/user-attachments/assets/580a4bc9-2db8-4e41-a684-e4f08b51bce6" />
+
+Click *Add gamedata* and select original GameData file from `%Spellforce/data` folder.
+
+<img width="634" height="586" alt="image" src="https://github.com/user-attachments/assets/e10734a1-d386-4f5c-8934-da6430c53b40" />
+
+
+Then click *Add gamedata* once more and specify the path to file which you've downloaded before (*dwarf_tower_dependency.cff*). Loader should look like that now.
+
+<img width="637" height="582" alt="image" src="https://github.com/user-attachments/assets/49257f23-7dec-444c-9986-c26488322266" />
+
+Press "OK". The editor will automatically merge main file and dependency. When it's done, it will display game data records as usual. Scroll down *2002, Spell data* down. If you've made everything correct, there will be *Hammer Throw level 5* spell in the bottom. 
+
+<img width="471" height="800" alt="image" src="https://github.com/user-attachments/assets/560a8946-b967-4518-aaf2-d043904ec208" />
+
+If merge is successful, you should save its result now now. Just save it as you usually save GameData after making some edits to it. Select *Load mode*: 'Full' and save new version in place of *GameData.cff*. This will replace original gamedata with merged file, and will make changes appear in-game. The new building is almost ready for testing.
 
 # Registering Building and Unit
 
