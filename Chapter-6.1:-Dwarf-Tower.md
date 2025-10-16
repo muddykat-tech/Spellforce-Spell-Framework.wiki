@@ -53,7 +53,7 @@ Listing it here, in order to add a custom building to the game you need to compl
 
 Because it's a lot of tedious and soporific work, you can simply obtain necessary files in our repository. They come together with prepared game data dependency which you can simply merge with `GameData.cff` and get spell, project and a unit altogether. Please, make sure there are no conflicts with other mods when merging the files. 
 
-You can download prepared assets here (sorry, not yet).
+You can download prepared GameData [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/indev/examples/dwarf_tower/dwarf_tower_dependency.cff). Please, consult with [Chapter 6.2](https://github.com/muddykat-tech/Spellforce-Spell-Framework/wiki/Chapter-6.2:-Creating-Custom-Building#using-gamedata-merge) in case some troubles occur during merging. 
 
 # Coding part
 
@@ -450,7 +450,7 @@ If the new figure meets all conditions, we remember its figure index and its hea
 
 When we considered all possible figures, let's decide whether the spell must be applied or not.
 
-If the handler's target is the same as the figure with the lowest health in range of the spell, then we must cast the spell. We return `2` as priority.
+If the handler's target is the same as the figure with the lowest health in range of the spell, then we must cast the spell. We return **2** as priority.
 
 ```
     if (lowest_hp_figure.figure_index == target_index)
@@ -459,7 +459,7 @@ If the handler's target is the same as the figure with the lowest health in rang
     }
 ```
 
-If the handler's target isn't the same as the figure with the lowest health, we deny casting. 
+If the handler's target isn't the same as the figure with the lowest health, we deny casting with returning **0**. 
 
 ```
     else
