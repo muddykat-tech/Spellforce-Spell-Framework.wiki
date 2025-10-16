@@ -100,7 +100,8 @@ Then click "Clear search" and press "Add button" which will be highlighted yello
 
 Replace new unit's Race ID with number 2 which stands for Dwarves faction.
 
-<img width="920" height="561" alt="image" src="https://github.com/user-attachments/assets/206c210f-bf2a-4075-adca-1ec7b9ac8735" />
+<img width="915" height="541" alt="image" src="https://github.com/user-attachments/assets/806cf09b-6879-4b96-94d9-5d5221232d82" />
+
 
 When we've got unit stats, let's proceed to the section *2024, Unit general data/link with unit stats*. Copy-paste any suitable unit and edit *Unit stats ID* field to match with the index of stats which you've made before.
 
@@ -120,9 +121,11 @@ Edit the equipment and go back to unit's general data.
 
 After that you should go to Unit Spells tab.
 
-<img width="822" height="364" alt="image" src="https://github.com/user-attachments/assets/b7ffd1a4-f735-45e9-bc68-c18858ec35b1" />
+<img width="840" height="359" alt="image" src="https://github.com/user-attachments/assets/0be8e658-ee2a-472b-b765-1b9f7823e6e2" />
 
 Select the empty record and change Spell ID there to index of a spell created before. In this example, it is numbered **3553** for example.
+
+<img width="947" height="360" alt="image" src="https://github.com/user-attachments/assets/102027cd-403d-4ef1-b751-ab7b0d59ce27" />
 
 The unit it's ready. Mark down its ID somewhere, because you'll need to reference it in mod's code to attach the unit to the tower as part of Building Done handler.
 
