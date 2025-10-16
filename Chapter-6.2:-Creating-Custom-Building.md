@@ -239,9 +239,9 @@ Number 2997 corresponds to ID of the unit which is going to be attached to the t
 
 # Registering Spell Visual Effect
 
-Brief reminder, if you haven't do this before, you should move again to `modding\Original scripts` folder, open `\object` subfolder, find files `object_effect_register.lua` and `object_effect_test.lua` and copy them into `%Spellforce\object` folder. Those files are used to determine spell visual effects.
+Brief reminder, if you haven't do this before, you should move again to `modding\Original scripts` folder, open `\object` subfolder, find files `object_effect_register.lua` and `object_effect_test.lua` and copy them into `%Spellforce\object` folder. Those scripts are used to register spell visual effects.
 
-You should open `object_effect_register.lua` within `%Spellforce\object`. Find the line `SpellEffect{line=kGdSpellLineWaveOfIce,			cast="CastIce",		resolve="ResolveIce",				projectile="WaveIce"}` and place the following lines below it: 
+You should open `object_effect_register.lua` within `%Spellforce\object` folder. Then you should ind the line `SpellEffect{line=kGdSpellLineWaveOfIce,			cast="CastIce",		resolve="ResolveIce",				projectile="WaveIce"}` and place the following lines below it: 
 
 ```lua
 SpellEffect
