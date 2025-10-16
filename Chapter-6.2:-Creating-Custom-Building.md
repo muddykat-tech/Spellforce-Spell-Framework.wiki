@@ -189,11 +189,11 @@ We've compiled all steps above into single patch which can be merged with main G
 
 In order to merge the patch with GameData you should open Spellforce editor by *shovel_knight*. Go the usual way you load Game Data, but pick *Load mode*: 'Merge' instead of 'Full'.
 
-<img width="637" height="587" alt="image" src="https://github.com/user-attachments/assets/580a4bc9-2db8-4e41-a684-e4f08b51bce6" />
+<img width="625" height="579" alt="image" src="https://github.com/user-attachments/assets/cc4af907-b98e-4337-b82d-a3bebaf7ca63" />
 
 Click *Add gamedata* and select original GameData file from `%Spellforce/data` folder.
 
-<img width="634" height="586" alt="image" src="https://github.com/user-attachments/assets/e10734a1-d386-4f5c-8934-da6430c53b40" />
+<img width="626" height="573" alt="image" src="https://github.com/user-attachments/assets/1a06e00e-e467-464d-9b95-4a490f492a66" />
 
 
 Then click *Add gamedata* once more and specify the path to file which you've downloaded before (*dwarf_tower_dependency.cff*). Loader should look like that now.
