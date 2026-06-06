@@ -48,6 +48,18 @@ From the coding perspective, damage will be divided into two types, physical and
 
 The initialization follows virtually the same template as before. You should make the initial declarations (announce global variables for the framework structures, make macros for custom Spell Type and Spell Job) and create three main functions such as `DllMain`, `RegisterMod` and `InitModule`. To ease the job, you could use the default spell template from the repository [here.](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/template/spellforce_template.cpp)
 
+It's also necessary to add new framework structure into declarations, because we'd need its functions to determine figure's current action. It's declared together with other structures within global scope as:
+
+```cpp
+AiFunctions *aiAPI;
+``` 
+
+Also its pointer must be pulled within `InitModule()` function alongside with pointers to other framework structures.
+
+```cpp
+aiAPI = sfsf->aiAPI;
+```
+
 The spell is going to employ the five handlers at total. Four of them are well-known to us from the previous chapters. The fifth will be On Hit handler.
 
 The On Hit handler is triggered whenever the target affected with a spell employing this handler attacks an enemy or alternatively gets hit by the enemy. The On Hit handler is used as part of vanilla abilities and spells such as Trueshot, Berserk, Critical Hits, Assistance and some others. This handler intercepts the damage before it's dealt and allows us to modify it. Then the handler returns the damage and game engine processes the new value according to usual logic, for example, reduces damage by the armor rating and subtracts the final value from the enemy's health. 
@@ -56,7 +68,7 @@ The framework allows to intercept the damage at different phases of calculations
 
 The section of `InitModule` function with handlers linking will look like this:
 
-```
+```cpp
     registrationAPI->linkTypeHandler(iceblade_spell, &iceblade_type_handler);
     registrationAPI->linkEffectHandler(iceblade_spell, ICEBLADE_JOB, &iceblade_effect_handler);
     registrationAPI->linkRefreshHandler(iceblade_spell, &iceblade_refresh_handler);
@@ -68,7 +80,7 @@ The On Hit handler is registered with the `linkOnHitHandler` function of registr
 
 The Spell Type handler will remain the same as for previous persistent spells we made. We must link the Spell Type with its Spell Job and initialize the XData key within the spell which controls spell ticks counter.
 
-```
+```cpp
 void __thiscall iceblade_type_handler(SF_CGdSpell *_this, uint16_t spell_index)`
 {
     _this->active_spell_list[spell_index].spell_job = ICEBLADE_JOB;
@@ -106,7 +118,7 @@ The spell employing the On Hit handler works in the manner similar to the Deal D
 
 The general section of the code will be this:
 
-```
+```cpp
 void __thiscall iceblade_effect_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
@@ -115,7 +127,7 @@ void __thiscall iceblade_effect_handler(SF_CGdSpell *_this, uint16_t spell_index
 
 ```
 The full tick 0 implementation will look like this:
-```
+```cpp
     if (current_tick == 0)
     {
         if (spellAPI->checkCanApply(_this, spell_index))
@@ -147,7 +159,7 @@ The full tick 0 implementation will look like this:
 
 The Spell Effect handler will be complete with the tick 1 is finished. The code for tick 1 will look like this:
 
-```
+```cpp
     else
     {
         spellAPI->figTryClrCHkSPlBfrJob2(_this, spell_index);
@@ -168,13 +180,13 @@ The core problem is that the spell is considered as applied to the spellcaster s
 
 We can easily do this using spell indexes. The Refresh handler gives us the spell index of the spell which triggered the refresh check. We can also run a check to get the index of a spell with the given type (ICEBLADE) which is currently affecting the target. Moreover, we can force this check to omit the specific index. In case it finds the index we told it to skip and not other suitable index, it would return 0 instead.
 
-```
+```cpp
     uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, ICEBLADE_LINE, spell_index);
 ```
 
 Hence, we should run a check. If we get some other spell index than the index we got with the Refresh handler, we should clear flags from the target and terminate that spell. 
 
-```
+```cpp
     if (pruned_spell_index != 0)
     {
         spellAPI->figTryClrCHkSPlBfrJob2(_this, pruned_spell_index);
@@ -188,7 +200,7 @@ Regardless of whether we removed the old instance or not, we should make the Ref
 
 The full code will be short and it will look like this:
 
-```
+```cpp
 int __thiscall iceblade_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
@@ -210,7 +222,7 @@ int __thiscall iceblade_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index
 
 The Spell End handler is even shorter. This is essentially the tick 1, reiterated separately for the cases where Spell Effect handler wasn't finished correctly for some reasons.
 
-```
+```cpp
 void __thiscall iceblade_end_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
     spellAPI->figTryClrCHkSPlBfrJob2(_this, spell_index);
@@ -228,7 +240,7 @@ The On Hit handler gets triggered when the figure which is currently under the e
 
 The On Hit handler is declared in the following way:
 
-```
+```cpp
 uint16_t __thiscall iceblade_onhit_handler(SF_CGdFigureJobs *_this, uint16_t source_index, uint16_t target_index, uint16_t damage)
 ```
 
@@ -240,7 +252,7 @@ The Critical Hits employs its own On Hit handler as well, but it has higher prio
 
 The interruption block will be short:
 
-```
+```cpp
     if (damage == 0 || damage == 0x7fff)
     {
         return damage;
@@ -251,13 +263,13 @@ We cut down the blind alleys, but here comes another problem. Unlike as with the
 
 To get the Iceblade index, we'd have to manually obtain it searching through the list of active spells over the source figure. 
 
-```
+```cpp
 uint16_t spell_index = toolboxAPI->getSpellIndexOfType(_this->CGdFigureToolBox, source_index, ICEBLADE_LINE, 0);
 ```
 
 We learnt the spell index above. Knowing it, we we can load Spell Data from _GameData.cff_ and also obtain some spell identifiers such as Spell ID or Spell Job which we'll need later. 
 
-```
+```cpp
     SF_GdSpell *spell = &_this->CGdSpell->active_spell_list[spell_index];
 
     SF_SpellEffectInfo effect_info;
@@ -270,14 +282,14 @@ We learnt the spell index above. Knowing it, we we can load Spell Data from _Gam
 
 Now we have to check whether the attack triggering the handler was melee. To do so, we can use the new type called `action`. This type can store the action which is currently performed by the figure. 
 
-```
+```cpp
     SF_SGtFigureAction action;
-    figureAPI->getTargetAction(_this->CGdFigure, &action, source_index);
+    aiAPI->getTargetAction(_this->CGdFigure, &action, source_index);
 ```
 
 Sadly, the function `isMeleeAttack` hasn't been made yet. We'd have to work with numbers defining action's type manually. The values `10000` and `0x2711 (10001)` correspond to the melee attack.
 
-```
+```cpp
     bool isMeleeAttack = 0;
     if ((action.type == 10000) || (action.type == 0x2711))
     {
@@ -287,26 +299,26 @@ Sadly, the function `isMeleeAttack` hasn't been made yet. We'd have to work with
 
 If the attack was melee, it's time to start dividing damage into two types in accordance with the spell description. 
 
-```
+```cpp
     if (isMeleeAttack)
     {
 ```
 
 Before applying ice half of damage, we should mitigate it with the target's resistance to ice. The function which returns ice resistance is universal function named `getChanceToResistSpell`, we have employed it once in Chapter 1. The tricky moment is this function automatically determines which resistance it should obtain depending on the attacking spell main skill. In order to identify spell, this function accepts structure of `SF_SpellEffectInfo` type. Gladly, we've declared such structure and filled it with Spell ID and Spell Job above.
 
-```
+```cpp
         uint16_t frost_resistance = spellAPI->getChanceToResistSpell(_this->CGdSpell->unkn2, source_index, target_index, effect_info);
 ```
 
 We learnt the target's resistance. Let's convert the damage. We can do so in a following way: first we multiply the total damage by the specific percentage and store ice damage into local variable, because we'll need to use this value only within the On Hit handler. 
 
-```
+```cpp
         uint16_t ice_damage = uint16_t(damage * spell_data.params[0] / 100);
 ```
 
 Then we reduce the total damage by the given value. In case the spell percentage is set higher than 100 for some reasons, we should prevent the physical damage going negative after conversion.  
 
-```
+```cpp
         if (damage >= ice_damage)
         {
             damage -= ice_damage;
@@ -319,7 +331,7 @@ Then we reduce the total damage by the given value. In case the spell percentage
 
 Remember, that we deal ice damage directly within the handler. Though it won't be restrained with target's armor, it shouldn't be allowed to bypass anything. Before dealing ice damage, we should mitigate it with the target's resistance. 
 
-```
+```cpp
         ice_damage -= uint16_t((ice_damage * frost_resistance) / 100);
 ```
 
@@ -327,14 +339,14 @@ Remember, that we deal ice damage directly within the handler. Though it won't b
 
 To indicate that the damage we deal isn't physical, we should flag it as damage coming from the spell.
 
-```
+```cpp
         toolboxAPI->dealDamage(_this->CGdFigureToolBox, source_index, target_index, ice_damage, 1, 0, 0);
     }
 ```
 
 Ice damage was applied to the target. Let's close this block and return physical damage to the game engine. We don't have to deal it manually, because the game engine will apply it automatically after finishing all subsequent calculations. Alternatively, this line would return the unchanged physical damage in case the attack wasn't melee.
 
-```
+```cpp
     return damage;
 }
 ```
@@ -349,7 +361,7 @@ This spell will last for a certain amount of time specified in milliseconds in s
 
 To make the spell get triggered on hit, you should tag it during the initialization. This command should be executed after you linked the On Hit handler with the spell. The code will look like this:
 
-```
+```cpp
 registrationAPI->applySpellTag(arrows_reflection_spell, TARGET_ONHIT_SPELL);
 ```
 
@@ -361,7 +373,7 @@ The handlers like Spell Type, Spell Effect and Spell End for the Arrows Reflecti
 
 The beginning of the On Hit handler will look similar to such of the Iceblade. It's important to cut away blind alleys such as nil damage or oneshot caused by Critical Hits.
 
-```
+```cpp
     if (damage == 0 || damage == 0x7fff)
     {
         return damage;
@@ -372,9 +384,9 @@ The next check will be made a bit different from how it was made for the Iceblad
 
 The action type for ranged attack is defined with only one number 0x2712 (10002). If we get any other number, we should immediately interrupt the handler and return full damage as its result. 
 
-```
+```cpp
     SF_SGtFigureAction action;
-    figureAPI->getTargetAction(_this->CGdFigure, &action, source_index);
+    aiAPI->getTargetAction(_this->CGdFigure, &action, source_index);
     bool isRangedAttack = 0;
     if ((action.type != 0x2712))
     {
@@ -384,7 +396,7 @@ The action type for ranged attack is defined with only one number 0x2712 (10002)
 
 If action type is equal to 0x2712, we can apply the spell effect to targets (the caster and the attacker).
 
-```
+```cpp
     else
     {
     SF_Rectangle spell_vector;
@@ -393,7 +405,7 @@ If action type is equal to 0x2712, we can apply the spell effect to targets (the
 
 To make the reflected projectile actually fly back towards the attacker, we'd have to calculate manually a vector for it's movement. The function `get_spell_vector` doesn't exist within vanilla functions set. It's going to become part of the framework in later releases, but currently we have to write it ourselves. Let's get to it.
 
-```
+```cpp
 SF_Rectangle *get_spell_vector(SF_Coord *source_position, SF_Coord *target_position, SF_Rectangle *spell_vector)
 ```
 
@@ -403,7 +415,7 @@ As you may have noticed, we passed the respective pointers in the On Hit handler
 
 It is important to say that `SF_Rectangle` uses only two points to determine a rectangle, it records its upper-left and lower-right vertices. It means that before calculating the vector, we'd have to find out those vertices among coordinates we've got. To do this, first we have to find the minimum and the maximum X and Y we have.
 
-```
+```cpp
                 uint16_t maxY = (source_position->Y <= target_position->Y)
                                     ? (target_position->Y)
                                     : (source_position->Y);
@@ -423,7 +435,7 @@ It is important to say that `SF_Rectangle` uses only two points to determine a r
 
 When we got maximums and minimums, we should assign them to the rectangle's vertices accordingly. The upper-left vertex should get the smallest numbers, the lower-right vertex should get the highest numbers.
 
-```
+```cpp
     SF_Coord p1;
     SF_Coord p2;
     p1.X = maxX;
@@ -451,7 +463,7 @@ When we got maximums and minimums, we should assign them to the rectangle's vert
 
 Let's make the vector now. This involves some complicated calculations to merge X-Y coordinates within a single integer.
 
-```
+```cpp
     spell_vector->partA = p1.Y << 0x10 | p1.X;
     spell_vector->partB = p2.Y << 0x10 | p2.X;
     return spell_vector;
@@ -459,7 +471,7 @@ Let's make the vector now. This involves some complicated calculations to merge 
 
 Before we launch the projectile, we'll also need to learn the distance between the target and the source. This function exists within game-engine, but we can't call it directly. Let's use it's reverse-engineered variant for now.
 
-```
+```cpp
 uint32_t getDistance(SF_Coord *pointA, SF_Coord *pointB)
 {
 
@@ -487,16 +499,16 @@ uint32_t getDistance(SF_Coord *pointA, SF_Coord *pointB)
 }
 ```
 
-We pass X-Y coordinates of two points, and the function returns the distance transformed into in-game units (which are numbers of much lesser magnitudes than points' coordinates).  
+We pass XY coordinates of two points, and the function returns the distance transformed into in-game units (which are numbers of much lesser magnitudes than points' coordinates).  
 
 We should return to the On Hit handler.
 
-```
+```cpp
         uint32_t distance = getDistance(&_this->CGdFigure->figures[source_index].position, &_this->CGdFigure->figures[target_index].position);
 ```
 We got the distance, but we won't need the distance for itself. We should transform it into flight time of our projectile.
 
-```
+```cpp
         distance = ((distance & 0xffff) * 0x578) / 3000;
 ```
 
@@ -510,7 +522,7 @@ The effect shouldn't be launched immediately as it's spawned, otherwise it will 
 
 The code will look like this:
 
-```
+```cpp
         SF_CGdTargetData source = {1, target_index, {0, 0}};
         SF_CGdTargetData target = {1, source_index, {0, 0}};
         uint16_t effect_id = effectAPI->addEffect(_this->CGdEffect, kGdEffectProjectile, &source, &target,
@@ -520,18 +532,18 @@ The code will look like this:
 We've dealt with collisions and visuals, but now we have to implement effect logic. This can be done with editing effect XData keys. The necessary XData keys will be source (spellcaster) entity type, target (attacker) entity type, source and target entity indexes, no subspell, physical damage value. 
 
 The code to set these keys will be this:
-```
+```cpp
         effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_ENTITY_TYPE, 1);
         effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_ENTITY_TYPE2, 1);
         effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_ENTITY_INDEX, source_index);
         effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_ENTITY_INDEX2, target.entity_index);
-        effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_DO_NOT_ADD_SUBSPELL, 1);
+        effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_ADD_SUBSPELL, 1);
         effectAPI->setEffectXData(_this->CGdEffect, effect_id, EFFECT_PHYSICAL_DAMAGE, damage);
 ```
 
 The projectile is launched and most likely will hit the attacker. The handler is almost completed, however, we should negate damage which spellcaster is going to suffer later.
 
-```
+```cpp
         damage = 0;
         return damage;
     }
@@ -571,4 +583,4 @@ The On Hit handler which is assigned `PHASE_0` would work after equipment set ef
 ![image](https://github.com/user-attachments/assets/e3b4df54-b786-4802-89b0-59f2376adedc)
 
 
-The full source code of this example can be downloaded [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/iceblade/iceblade.cpp).
+The full source code of this example can be downloaded [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples-for-new-version/examples/iceblade/iceblade.cpp) and [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples-for-new-version/examples/arrow_reflection/arrow_reflection.cpp).
