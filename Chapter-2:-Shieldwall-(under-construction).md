@@ -449,7 +449,7 @@ int __thiscall shield_wall_group_refresh_handler(SF_CGdSpell *_this, uint16_t sp
 
 Speaking from the perspective of code, the individual Shieldwall spell isn't very different from the Ignite spell from the previous chapter. It's called by the Spell Type handler. It's logic is implemented within the Spell Effect handler. It uses the Spell End handler as backup exit. Let's make the Spell type handler first.
 
-```
+```cpp
 void __thiscall shield_wall_type_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
     // we associate spell type with a spell job
@@ -469,7 +469,7 @@ The SPELL_TICK_COUNT_AUX is also going to be used in a different way. Before the
 
 It's time to proceed to Spell Effect handler.
 
-```
+```cpp
 void __thiscall shield_wall_effect_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
@@ -483,7 +483,7 @@ void __thiscall shield_wall_effect_handler(SF_CGdSpell *_this, uint16_t spell_in
 
 Let's add the ticks counter.
 
-```
+```cpp
     uint32_t current_tick = spellAPI->getXData(_this, spell_index, SPELL_TICK_COUNT_AUX);
     spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
 ```
@@ -492,13 +492,13 @@ We get the current tick (should be 0 when the effect is called the first time), 
 
 Let's load spell data from GameData.cff.
 
-```
+```cpp
     SF_CGdResourceSpell spell_data;
     spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
 ```
 And let's immediately pull ticks interval (spell duration) from there.
 
-```
+```cpp
     uint16_t ticks_interval = spell_data.params[1];
 ```
 
@@ -506,30 +506,30 @@ We initialized ticks timer and spell data. The algorithm will be similar to how 
 
 For example, we don't check for target flags like alive, targetable, belonging to the same team with the spellcaster, because we've already checked for them within the Shieldwall Group effect which is supposed to be the only way to trigger the Shieldwall spell over a single target.
 
-```
+```cpp
     if (current_tick == 0)
 ```
 This is the first tick. Within this tick, we're going to add bonus modifier to a target's armor and then make the spell to wait for specified amount of time.
 
-```
+```cpp
     {
         uint16_t recalc_value = spell_data.params[0];
 ```
 First let's know the bonus modifier value. We pull it from spell data. It should be percentile value expressed in range from 1 to 100.
 
-```
+```cpp
         figureAPI->addBonusMultToStatistic(_this->SF_CGdFigure, ARMOR, target_index, recalc_value);
 ```
 We apply the bonus we've obtained from spell data to figure's statistic.
 
-```
+```cpp
         spellAPI->setXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER, recalc_value);
 ```
 
 We record modifier directly within the spell, to remove the same percentage when the spell ends
 
 Then we disable the spell from being triggered for a specified number of internal game ticks. This time correspond with the tick interval set in milliseconds in game data.
-```
+```cpp
         _this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
         return;
     }
@@ -537,7 +537,7 @@ Then we disable the spell from being triggered for a specified number of interna
 
 The very first tick is finished. Now we should add a check for the next tick and remove the spell together with the bonus modifier.
 
-```
+```cpp
     else
     {
         uint16_t recalc_value = spellAPI->getXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER);
@@ -550,7 +550,7 @@ The very first tick is finished. Now we should add a check for the next tick and
 
 To make the spell behaviour completely safe, let's also implement the Spell End handler for the cases when spell wasn't finished normally for unknown reasons.
 
-```
+```cpp
 void __thiscall shield_wall_end_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
@@ -569,4 +569,4 @@ The spell is ready. It can be tested on any map which allows summoning additiona
 
 
 
-The full source code of this example is available [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/shield_wall/shield_wall.cpp).
+The full source code of this example is available [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples-for-new-version/examples/shield_wall/shield_wall.cpp).
