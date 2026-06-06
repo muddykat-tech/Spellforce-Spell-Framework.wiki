@@ -514,7 +514,7 @@ We load the spell data from the resources.
                                       _this->OpaqueClass->current_step, 0x96, &aux_data);
 ```
 
-We add the persistent visual effect over the caster. The parameters are set exactly as described earlier: `entity_type = 1`, `entity_index` points to the source, effect descriptor is `kGdEffectSpellHitTarget`, and duration is `0x96`.
+We also add the visual effect. Then we set the spell duration and disable the Spell Effect handler from being triggered until the spell duration ends.
 
 ```cpp
             uint32_t ticks_interval = spell_data.params[0];
@@ -522,10 +522,9 @@ We add the persistent visual effect over the caster. The parameters are set exac
             spell->to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
             spell->flags |= SpellFlagKey::CHECK_SPELLS_BEFORE_JOB2;
             _this->SF_CGdFigure->figures[source_index].flags |= F_CHECK_SPELLS_BEFORE_JOB;
-            logger->logDebug(DEBUG_HIGH, "SHELTER ACTIVATED");
 ```
 
-We set the spell duration using the parameter from `GameData.cff`. The `to_do_count` determines how many in‑game ticks the spell will last. We also set the necessary flags so that the refresh handler is called periodically while the spell is active.
+We also can add check for safety. If the Refresh handler forbid to apply the spell, we terminate it and do nothing. Notice that we don't add any visuals or duration. The function stops right after.
 
 ```cpp
         }
@@ -537,7 +536,7 @@ We set the spell duration using the parameter from `GameData.cff`. The `to_do_co
     }
 ```
 
-If `checkCanApply` returns false (for example, because Interference is active), we terminate the spell immediately. Notice that we don't add any visuals or duration. The function stops right after.
+The second tick will happen no matter what value ticks counter has (we assume that tick 1 would always happen before tick 2, so the check for the tick 2 becomes redundant). We check whether the figure isn't dead yet, and if it's alive, we clear flags set during tick 1 from it.
 
 ```cpp
     if (figureAPI->isAlive(_this->SF_CGdFigure, source_index))
@@ -548,7 +547,7 @@ If `checkCanApply` returns false (for example, because Interference is active), 
 }
 ```
 
-When the second tick arrives, we first check if the caster is still alive. If yes, we try to clear flags assigned with the spell with `figTryClrCHkSPlBfrJob2()` function. Then we terminate the spell. The Shelter effect is completely remade now.
+Then we terminate the spell. The Shelter effect is completely remade now.
 
 ### Remaking the Patronize
 
