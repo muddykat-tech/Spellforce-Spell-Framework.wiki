@@ -356,7 +356,8 @@ if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, kGdSpellL
 After all checks, we return 1 to allow the new Interference instance to apply.
 
 ```cpp
-return 1;
+   return 1;
+}
 ```
 
 ### Patronize
@@ -391,7 +392,6 @@ if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_in
         if (source_index == spell->target.entity_index)
         {
             ClearPatronizeInArea(_this, pruned_spell_index);
-            logger->logInfo("PATRONIZE WAS REFRESHED OVER THE SOURCE");
         }
         else
         {
@@ -405,7 +405,8 @@ if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_in
 We add this check, because if the target we are checking is the original spellcaster (source index equals target index), we call `ClearPatronizeInArea` to remove the old Patronize instance from all affected figures. If the target is only affected by Patronize, we simply remove the old instance from just this figure using `removeSpellFromList`. Finally, we must return `1` to allow the new Patronize effect to be applied.
 
 ```cpp
-return 1;
+   return 1;
+}
 ```
 
 ### Shelter
@@ -444,23 +445,20 @@ if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, kGdSpellL
                                                                   kGdSpellLineAbilityPatronize, 0);
     ClearPatronizeInArea(_this, pruned_spell_index);
 }
-```
-
-After all checks we return 1, allowing the new Shelter to be applied.
-
-```cpp
 return 1;
+}
 ```
 
-Let's also add safety check just in case.
-
+After all checks we return 1, allowing the new Shelter to be applied. It's also will be better add safety check just in case.
 
 ```cpp
     default:
     {
         break;
     }
-    return 1; // adding this line for safety, most likely it won't be ever triggered
+ }
+return 1; // adding this line for safety, most likely it won't be ever triggered
+}
 ```
 
 The refresh header is complete. 
