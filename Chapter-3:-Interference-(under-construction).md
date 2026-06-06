@@ -473,31 +473,33 @@ Sadly, it's not enough to rewrite the refresh handlers for the vanilla spells. A
 
 We have to remake the Spell Effect from the scratch. There are good news for us: the Shelter is automatically taken in account for resistances calculation. We don't need to rewrite any other blocks of code. However, we'll have to implement the usual stuff like visual effects, spell duration and resolving the refresh handler situations.
 
-```
+```cpp
 void __thiscall shelter_effect_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
     uint16_t source_index = _this->active_spell_list[spell_index].source.entity_index;
-
-    uint32_t current_tick = spellAPI->getXData(_this, spell_index, SPELL_TICK_COUNT_AUX);
-    spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
-
-    if (current_tick == 0)
+    uint32_t current_tick = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
 ```
 
-Before we apply the effect of the spell to a target, we should check whether we're allowed to do so. Let's trigger the refresh handler and let's see what it decides.
+We retrieve the spell instance and the source index. Then we increase the current tick counter by 1 and get the new value with `addToXData`.
 
-```
-if (spellAPI->checkCanApply(_this, spell_index))
-{
+```cpp
+    if (current_tick == 1)
+    {
+        if (spellAPI->checkCanApply(_this, spell_index))
+        {
 ```
 
-If the refresh handler returned true, we can add the spell to a target. Basically, it's already applied, we just don't stop it now. We apply visuals and then make the spell wait for its duration.
+If we are at the first tick (the spell just started), we check whether the spell can be applied to the caster. The refresh handler will decide if the Shelter can coexist with other spells like Interference. If it returns true, we proceed.
 
-```
+```cpp
             SF_CGdResourceSpell spell_data;
             spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
+```
 
+We load the spell data from the resources.
+
+```cpp
             SF_CGdTargetData relative_data;
             relative_data.position = {0, 0};
             relative_data.entity_type = 1;
@@ -508,110 +510,170 @@ If the refresh handler returned true, we can add the spell to a target. Basicall
             aux_data.partA = 0;
             aux_data.partB = 0;
 
-            spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0x96, &aux_data);
-```
-We add visuals. The Shelter visual effect is supposed to be seen over a target as long as the spell remains active. To do so, we must have four parameters set properly.
-
-* entity_type for relative_data should be set to 1
-* entity_index for relative_data should correspond to the target (source) index
-* within `addVisualEffect` effect descriptor should be set to 'kGdEffectSpellHitTarget' 
-* within `addVisualEffect` effect duration should be set to 0x96
-
-Those parameters set properly will make the visual effect persistent over the target.
-
-After that, we should prevent the next spell tick from being triggered until the spell duration expires. We're already familiar how to do this.
-
-```
-            uint16_t ticks_interval = spell_data.params[0];
-            _this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
+            spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data,
+                                      _this->OpaqueClass->current_step, 0x96, &aux_data);
 ```
 
-In case 'checkCanApply' returned false, we should stop the spell. 
+We add the persistent visual effect over the caster. The parameters are set exactly as described earlier: `entity_type = 1`, `entity_index` points to the source, effect descriptor is `kGdEffectSpellHitTarget`, and duration is `0x96`.
+
+```cpp
+            uint32_t ticks_interval = spell_data.params[0];
+
+            spell->to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
+            spell->flags |= SpellFlagKey::CHECK_SPELLS_BEFORE_JOB2;
+            _this->SF_CGdFigure->figures[source_index].flags |= F_CHECK_SPELLS_BEFORE_JOB;
+            logger->logDebug(DEBUG_HIGH, "SHELTER ACTIVATED");
 ```
-    if (current_tick == 0)
-    // spell start
-    {
-        if (spellAPI->checkCanApply(_this, spell_index))
-          {
-            // tick 0 implementation
-          }
+
+We set the spell duration using the parameter from `GameData.cff`. The `to_do_count` determines how many in‑game ticks the spell will last. We also set the necessary flags so that the refresh handler is called periodically while the spell is active.
+
+```cpp
+        }
         else
-          {
-            spellAPI->removeDLLNode(_this, spell_index);
-            spellAPI->setEffectDone(_this, spell_index, 0);
-          }
+        {
+            spellAPI->setEffectDone(_this, spell_index, 0); // we end a spell
+        }
+        return;
+    }
 ```
 
-And we should stop the spell again when tick 1 comes.
+If `checkCanApply` returns false (for example, because Interference is active), we terminate the spell immediately. Notice that we don't add any visuals or duration. The function stops right after.
 
-```
-    else
+```cpp
+    if (figureAPI->isAlive(_this->SF_CGdFigure, source_index))
     {
-        spellAPI->setEffectDone(_this, spell_index, 0); // we end a spell
+        spellAPI->figTryClrCHkSPlBfrJob2(_this, spell_index);
+    }
+    spellAPI->setEffectDone(_this, spell_index, 0);     // we end a spell
+}
+```
+
+When the second tick arrives, we first check if the caster is still alive. If yes, we try to clear flags assigned with the spell with `figTryClrCHkSPlBfrJob2()` function. Then we terminate the spell. The Shelter effect is completely remade now.
+
+### Remaking the Patronize
+
+In comparison to the Shelter, it will be considerably more difficult to recreate Patronize, because it is an AoE spell. It gets even worse, because unlike the Shieldwall AoE which we made during the previous chapter, the Patronize must be implemented with a single Spell Type as it was made in vanilla. 
+
+Moreover, we're going to add function which will prioritize which figures are going to receive buff first. We're going to give buff to figures which have more enemy units near, and close we're going to double the priority for melee figures. 
+
+But first of all, let's create a wrapper function that will clear the Patronize from all figures affected by a specific spell instance. We mentioned this function above in Refresh handler. 
+
+This wrapper is necessary, because Patronize can be removed from a figure in more than one case:
+
+1. When spell is finished
+2. When spell is removed from its spellcaster by Shelter or Interference
+3. When the older instance of spell is removed with new one.
+
+Unless we want to copy-paste the following algorithm, it's better to wrap it into a function.
+
+```cpp
+void ClearPatronizeInArea(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    for (uint16_t target_index = 1; target_index <= _this->SF_CGdFigure->max_used; target_index++)
+    {
+        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, kGdSpellLineAbilityPatronize) &&
+            (figureAPI->getSpellJobStartNode(_this->SF_CGdFigure, target_index) != 0))          
+        {
+            toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, target_index, spell_index);
+            spellAPI->tryClearCheckSpellsBeforeJob(_this, spell_index, target_index);
+        }
     }
 }
 ```
 
-The spell logic for Shelter is complete. We don't have to implement any other handlers, it's effect will be taken in account automatically when resists are calculated.
+The function iterates over all figures currently in the game (`max_used` tells us how many are active). For each figure we check if it has the Patronize spell type on it *and* if there is an active spell node. If both conditions are true, we remove the spell using the exact `spell_index` that identifies this instance. We also trigger `tryClearCheckSpellsBeforeJob` to clean up any refresh flags for that target.
 
-### Remaking the Patronize
+Now we need a way to decide which friendly figures should receive the Patronize when the AoE radius contains more allies than the spell can cover. We will assign each potential target a priority and then sort them.
 
-In comparison to the Shelter, it will be considerably more difficult to emulate Patronize, because it is an AoE spell. It gets even worse, because unlike the Shieldwall AoE which we made during the previous chapter, the Patronize must be implemented with a single Spell Type as, it was made in vanilla.
-
-First of all, let's make a frame for a usual persistent spell which provides buffs to an ally.  
-
+```cpp
+typedef struct
+{
+    uint16_t figure_id;
+    uint16_t prio;
+} patronize_entry;
 ```
+
+This simple structure holds a figure identifier and its priority value.
+
+The function which calculates the priority for a figure is a bit complicated. We're going to get target position and then check 8 tiles around it for whether they're occupied with enemies (and skip all tiles which aren't passable).
+
+
+```cpp
+uint16_t calculatePrio(SF_CGdSpell *_this, uint16_t figure_id)
+{
+    SF_Coord target_pos = _this->SF_CGdFigure->figures[figure_id].position;
+    uint16_t dx = 7;
+    uint16_t sec_prio = 0;
+    for (int i = 8; i> 0; i--)
+    {
+        uint16_t near_x = *(uint16_t *)((uint32_t)&_this->SF_CGdWorld->unknown1[0].uknwn1 + dx) + target_pos.X;
+        uint16_t near_y = *(uint16_t *)((uint32_t)&_this->SF_CGdWorld->unknown1[0].uknwn2 + dx) + target_pos.Y;
+        if (((*(uint8_t *)&_this->SF_CGdWorld->cells[near_y*0x400 + near_x].world_cell_flags) & 0x10) != 0)
+        {
+            uint16_t sec_target = toolboxAPI->getFigureFromWorld(_this->SF_CGdWorldToolBox, near_x, near_y, 1);
+
+            if ((sec_target != 0)
+                && (toolboxAPI->figuresCheckHostile(_this->SF_CGdFigureToolBox, figure_id, sec_target)))
+            {
+                sec_prio++;
+            }
+        }
+        dx += 7;
+    }
+```
+
+We're also going to double the priority for melee figures and increase it by one, to make sure melee units go before ranged even if there are no enemies close to them.
+
+```cpp
+    if (toolboxAPI->isUnitMelee(_this->SF_CGdFigureToolBox, figure_id))
+    {
+        sec_prio *= 2;
+        sec_prio +=1;
+    }
+    return sec_prio;
+}
+```
+
+Another wrapper is done. Now we can write the main effect handler for Patronize.
+
+```cpp
 void __thiscall patronize_effect_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
     uint16_t source_index = _this->active_spell_list[spell_index].source.entity_index;
-
-    uint32_t current_tick = spellAPI->getXData(_this, spell_index, SPELL_TICK_COUNT_AUX);
-    spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
-
-    if (current_tick == 0)
-    {
-        if (spellAPI->checkCanApply(_this, spell_index))
-        {
-           // implement tick 0 functions
-        }
-        else
-        {
-           spellAPI->setEffectDone(_this, spell_index, 0);
-        }
-    else
-    {
-        ClearPatronizeInArea(_this, spell_index); // because we end the spell in tick 1, we should stop it for entire area instead of only spellcaster
-    }
+    uint32_t current_tick = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
 ```
 
-Let's get back to the tick 0. This tick won't differ too much from what we had in Shieldwall Group in the previous chapter. We'll add the visual effect to the source figure. Then we'll launch the iterator centered on a figure to check for targets in radius. 
+As with Shelter, we retrieve the spell, the caster, and increment the tick counter.
 
-We will check every proper target (alive, belonging to the spellcaster's team, targetable) for whether it's allowed to apply the new instance of Patronize to it. The refresh handler will take care of the previous instance, if there is any. If we're allowed to apply the new instance, we will extend the current spell to a valid target with the function `toolboxAPI->addSpellToFigure`. Let's get into details step-by-step.
-
-```
-if (current_tick == 0)
+```cpp
+    if (current_tick == 1)
     {
+        // spell start
         if (spellAPI->checkCanApply(_this, spell_index))
         {
 ```
 
+If this is the first tick and the refresh handler allows the spell to exist, we proceed.
 
-We check whether the Patronize can be applied to the source. It's very important to note, that the spell is considered automatically applied to the first target (the source for spells centered on self) when it was casted.
+We load spell parameters and set flags which allow spell to be applied when the damage is dealt to a figure.
 
-Technically speaking, we don't check for whether the spell can be applied. It's already applied. We check for whether it should be removed due to being blocked by other spells the Interference or the Shelter. If the refresh handler returns false, we skip the part with the iterator, and immediately finish the spell. We implemented this part above.
-
-If there are no other spells, or if there was another instance of the Patronize, the refresh handler would return true. If there was another instance, it will be removed (from the source and from all targets which were affected with that).
-
-Because the spell is automatically applied, we should add the visuals to the target.
-
-```
+```cpp
             SF_CGdResourceSpell spell_data;
             spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
 
+            uint32_t ticks_interval = spell_data.params[0];
             uint16_t effect_radius = spell_data.params[2];
-            uint16_t figure_count = spell_data.params[3]; // the effect is automatically applied to the target, we don't need to check it within iterator
+            uint16_t figure_count = spell_data.params[3];
 
+            spell->flags |= SpellFlagKey::CHECK_SPELLS_BEFORE_JOB2;
+            _this->SF_CGdFigure->figures[source_index].flags |= F_CHECK_SPELLS_BEFORE_JOB;
+            _this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
+```
+
+Then we disable Spell Effect handler from being triggered for the duration of a spell.
+ 
+```cpp
             SF_Coord cast_center;
             figureAPI->getPosition(_this->SF_CGdFigure, &cast_center, source_index);
 
@@ -622,142 +684,99 @@ Because the spell is automatically applied, we should add the visuals to the tar
             uint32_t unused;
 
             SF_Rectangle hit_area;
+
             spellAPI->getTargetsRectangle(_this, &hit_area, spell_index, spell_data.params[0], &cast_center);
 
-            spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0x25, &hit_area);
+            spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitWorld, &unused, &relative_data,
+                                      _this->OpaqueClass->current_step, 0x25, &hit_area);
 
             hit_area.partA = 0;
             hit_area.partB = 0;
-           spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0x96, &hit_area);
+            spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data,
+                                      _this->OpaqueClass->current_step, 0x96, &hit_area);
 ```
 
-We have to apply the visual effect twice. The first will be AoE effect sprawling to all targets in radius. The second one will be a persistent effect showing that the source is currently affected with the Patronize.
+We also add visuals which are going to be combination of area effect and targeted effect. Then we setup iterator and start checking potential targets in area.
 
-Now we should get to the iterator part. There is nothing new since you have implemented the Shieldwall. Let's setup the iterator and skip the source index as our target, if the iterator returns it first.
-
-```
+```cpp
             CGdFigureIterator figure_iterator;
             iteratorAPI->setupFigureIterator(&figure_iterator, _this);
             iteratorAPI->iteratorSetArea(&figure_iterator, &cast_center, effect_radius);
+            std::vector<patronize_entry> targets;
+            for (uint16_t target_index = iteratorAPI->getNextFigure(&figure_iterator); target_index != 0;
+                 target_index = iteratorAPI->getNextFigure(&figure_iterator))
+```
 
-            uint16_t target_index = iteratorAPI->getNextFigure(&figure_iterator);
-            while (target_index == source_index)
+In this case we use `for` instead of `while`, because we are going to scan all valid targets, and then apply spell to them according to their priority. Hence, we need to create the list, sort it and apply spell to the figures with the highest priorities.
+
+```cpp
             {
-                target_index = iteratorAPI->getNextFigure(&figure_iterator);
+                if (((int16_t)(_this->SF_CGdFigure->figures[target_index].owner) ==
+                     (int16_t)(_this->SF_CGdFigure->figures[source_index].owner)) &&
+                    (((uint8_t)(_this->SF_CGdFigure->figures[target_index].flags) & (IS_DEAD | RESESRVED_ONLY)) == 0) &&
+                    (toolboxAPI->isTargetable(_this->SF_CGdFigureToolBox, target_index)))
+                {
+                    spell->target.entity_index = target_index;
+                    if (spellAPI->checkCanApply(_this, spell_index) && (source_index != target_index))
+                    {
+
+                        patronize_entry entry;
+                        entry.figure_id = target_index;
+                        entry.prio = calculatePrio(_this, target_index);
+                        targets.push_back(entry);
+                    }
+                }
             }
 ```
 
-Let's make an iterator loop.
+After we checked all figures within the iterator, we dispose of the iterator.
 
-```
-while (figure_count != 0 && target_index != 0)
-{
-    // if target is valid
-    {
-    // extending the spell to a target
-    }
-target_index = iteratorAPI->getNextFigure(&figure_iterator);
-}
+```cpp
+            iteratorAPI->disposeFigureIterator(&figure_iterator);
 ```
 
-The loop is ready in broad strokes. Let's proceed to the gist of it and run checks for a given target.
+Then we sort the figures within the vector. Figures with more enemies near and melee units should get on the top.
 
-```
-while (figure_count != 0 && target_index != 0)
-{
-                if (((int16_t)(_this->SF_CGdFigure->figures[target_index].owner) == (int16_t)(_this->SF_CGdFigure->figures[source_index].owner)) &&
-                    (((uint8_t)(_this->SF_CGdFigure->figures[target_index].flags) & 0xa) == 0) &&
-                    (toolboxAPI->isTargetable(_this->SF_CGdFigureToolBox, target_index)))
-                    {
-                    spell->target.entity_index = target_index;
-                    if (spellAPI->checkCanApply(_this, spell_index))
-                       {
+```cpp
+            std::sort(targets.begin(), targets.end(), [](const patronize_entry& a, const patronize_entry& b)
+            {
+                return a.prio > b.prio;
+            });
 ```
 
-We check for target flags, pass a new `target_index` into the spell to make the refresh handler know of the specific target, and then check for whether the spell can be applied to the target.
+Then we apply spell to every figure on the list starting from the highest priority and going down. We do this as long as we don't exceed figure count limit determined by spell parameters.
 
-If all checks were successful, let's apply the spell to the target. Unlike the Shieldwall Group, we won't start a new spell unique to the target. It's possible to extend the current spell to the target instead. It can be done with the `toolboxAPI->addSpellToFigure` function. The game will consider the spell as simultaneously affecting a group of targets instead of one.
-
-```
-                    if (spellAPI->checkCanApply(_this, spell_index))
-                       {
-                             toolboxAPI->addSpellToFigure(_this->SF_CGdFigureToolBox, target_index, spell_index);
-```
-
-However, this function affects only game's internal behavior (for example, `hasSpellOnIt` would return true for a checks over the target) and the target's UI. We have to add the visual effect to the target manually.
-
-```
-                        SF_CGdTargetData relative_data;
-                        relative_data.position = {0, 0};
-                        relative_data.entity_type = 1; // 1 stands for individual figure
-                        relative_data.entity_index = target_index;
-                        uint32_t unused;
-
-                        SF_Rectangle aux_data;
-                        aux_data.partA = 0;
-                        aux_data.partB = 0;
-
-                        spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0x96, &aux_data);
-```
-If the Patronize relied on Spell Effect handler to implement its spell logic, we'd also have to manually implement this logic within the iterator loop. For example, with the Shieldwall we'd have to modify armor rating of every affected target. However, the Patronize doesn't require that. We need only to extend the spell and add visuals to every affected target individually.
-
-We did everything we had to. Let's reduce the figures amount by one.
-
-```
-figure_count--;
-}
-```
-
-
-With that, the iterator loop is finished. Let's dispose of the iterator and prevent the spell from being triggered until spell duration passes with `to_do_count` function.
-
-```
-            iteratorAPI->disposeFigureIterator(figure_iterator);
-
-            uint16_t ticks_interval = spell_data.params[0];
-            _this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
-```
-
-The spell is almost ready. However, there is one function to implement yet. `ClearPatronizeInArea` which ends the spell for the spellcaster and removes the spell from all targets which were affected with this the very specific instance.
-
-The function can be declared in the following way:
-
-```
-void ClearPatronizeInArea(SF_CGdSpell *_this, uint16_t spell_index)
-```
-
-We need to pass only the global spell object and the spell index to it.
-
-The function will run a loop to check for targets affected with the Patronize spell. It's important to mention, that we can't do it with the iterator. The targets might move too far away from the spellcaster to be registered with spell radius check. Vanilla code solves this issue with checking every figure in the figures list. We will do the same.
-
-```
-void ClearPatronizeInArea(SF_CGdSpell *_this, uint16_t spell_index)
-{
-for (uint16_t target_index = 1; target_index <= _this->SF_CGdFigure->max_used; target_index++)
-```
-We scan figures from zero to the latest. We can get the current amount of figures in use from global object (_this) with `SF_CGdFigure->max_used` property.
-
-```
-    {
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, kGdSpellLineAbilityPatronize) &&
-            (figureAPI->getSpellJobStartNode(_this->SF_CGdFigure, target_index) != 0))
-```
-We check every figure for whether it's currently affected with the spell belonging to the Patronize Spell Type. Also, we add another check for safety to know whether there are still active spell nodes over a target.
-```
-                {
-                    toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, target_index, spell_index);
-                }
+```cpp
+            for (int i = 0; ((i < targets.size()) && (figure_count > 0)); i++)
+            {
+                SF_CGdTargetData relative_data;
+                relative_data.position = {0, 0};
+                relative_data.entity_type = 1;         // 1 stands for individual figure
+                relative_data.entity_index = targets.at(i).figure_id;        
+                uint32_t unused;
+                SF_Rectangle aux_data;
+                aux_data.partA = 0;
+                aux_data.partB = 0;
+                spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data,
+                                          _this->OpaqueClass->current_step, 0x96, &aux_data);
+                _this->SF_CGdFigure->figures[source_index].flags |= F_CHECK_SPELLS_BEFORE_JOB;
+                toolboxAPI->addSpellToFigure(_this->SF_CGdFigureToolBox,  targets.at(i).figure_id, spell_index);
+                figure_count--;
+            }
+        }
+        return;
     }
 ```
-If the figure is affected, we remove the spell from it. It might be proper to implement the check whether the instance registered and the instance we're removing are the same, but we can omit this check. The function will remove only the specific spell_index, and won't touch anything other.
 
-The loop is finished. Now we should stop the spell as the whole. We could do this within the specific handlers, but it's easier do it right here to spare us from redundant copy-paste.
-```
-    spellAPI->removeDLLNode(_this, spell_index);
+The tick 1 finished. When tick 2 start, we simply clear all instances of a given spell from the spellcaster and affected targets.
+
+```cpp
+    ClearPatronizeInArea(_this, spell_index);
     spellAPI->setEffectDone(_this, spell_index, 0);
+}
 ```
 
-With that, The Interference mod is completed and ready to be used. The vanilla spells are adapted to the custom spells. They are fully operation imitating the vanilla behavior except for the refresh part (vanilla Patronize and Shelter can be stacked with each other). 
+With that, The Interference mod is completed and ready to be used. The vanilla spells are adapted to the custom spells. They are fully operation imitating the vanilla behavior except for the refresh part (vanilla Patronize and Shelter can be stacked with each other).
 
 The source code for this chapter can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples-for-new-version/examples/interference/interference.cpp).
 
