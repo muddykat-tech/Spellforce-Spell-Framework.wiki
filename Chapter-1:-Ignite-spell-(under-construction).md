@@ -37,7 +37,7 @@ Therminology:
 - Spell Data -- data of the specific instance of Spell Type, like Fireburst level 1.
 - Spell Job -- ID of logic behind the spell. Most of the time it is unique, but few spells share internal logic, for example all Summon-type spells, elemental waves and buff/debuff auras share logic ID behind the scene.
 
-To make our custom spell work properly, we need to assign it unique Spell Type and Spell Job which wouldn't conflict with previously reserved values. The reserved values for Spell Type are 1 to 0xf1 (241), new Spell Type should start with 0xf2 (242). Reserved Spell Job values go from 1 to 0xa6 (166), thus new Spell Job might start with 0xa7 (167). In this Chapter we'll use numbers 0xf2 and 0xa7 for Spell Type and Spell Job of our custom spell respectively.
+To make our custom spell work properly, we need to assign it unique Spell Type and Spell Job which wouldn't conflict with previously reserved values. The reserved values for Spell Type are 1 to 0xf1 (241), new Spell Type should start with 0xf2 (242). Reserved Spell Job values go from 1 to 0xa7 (167), thus new Spell Job might start with 0xa8 (168). In this Chapter we'll use numbers 0xf2 and 0xa8 for Spell Type and Spell Job of our custom spell respectively.
 
 ## Adding spell to GameData.cff
 
@@ -126,7 +126,7 @@ Spell Type handler is called when a spell of a certain spell type was cast. It's
 ```
 Spell Effect handler applies logic of the custom spell type to game world. It contains main bulk of our spell. Spell Effect handler is repeatedly called as long as the spell remains active.
 ```cpp
-    registrationAPI->linkEffectHandler(ignite_spell, 0xa6, &ignite_spelleffect_handler); // 0xa6 is spell job, 1-a5 numbers are reserved, can use any number starting at a6
+    registrationAPI->linkEffectHandler(ignite_spell, 0xa8, &ignite_spelleffect_handler); // 0xa8 is spell job, 1-a7 numbers are reserved, can use any number starting at a8
 ```
 Spell End handler is called when the spell ends. Actually, this spell handler isn’t obligatory for our spell. Its functions can be imitated within the spell effect handler in scenarios when the spell effect should affect the target no more. 
 ```cpp
@@ -148,7 +148,7 @@ extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *frame
     SFSpell *ignite_spell = registrationAPI->registerSpell(242);
     // We initialize three main spell handlers here. Each handler corresponds to a certain phase of a spell.
     registrationAPI->linkTypeHandler(ignite_spell, &ignite_spelltype_handler);
-    registrationAPI->linkEffectHandler(ignite_spell, 0xa6, &ignite_spelleffect_handler); // 0xa6 = 166 = new custom job
+    registrationAPI->linkEffectHandler(ignite_spell, 0xa8, &ignite_spelleffect_handler); // 0xa8 = 168 = new custom job
     registrationAPI->linkEndHandler(ignite_spell, &ignite_spellend_handler);
 }
 ```
@@ -160,12 +160,12 @@ We should declare function for Spell Type handler. The Spell Framework will call
 void __thiscall ignite_spelltype_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
     // here we link certain spell to its spell_job using its spell_index
-    _this->active_spell_list[spell_index].spell_job = 0xa6; // spell_job defines effect logic. Spell job slots from 1 to a5 are reserved for vanilla spells, free slots start since 0xa6 (166).
+    _this->active_spell_list[spell_index].spell_job = 0xa8; // spell_job defines effect logic. Spell jobs from 1 to a7 are reserved for vanilla spells, free slots start since 0xa8 (168).
     // here we make sure that our spell begins tracking its ticks starting at 0
     spellAPI->setXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 0);
     // here we just put message to log for debug purpose
     // log can be viewed via in-game console
-    // please, remove excessive logging before publishing your mod. it affects performance
+    // logging greatly affects performance, so it's better to remove it when publishing your mod
     logger->logInfo("IGNITE SPELL ACTIVATED");
 }
 ```
@@ -344,5 +344,5 @@ The spell has worked for specified amount of ticks plus one tick for applying in
 
 Those are key functions necessary for custom spell to work. The mod is ready to be compiled. The compiled mod should be put in "/sfsf" folder within game root folder, and it will be ready for testing. The spell will deal some damage at start, and then damage enemy over the time for some duration. The exact numbers depend on what you set with Game Data Editor for the spell.
 
-Full source code for this example could be downloaded from [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/persistent_damage/persistent_damage.cpp).
+Full source code for this example could be downloaded from [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples-for-new-version/examples/persistent_damage/persistent_damage.cpp).
 
