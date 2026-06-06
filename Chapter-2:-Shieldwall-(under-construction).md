@@ -89,7 +89,7 @@ The individual Shieldwall spell should look like this.
 
 This part offers a little new to what we know already. You should include `sfsf.h` and other libraries (stdio, windows for code under Windows OS) to your module. It's necessary declare pointers to the Spellforce framework and functions groups to acces them later.  However, we're going to use two new Spell Types and Spell Jobs simultaneously. We're also going to use them a bit more extensively in order to properly simulate spell refresh behaviour. Let's define Spell Types and Spell Jobs with macros.
 
-```
+```cpp
 #define SHIELD_WALL_GROUP_LINE 0xf3
 #define SHIELD_WALL_GROUP_JOB 0xaa
 #define SHIELD_WALL_LINE 0xf4
@@ -98,8 +98,8 @@ This part offers a little new to what we know already. You should include `sfsf.
 
 The full code for this section will be this: 
 
-```
-#include "../../api/sfsf.h"
+```cpp
+#include "../../src/api/sfsf.h"
 #include <windows.h>
 #include <stdio.h>
 
@@ -124,7 +124,7 @@ We have to declare three main functions which make the mod operational.
 * The function to initialize the mod `('__declspec(dllexport) *InitModule')`.
 
 Because we operate with two independent spells instead of one, we should expand the `*InitModule` function by adding another spell to register.
-```
+```cpp
     SFSpell *shield_wall_group_spell = registrationAPI->registerSpell(SHIELD_WALL_GROUP_LINE); // using macro instead of directly setting number
     registrationAPI->linkTypeHandler(shield_wall_group_spell, &shield_wall_group_type_handler);
     registrationAPI->linkEffectHandler(shield_wall_group_spell, SHIELD_WALL_GROUP_JOB, &melee_group_ability_effect_handler);
@@ -137,7 +137,7 @@ It's also worth of mentioning, that we named Shieldwall Group effect handler as 
 
 The registration of individual Shieldwall spell is done as usual. We declare SFSpell pointer and link three handlers (type, effect, end) to it. 
 
-```
+```cpp
     SFSpell *shield_wall_spell = registrationAPI->registerSpell(SHIELD_WALL_LINE);
     registrationAPI->linkTypeHandler(shield_wall_spell, &shield_wall_type_handler);
     registrationAPI->linkEffectHandler(shield_wall_spell, SHIELD_WALL_JOB, &shield_wall_effect_handler);
@@ -145,7 +145,7 @@ The registration of individual Shieldwall spell is done as usual. We declare SFS
 ```
 
 The full code for InitModule will be this:
-```
+```cpp
 extern "C" __declspec(dllexport) void InitModule(SpellforceSpellFramework *framework)
 {
     sfsf = framework;
@@ -177,7 +177,7 @@ Also, it's necessary to declare methods for every handler mentioned above except
 
 Before getting to AoE implementation, let's quickly initialize the spell.
 
-```
+```cpp
     // we pull the pointer for this instance of spell
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
 
@@ -190,7 +190,7 @@ Before getting to AoE implementation, let's quickly initialize the spell.
 
 We loaded spell data. Let's add visuals to spell. 
 
-```
+```cpp
     // we declare structure for relative position of visual effect
     SF_CGdTargetData relative_data;
     figureAPI->getPosition(_this->SF_CGdFigure, &relative_data.position, source_index);
@@ -200,7 +200,7 @@ We loaded spell data. Let's add visuals to spell.
 ```
 Because the spell is AoE, there will be more code than for Ignite spell which affected a single target. The parameters which we passed an empty SF_Rectangle aux_data before, will get a proper SF_Rectange now. It will make visual effect fill entire area instead of showing only upon the spellcaster.
 
-```
+```cpp
     // we declare structure to specify the area affected by the AoE effect
     SF_Rectangle hit_area;
 
@@ -212,16 +212,16 @@ Because the spell is AoE, there will be more code than for Ignite spell which af
 ```
 We've got spell center coordinates. We pull spell radius from spell parameters stored in _GameData.cff_. Now let's get a squared circle which the spell visual effect would fill in.
 
-```
+```cpp
     // we get coordinates of area affected and record them as a squared circle
     // spell_data.params[0] stands for a spell radius
     spellAPI->getTargetsRectangle(_this, &hit_area, spell_index, spell_data.params[0], &cast_center);
 ```
-The spell radius is measured in the same units as the spell range. Let's say that 15 is big enough for it.
+The spell radius is measured in the same units as the spell range. Hence, we can pull radius for visuals from spell parameters too.
 
 Let's apply the visual effect using all data we collected above: cast center and hit_area as a rectangle encompassing targets within. Worth of mention, that we also used empty (having {0,0} vertices) rectangle in the previous chapter. It was called aux_data, and probably you wondered why did we need that at all.
 
-```
+```cpp
     spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitWorld, &unused, &relative_data, _this->OpaqueClass->current_step, 0x19, &hit_area);
 ```
 
@@ -233,15 +233,15 @@ The visual effect is applied. It's time to move to applying buff to figure's arm
 The Spellforce provides internal methods to work with areas of effect. Those methods are opaque for us. They can be used via an Iterator class (`CGdFigureIterator`) with the framework. Because those methods are opaque, we just declare iterator, pass it coordinates defining specific area, and it returns us figures' indices in exchange.
 
 
-```
+```cpp
     CGdFigureIterator figure_iterator;
 ```
 We declared an iterator. Let's initialize it with `setupFigureIterator` function of `iteratorAPI`.
-```
+```cpp
     iteratorAPI->setupFigureIterator(&figure_iterator, _this);
 ```
 Let's assign iterator area. We use `iteratorSetArea` function for this. We pass it iterator variable, center of the spell and spell radius which we loaded from game files before. 
-```
+```cpp
     iteratorAPI->iteratorSetArea(&figure_iterator, &cast_center, spell_data.params[0]);
 ```
 
@@ -250,7 +250,7 @@ The iterator is operational from now. Basically, it returns us an array of figur
 `target_index = iteratorAPI->getNextFigure(&figure_iterator);`
 
 If there are no more figures in the area, `getNextFigure` will return 0. Hence, it could be used in a way like this:
-```
+```cpp
 target_index = iteratorAPI->getNextFigure(&figure_iterator);
 while (target_index != 0)
 {
@@ -265,25 +265,21 @@ As a side observation, it appears that the iterator organizes the figures by are
 
 Because of that,  we recommend making spellcaster the first figure targeted by the Shieldwall for purposes of this example. It will make sure that the spellcaster will always be affected by the spell, even if Iterator prioritizes other figures over source figure. Let's add band-aid to it now.
 
-```
+```cpp
 uint16_t target_index = source_index;
 ```
 Let's load figures amount from game data.
-```
+```cpp
 uint16_t figure_count = spell_data.params[1];
-```
-Let's compensate for the spellcaster going over limits.
-```
-figure_count++; // adding +1 to amount of figures affected
 ```
 
 We setup the iterator. We can use it in a cycle in order to add individual Shieldwall effect to valid figures. 
 
-```
+```cpp
 while (target_index != 0 && figure_count != 0)
 ```
 We keep checking figures in radius as long as we didn't exceed figures limit and as long as there are valid figures in iterator radius.
-```
+```cpp
     {
         if (((int16_t)(_this->SF_CGdFigure->figures[target_index].owner) == (int16_t)(_this->SF_CGdFigure->figures[source_index].owner)) &&
             (((uint8_t)(_this->SF_CGdFigure->figures[target_index].flags) & 0xa) == 0) &&
@@ -292,7 +288,7 @@ We keep checking figures in radius as long as we didn't exceed figures limit and
 We should check whether the figure we're going to apply effect to belongs to the spellcaster team, whether it's alive and whether it can be targeted with spells. 
 
 Notice we check two former flags directly via figure structure rather than with API functions as we did in the previous chapter. Both ways are okay.
-```
+```cpp
         {
             spell->target.entity_index = target_index;
                 if (spellAPI->checkCanApply(_this, spell_index))
@@ -306,7 +302,7 @@ The situation gets complicated, because the target index is a local variable of 
 Let's finalize our AoE cycle before moving to the refresh handler logic.
 
 Let's assume for a moment that all checks were successful! The target is alive, belongs to spellcaster faction, and is targetable. Also, the refresh handler returned that the target is currently unaffected by the Shieldwall spell. It means that we should apply the individual Shieldwall spell to a figure. It's done in the following way:
-```
+```cpp
                 {
 
                     SF_CGdTargetData source = {spell->source.entity_type, source_index, {0, 0}};
@@ -315,7 +311,7 @@ Let's assume for a moment that all checks were successful! The target is alive, 
 
 We declare structs for source of the spell (spell caster) and the spell target. 
 
-``` 
+```cpp 
                     spellAPI->addSpell(_this, spell_data.params[3], _this->OpaqueClass->current_step, &source, &target, 0);
 ```
 
@@ -327,29 +323,32 @@ The last parameter is unused, leave it to be 0.
 
 
 
-```
-                    figure_count--;
+```cpp
+                    if (target_index != source_index)
+                        figure_count--;
                 }
         }
 ```
 
-We also should record that we successfully applied the spell to a target with decreasing figures limit by 1. If figures limit reaches 0, it would break the cycle and end the Shieldwall Group effect. 
+We also should record that we successfully applied the spell to a target with decreasing figures limit by 1. The only exception is when target index is equal to source index, the spellcaster is supposed to get spell effect for free.
 
-However, if the cycle wasn't finished yet, let's continue searching for the next target within the iterator.
+When figures limit reaches 0, it will break the cycle and end the Shieldwall Group effect. 
 
-```
+However, if the loop hasn't finished yet, let's continue searching for the next target within the iterator.
+
+```cpp
         target_index = iteratorAPI->getNextFigure(&figure_iterator);
     }
 ```
 
 When all figures in radius were checked or all usages of spell was spent, let's stop the spell.
-```
+```cpp
     spellAPI->setEffectDone(_this, spell_index, 0);
 ```
 Finally, we should release the memory which we allocated for iterator
 
-```
-    iteratorAPI->disposeFigureIterator(figure_iterator);
+```cpp
+    iteratorAPI->disposeFigureIterator(&figure_iterator);
 }
 ```
 
@@ -359,7 +358,7 @@ The refresh handler should be called whenever we're risking to cast the persiste
 
 The refresh handler is declared in the following way:
 
-```
+```cpp
 int __thiscall shield_wall_group_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
 if () // we'll implement the specific condition which prevents from being applied later
@@ -369,41 +368,42 @@ return 1;
 }
 ```
 
-Let's declare usual spell pointer and also spell_data to pull spell parameters from game files.
+Let's declare usual spell pointer and also immediately get target index which we carried from Shieldwall Group effect handler.
 
-```
+```cpp
 int __thiscall shield_wall_group_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index) //we casted shieldwall group again before the previous expired
 {
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
-    SF_CGdResourceSpell spell_data;
-    spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
+    uint16_t target_index = spell->target.entity_index;
 ```
 
-And also immediately get target index which we carried from Shieldwall Group effect handler.
-```
-    uint16_t target_index = spell->target.entity_index;
+Then we should declare spell_data structure to pull spell parameters from game files into it.
+
+```cpp
+    SF_CGdResourceSpell spell_data;
+    spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);    
 ```
 
 The situation gets more complicated in our case, because the Shieldwall affecting the target figure is implemented with another spell than the Shieldwall Group. We need to know how this another spell looks like in order to check the figure for being affected by it, so let's load its spell data too.
 
-```
+```cpp
     SF_CGdResourceSpell spell_data_2;
     spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data_2, spell_data.params[3]); // we know individual Shieldwall spell id by link to it stored within Shieldwall Group spell parameters
 ```
 
 We can check for whether the target is affected with a spell with the function `toolboxAPI->hasSpellOnIt`. It requires spell_line_id to identify the spell. Gladly, we can pull it from the spell data of the individual Shieldwall.
 
-```
+```cpp
 if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, spell_data_2.spell_line_id) == 1)
 ```
 If the `toolboxAPI->hasSpellOnIt` returns TRUE, it means that the target is affected by the specified spell. In this case we should prevent the Shieldwall from being applied. Let's return FALSE to checkCanApply.
-```
+```cpp
 {
 return 0;
 }
 ```
 However, if `toolboxAPI->hasSpellOnIt` returns FALSE, it means the target is currently unaffected. We can add the individual Shieldwall spell to it.
-```
+```cpp
 else
 {
 return 1;
@@ -413,7 +413,7 @@ return 1;
 With this, the logic for the Shieldwall Group is complete. The Shieldwall Group will add a spell to multiple targets and to the spellcaster for free, as long as they aren't affected with the Shieldwall currently. 
 
 The full code for the refresh handler will be this:
-```
+```cpp
 int __thiscall shield_wall_group_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index) //we casted shieldwall group again before the previous expired
 {
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
