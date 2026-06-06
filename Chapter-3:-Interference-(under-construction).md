@@ -24,6 +24,7 @@ In this chapter we'll learn how to create an Interference spell. The Interferenc
 * Rewrite spell duration logic for the Patronize
 * Trigger the refresh handler for the spellcaster within the tick 0.
 * Make an iterator to scan targets in area.
+* Sort targets in area according to their priority
 * Trigger the refresh handler for correct targets in area.
 * Extend the same spell with addSpellToFigure to valid targets.
 * Make a function to remove spell from all affected targets on its expiration.
@@ -61,7 +62,7 @@ The mod initialization remains similar to how it was done in the previous chapte
 
 No such option exists for Spell Job yet. The Spell Job values can be obtained from internal API files [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/master/src/internal/registry/sf_spelleffect_registry.cpp) (internal/registry/sf_spelleffect_registry.cpp).
 
-```
+```cpp
 #define PATRONIZE_JOB 0x6b // 107
 #define SHELTER_JOB 0x6f   // 111
 ```
@@ -69,7 +70,7 @@ You should register the Spell Type, Spell Effect, Spell Refresh and Spell End ha
 
 Also, we will use new type of handler: Deal Damage handler. Unlike other handlers, it's not called on spell cast. It will be triggered whenever the creature(s) which is affected with the custom spell is damaged. It gets the damage and allows us to modify it. Then we should return the modified damage, and the game engine will handle the new value as usual. The Deal Damage handler is declared in the following way:
 
-```registrationAPI->linkDealDamageHandler(interference_spell, &interference_deal_damage_handler, SpellDamagePhase::PRE);```
+```cpp registrationAPI->linkDealDamageHandler(interference_spell, &interference_deal_damage_handler, SpellDamagePhase::PRE);```
 
 There is a new argument SpellDamagePhase. This argument is a flag which determines at what moment the Deal Damage Handler will snap up the damage to a creature. The framework provides three possible phases. `PRE` stands for the initial damage before it was modified in any way. `default` stands for the damage after it was changed by other spells. `post` stands for the final damage value after it was changed by other spells, creature's innate resistances and creature's armor.
 
@@ -79,7 +80,7 @@ The Interference provides the similar effect as the Patronize and the Shelter sp
 The Spellforce framework will trigger the replacements instead of original handlers whenever the triggering events occur. You don't have to replace other handlers like the Spell Type handler. They will continue to work as usual, we shouldn't touch them.
 
 
-```
+```cpp
     SFSpell *patronize_spell = registrationAPI->registerSpell(kGdSpellLineAbilityPatronize);
     registrationAPI->linkEffectHandler(patronize_spell, PATRONIZE_JOB, &patronize_effect_handler);
     registrationAPI->linkRefreshHandler(patronize_spell, &interference_patronize_shelter_refresh_handler);
@@ -91,7 +92,7 @@ The Spellforce framework will trigger the replacements instead of original handl
 
 You also should declare the Spell Type handler for the Interference. There is nothing unusual in it. You should link the spell with Spell Job, and initialize the starting tick.
 
-```
+```cpp
 void __thiscall interference_type_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
     _this->active_spell_list[spell_index].spell_job = INTERFERENCE_JOB;
@@ -99,54 +100,74 @@ void __thiscall interference_type_handler(SF_CGdSpell *_this, uint16_t spell_ind
 }
 ```
 
+It's also important to properly implenet Spell End handler. Because the spell is going to use some flags in order to get access to Deal Damage handler, those flags should be cleared from a unit when the spell ends. 
+
+Spell End handler would look like this:
+
+```cpp
+void __thiscall interference_end_handler(SF_CGdSpell *_this, uint16_t spell_index)
+{
+    spellAPI->figTryClrCHkSPlBfrJob2(_this, spell_index);
+    spellAPI->figClrChkSplBfrChkBattle(_this, spell_index, 0); 
+    spellAPI->removeDLLNode(_this, spell_index);    // we remove spell from the list of active spells affecting the target
+    spellAPI->setEffectDone(_this, spell_index, 0); // we end a spell
+}
+```
+
+
 ## Spell effect
 
-We are used that the spell logic is implemented within the Spell Effect handler. However, it's going to be other way for the Interference. We will implement only spell duration timer within the Spell Effect handler (usual current_tick 0 -> current_tick 1 switcher).
+We are used that the spell logic is implemented within the Spell Effect handler. However, it's going to be other way for the Interference. Within Spell Effect handler we would check only whether the spell can be applied (trigger the Refresh handler) and activate its duration.
 
-The tick 0 will:
+The tick 1 will:
 * Refresh the spell (remove the previous instance of interference, effectively renewing the spell duration; remove the vanilla spells Patronize and Shelter).
 * Add visual effect on activation
 * Raise the flag `F_CHECK_SPELLS_BEFORE_JOB` to activate the Deal Damage handler for the figure affected with the spell.
 * Raise the flag `F_CHECK_SPELLS_BEFORE_BATTLE`
 * Disable the spell effect from being triggered until specified amount of time passes.
 
-The tick 1 will:
+The tick 2 will:
 * Clear flags over a figure affected with the spell for the sake of optimization.
 * Finish the spell and remove it from the list of the active spells.
 
-### The tick 0
-The tick counter can be initialized in a way like this:
-```
-    uint32_t current_tick = spellAPI->getXData(_this, spell_index, SPELL_TICK_COUNT_AUX);
-    spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
+### The tick 1
+
+First of all, we obtain spell index which is necessary for all further checks and obtain its spellcaster index.
+
+```cpp    
+    SF_GdSpell *spell = &_this->active_spell_list[spell_index];
+    uint16_t source_index = _this->active_spell_list[spell_index].source.entity_index;
 ```
 
-Within the tick 0 let's initiate the refresh. You remember that it's called with the function `checkCanApply()` which might return 1 or 0. For the Interference it will always return 1, because either the spell hasn't existed yet or would get removed as part of the refresh handler.
+Then we initialize the tick counter. We can done it in the following manner:
 
+```cpp
+    uint32_t current_tick = spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
 ```
-    if (current_tick == 0)
-    // spell start
+
+The neat thing of this approach is that we don't need to get spell XData, we automatically record it after increasing current spell tick.
+
+It will make tick 1 starting tick, and tick 2 ending tick.
+
+Within the tick 1 let's initiate the refresh. You remember that it's called with the function `checkCanApply()` which might return 1 or 0. For the Interference it will always return 1, because spell is supposed to remove older instances and renew its duration when it's recasted.
+
+```cpp
+    if (current_tick == 1)
     {
         if (spellAPI->checkCanApply(_this, spell_index))
         {
 ```
 
-We should add the flag to the figure which would make it possible to trigger the Deal Damage handler when the figure is damaged.
+If the spell has been successfully 'initialized', we can pull its parameters from _GameData.cff_. 
 
-```
-_this->SF_CGdFigure->figures[source_index].flags |= F_CHECK_SPELLS_BEFORE_JOB;
-```
-
-We also should add the flag F_CHECK_SPELL_BEFORE_BATTLE to the spell for the optimization purposes. This flag is added to the spell itself instead of figure.
-
-```
-_this->active_spell_list[spell_index].flags |= 2;
+```cpp
+   SF_CGdResourceSpell spell_data;
+   spellAPI->getResourceSpellData(_this->SF_CGdResource, &spell_data, spell->spell_id);
 ```
 
+Let's add the visual effect for the spell.
 
-Let's spawn the visual effect for the spell.
-
-```
+```cpp
             SF_CGdTargetData relative_data;
             relative_data.position = {0, 0};
             relative_data.entity_type = 1;
@@ -160,27 +181,41 @@ Let's spawn the visual effect for the spell.
             spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitTarget, &unused, &relative_data, _this->OpaqueClass->current_step, 0x5, &aux_data);
 ```
 
-Everything necessary is done. We should pull the spell duration from spell data struct.  After we did this, let's disable the spell for a certain amount of in-game ticks to prevent it from triggering until the spell duration passes. 
+Then here comes **important** part. We should add the flag to the figure which would make it possible to trigger the Deal Damage handler when the figure is damaged.
 
+```cpp
+_this->SF_CGdFigure->figures[source_index].flags |= F_CHECK_SPELLS_BEFORE_JOB;
 ```
-uint16_t ticks_interval = spell_data.params[0];
-_this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
+
+We also should add the flag F_CHECK_SPELL_BEFORE_BATTLE to the spell for the optimization purposes. This flag is added to the spell itself instead of figure.
+
+```cpp
+_this->active_spell_list[spell_index].flags |= 2;
 ```
 
+With that everything necessary in the first tick is done. We should pull the spell duration from spell data struct.  After we did this, let's disable the Spell Effect handler for a certain amount of in-game ticks to prevent it from being triggered until the spell duration passes. 
 
-### The tick 1
-The tick 1 will be even shorter than this:
-
-```
-    else
-    {
-        spellAPI->figTryClrCHkSPlBfrJob2(_this, spell_index);
-        spellAPI->figClrChkSplBfrChkBattle(_this, spell_index, 0);
-        spellAPI->setEffectDone(_this, spell_index, 0);
+```cpp
+            uint16_t ticks_interval = spell_data.params[0];
+            _this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
+            return;
+        }
     }
 ```
 
-We clear flags from the figure. It will become invisible for specific type of checks as long as it's not affected with another spell which logic requires on those checks.
+
+### The tick 2
+The tick 2 will be even shorter than this:
+
+```cpp
+    spellAPI->figTryClrCHkSPlBfrJob2(_this, spell_index);
+    spellAPI->figClrChkSplBfrChkBattle(_this, spell_index, 0);
+    spellAPI->setEffectDone(_this, spell_index, 0);
+```
+
+We don't even have to check what tick currently is, we can assume that if that's not tick 1, then it's tick 2. 
+
+During tick 2 we have to correctly stop the spell. As part of tick 2, we clear flags from the figure. It will become invisible for specific type of checks as long as it's not affected with another spell which logic requires on those checks.
 
 And then we end the spell with `setEffectDone()`.
 
@@ -188,7 +223,7 @@ And then we end the spell with `setEffectDone()`.
 
 The Deal Damage handler is triggered when a figure is damaged, provided this figure is currently under the effect of the spell linked to this handler and the creature has the flag CheckSpellsBeforeJob set to ***TRUE***.  The Deal Damage handler snaps up the damage and its parameters like source/type, allows us to modify it and then returns the new value to the game engine which applies it to the creature as usual. This handler is declared in the following way:
 
-```
+```cpp
 uint16_t __thiscall interference_deal_damage_handler(SF_CGdFigureToolbox *_toolbox, uint16_t source, uint16_t target,
                                                      uint16_t current_damage, uint16_t is_spell_damage, uint32_t is_ranged_damage, uint16_t spell_id)
 {
@@ -208,7 +243,7 @@ It's important to mention, that the Deal Damage handler must always return some 
 
 The Interference should reduce only the damage coming from the spells. Let's check for this and if it's true, reduce the damage by a percentage stated within spell parameters. If the check didn't pass, let's just return the full damage. The full function will take this form:
 
-```
+```cpp
 uint16_t __thiscall interference_deal_damage_handler(SF_CGdFigureToolbox *_toolbox, uint16_t source, uint16_t target,
                                                      uint16_t current_damage, uint16_t is_spell_damage, uint32_t is_ranged_damage, uint16_t spell_id)
 {
@@ -217,14 +252,15 @@ uint16_t __thiscall interference_deal_damage_handler(SF_CGdFigureToolbox *_toolb
     {
         SF_CGdResourceSpell spell_data;
         spellAPI->getResourceSpellData(_toolbox->CGdResource, &spell_data, spell_id);
-        current_damage += -(uint16_t)((current_damage * spell_data.params[1]) / 100);
+        uint16_t reduction = (current_damage * spell_data.params[1]) / 100;
+        (reduction > current_damage) ? (current_damage = 0) : (current_damage -= reduction);
         return current_damage;
     }
     return current_damage;
 }
 ```
 
-If the damage comes from the spell, it will be reduced by a percentage loaded from spell parameters. 
+If the damage comes from the spell, it will be reduced by a percentage loaded from spell parameters. We also make sure that the damage doesn't become negative, because we're not planning to accidentally heal the target. 
 
 In all other cases (damage was ranged, or neither ranged, nor spell) the handler will return the full damage. 
 
@@ -246,214 +282,185 @@ The main algorithm will be this:
 5. Return 1 (would happen only if the refresh check wasn't interrupted above).
 
 
-First of all, we should make a check to find out which spell we're casting currently.
+First of all, we should make a check to find out which spell we're casting currently. We can do it by switch-case construction:
 
-```
+```cpp
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
-
-    uint8_t scenario = 0;
-
-    if (spell->spell_job == INTERFERENCE_JOB)
-        scenario = 1;
-
-    if (spell->spell_job == PATRONIZE_JOB)
-        scenario = 2;
-
-    if (spell->spell_job == SHELTER_JOB)
-        scenario = 3;
+    uint16_t source_index = spell->source.entity_index;
+    switch (spell->spell_job)
+    {
+        case INTERFERENCE_JOB:
+           {
+           }
+        case kGdSpellJobAbilityPatronize:
+           {
+           }
+        case kGdSpellJobAbilityShelter:
+           {
+           }
+        default:
+        {
+            break;
+        }
+    }
+    return 1;
 ```
+
+The general construction will look like this. Within each block we'd make three subsections, dedicated to every spell which possibly might be active over the target.
+
 ### Interference
 
-The Interference will refresh itself (remove the old instance to let the new exist, effectively renewing the spell duration). The Interference will remove all other spells, either the Shelter or the Patronize.
+Let's examine the actual implementation for the Interference case. In our code we begin with the `case INTERFERENCE_JOB:` block. Inside we perform three checks.
 
-Let's check for whether a target is affected with the Shelter. We will do it with `hasSpellOnIt` function of figure toolbox functions group. This function returns the result as boolean value. This function requires the Spell Type ID to identify a spell. Luckily, we declared the Spell Type ID in macros above.
+First, we check if the target already has an Interference effect. We use `toolboxAPI->hasSpellOnIt` passing the source index and the `INTERFERENCE_LINE` macro.
 
-```
-if (scenario == 1)
-  {
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityShelter))
-        {
-```
-If `hasSpellOnIt` returned, we must remove the Shelter from the target. To do this, let's get spell_index of the Shelter with `toolboxAPI->getSpellIndexOfType`. 
-
-```
-            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityShelter, 0);
-```
-This function checks the list of spells currently active over the target, and returns the spell index of the first spell which Spell Type matches with the Spell Type which we passed as an argument (kGdSpellLineAbilityShelter). It's important to notice that if there are more than two instances of the same spell, it would return only the first of them. If there are no corresponding spells, the function would return 0.
-
-The last argument shows the spell_index of the spell which should be ignored even if this spell matches the conditions. Usually, we will pass spell_index here, but here we're searching for the Shelter since 0 as a precaution.
-
-We've got the spell index of the Shelter spell. Let's terminate it in the same way we end the spell within Spell End handler.
-
-```
-            spellAPI->removeDLLNode(_this, pruned_spell_index);
-            spellAPI->setEffectDone(_this, pruned_spell_index, 0);
-        }
-```
-
-
-Because the Patronize is also lesser spell comparing to the Interference, the algorithm will be almost the same as it was for the Shelter. The only difference is because it's an AoE spell, it requires additional checks to remove it from the source and from all targets which benefited from the same instance of the Patronize. We will roll up all checks into a separate function `ClearPatronizeInArea`. This function will have `setEffectDone` and `removeDLLNode` encapsulated within it, so we can omit them here.
-
-```
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityPatronize))
-        {
-            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, spell->target.entity_index, kGdSpellLineAbilityPatronize, 0);
-            ClearPatronizeInArea(_this, pruned_spell_index);
-        }
-```
-
-The refresh check for the Interference will be more complicated. The problem is the Interference is considered as applied to the source since the moment it was casted, even before the refresh handler was triggered. It means that the new spell will always target itself for removal, unless we add some precaution to it.
-
-```
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, INTERFERENCE_LINE))
-        {
-            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, INTERFERENCE_LINE, spell_index);
-```
-We trigger `getSpellIndexOfType` and pass spell_index as the last argument to make sure this function won't return the spell_index of the spell which triggered the refresh handler.
-
-However, let's add some more safety to it. Let's allow to remove the Interference instance only if its spell index doesn't match with the spell index we found with `getSpellIndexOfType`.
-
-Also, let's not forget to check whether pruned_spell_index was assigned 0. In our case 0 would mean there was no other Interference instance than the instance which triggered the refresh handler.
-```
-            if (spell_index != pruned_spell_index && pruned_spell_index != 0)
-            {
-                spellAPI->removeDLLNode(_this, pruned_spell_index);
-                spellAPI->setEffectDone(_this, pruned_spell_index, 0);
-            }
-        }
-```
-
-All checks are done. We removed all other spells. We cleared the previous instance of the Interference or protected the current instance from being accidentally removed. Let's signalize for the `checkCanApply` that the new spell can be applied to the target freely.
-
-```
-return 1;
+```cpp
+if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, INTERFERENCE_LINE))
+{
+    uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index,
+                                                                  INTERFERENCE_LINE, spell_index);
+    if (spell_index != pruned_spell_index && pruned_spell_index != 0)
+    {
+        spellAPI->removeDLLNode(_this, pruned_spell_index);
+        spellAPI->setEffectDone(_this, pruned_spell_index, 0);
+    }
 }
+```
+
+We call `getSpellIndexOfType` and pass `spell_index` as the last argument to ignore the spell that triggered the refresh handler. If we get a valid index that is different from the current spell, we remove the older instance with `removeDLLNode` and `setEffectDone`.
+
+Next, we check for the Shelter spell. If `hasSpellOnIt` returns true, we obtain its spell index (passing 0 as the ignore argument because we are sure that there are no two Shelters) and then remove it.
+
+```cpp
+if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityShelter))
+{
+    uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index,
+                                                                  kGdSpellLineAbilityShelter, 0);
+    spellAPI->removeDLLNode(_this, pruned_spell_index);
+    spellAPI->setEffectDone(_this, pruned_spell_index, 0);
+}
+```
+
+Similarly, we check for the Patronize spell. However, note that here we use `toolboxAPI->removeSpellFromList` instead of the full removal functions. That's because the Patronize is an AoE spell, and we are dealing with a single target – the source. We simply detach the Patronize instance from this figure.
+
+```cpp
+if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityPatronize))
+{
+    uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox,
+                                                                  source_index,
+                                                                  kGdSpellLineAbilityPatronize, 0);
+    toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, source_index, pruned_spell_index);
+}
+```
+
+After all checks, we return 1 to allow the new Interference instance to apply.
+
+```cpp
+return 1;
 ```
 
 ### Patronize
 
-The Patronize introduces a new option. The Interference couldn't be blocked by anything, its refresh handler would always return true. Unlike that, the Patronize can be prevented from being applied with other spells. The Shelter and the Interference would block it.  It would be able to return true, only if the target isn't affected with anything, or if the Patronize refreshed itself.
+Now look at the `kGdSpellJobAbilityPatronize` case. The Patronize can be blocked by higher‑importance spells – Interference and Shelter. We check for them first and return `0` if any is present. Note that we use `spell->target.entity_index` instead of `source_index` because Patronize is an AoE spell and the handler is called per target.
 
-Let's check for the cases returning false first. Please note, that because the Patronize is AoE spell, and is checked individually for the spellcaster and for the targets around, we use target index instead of source index. We assign the target.entity_index within the Patronize effect handler according to what an iterator provides us with.
+```cpp
+if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, INTERFERENCE_LINE))
+{
+    return 0;
+}
 
-```
-else if (scenario == 2)
-
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, INTERFERENCE_LINE))
-        {
-            return 0;
-        }
-```
-
-We return false if there is an active Interference over the target. The Patronize won't be applied to a target and presumably would stop itself within its own Spell Effect handler.
-
-The same check is used for the Shelter spell.
-
-```
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, kGdSpellLineAbilityShelter))
-        {
-            return 0;
-        }
-```
-
-We should immediately interrupt the refresh handler if some spell blocks the Patronize. We won't need any of checks below, because the Patronize can't be applied to a target. The `checkCanApply` would get false. 
-
-This means that the AoE iterator would hop to the next target, or the spell will be terminated in case the target was the spellcaster. Those checks will be implemented within the Spell Effect handler, we don't have to touch them now.
-
-The Patronize can refresh itself. It works almost the same as the Interference. Let's check whether the Patronize we're removing is not the same as the Patronize which we're trying to add.
-
-```
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index, kGdSpellLineAbilityPatronize))
-        {
-            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, spell->target.entity_index, kGdSpellLineAbilityPatronize, spell_index);
-            if (spell_index != pruned_spell_index && pruned_spell_index != 0)
-```
-
-However, here comes the ramification. If we refresh the instance of Patronize over the spellcaster, we should remove this instance of Patronize from all other targets affected with AoE. Let's check for this.
-
-```
-                if (source_index == spell->target.entity_index)
-                    {
-                        ClearPatronizeInArea(_this, pruned_spell_index);
-                    }
-```
-
-If we're going to refresh the Patronize over another target than the spellcaster, we should remove the Patronize instance only from the target for which the refresh check was triggered specifically. We can do it with the `toolboxAPI->removeSpellFromList` function. 
-
-```
-                else
-                    {
-                        toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, spell->target.entity_index, spell_index);
-                    }
-```
-
-It's important to note, that the `removeSpellFromList` function doesn't terminate the spell overall. It only removes it from the list of the spells affecting the target. It will be explained how to use this function in more details below.
-
-If the refresh handler wasn't interrupted to two checks above, let's signalize to `checkCanApply` that the spell can be applied to the target. 
-```
-return 1;
+if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index,
+                             kGdSpellLineAbilityShelter))
+{
+    return 0;
 }
 ```
-We should do this in both cases: the target wasn't affected with any spell, or we successfully removed the previous instance of the Patronize from the target either.
+
+If neither blocking spell is active, we then check for another instance of Patronize on the same target. If found, we obtain its spell index, ignoring the current spell.
+
+```cpp
+if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, spell->target.entity_index,
+                             kGdSpellLineAbilityPatronize))
+{
+    uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox,
+                                                                  spell->target.entity_index,
+                                                                  kGdSpellLineAbilityPatronize,
+                                                                  spell_index);
+    if (spell_index != pruned_spell_index && pruned_spell_index != 0)
+    {
+        if (source_index == spell->target.entity_index)
+        {
+            ClearPatronizeInArea(_this, pruned_spell_index);
+            logger->logInfo("PATRONIZE WAS REFRESHED OVER THE SOURCE");
+        }
+        else
+        {
+            toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, spell->target.entity_index,
+                                            spell_index);
+        }
+    }
+}
+```
+
+We add this check, because if the target we are checking is the original spellcaster (source index equals target index), we call `ClearPatronizeInArea` to remove the old Patronize instance from all affected figures. If the target is only affected by Patronize, we simply remove the old instance from just this figure using `removeSpellFromList`. Finally, we must return `1` to allow the new Patronize effect to be applied.
+
+```cpp
+return 1;
+```
 
 ### Shelter
 
-Let's implement the latest of the handlers. The Shelter is going to be a mix of what we've done for the Interference and the Patronize refresh checks. The Shelter is supposed to be blocked with the Interference. In its turn it will remove the Patronize and the previous instance of itself.
+The last case is `kGdSpellJobAbilityShelter`. The Shelter is blocked by Interference, so we check that first and return 0 if Interference is present.
 
-It makes the most sense to begin with checking for the Interference, because if there is the Interference over the target, it will interrupt the Shelter from being applied immediately, and we won't need to continue checking for other spells.
-
-```
-else if (scenario == 3)
+```cpp
+if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, INTERFERENCE_LINE))
 {
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, INTERFERENCE_LINE))
-        {
-            return 0;
-        }
-```
-If there is the Patronize affecting the target, let's remove it from the spellcaster and from all targets affected with this instance of Patronize. 
-```
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityPatronize))
-        {
-            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityPatronize, 0);
-            ClearPatronizeInArea(_this, pruned_spell_index);
-        }
+    return 0;
+}
 ```
 
-As a homework, you could try to implement the check which will find out whether the Patronize over the target is the primary or the secondary. We should terminate only primary spells with `ClearPatronizeInArea`. The secondary effects should be detached with the `removeSpellFromList` function.
+Next we check for an existing Shelter on the target. If found, we get its index (ignoring the current spell) and remove the older instance.
 
-To make this check, you'll need to access `&_this->active_spell_list` with another variable than spell_index. This check can be extended to the Interference as well, to the part which removes the Patronize from the target.
+```cpp
+if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityShelter))
+{
+    uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index,
+                                                                  kGdSpellLineAbilityShelter, spell_index);
 
-Finally, we have to check for whether there are more than one instance of the Shelter, and if that's true, remove the old instance. It's done in the same way we did it to the Interference and to the Patronize.
-
-```
-        if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityShelter))
-```
-
-We check for the spell.
-
-```
-        {
-            uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityShelter, spell_index);
-```
-We get the index of the Shelter, telling the method to ignore the spell which triggered the refresh handler. If the method returns value other than 0, it means there are more than one instance of the Shelter. 
-
-```
-            if (spell_index != pruned_spell_index && pruned_spell_index != 0)
-```
-If conditions are met, we remove the previous instance using the index which we got with the `getSpellIndexofType` function.
-```
-                {
-                    spellAPI->removeDLLNode(_this, pruned_spell_index);
-                    spellAPI->setEffectDone(_this, pruned_spell_index, 0);
-                }
-```
-
-
-Since we've made checks for all three spells, and the Shelter wasn't interrupted with anything, let's return true for `checkCanApply`.
-
-```
-        return 1;
+    if (spell_index != pruned_spell_index && pruned_spell_index != 0)
+    {
+        spellAPI->removeDLLNode(_this, pruned_spell_index);
+        spellAPI->setEffectDone(_this, pruned_spell_index, 0);
     }
+}
+```
+
+Finally, we check for the Patronize spell. If it exists, we obtain its spell index and call `ClearPatronizeInArea` to remove it from all affected figures, because Shelter overrides Patronize completely.
+
+```cpp
+if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, source_index, kGdSpellLineAbilityPatronize))
+{
+    uint16_t pruned_spell_index = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index,
+                                                                  kGdSpellLineAbilityPatronize, 0);
+    ClearPatronizeInArea(_this, pruned_spell_index);
+}
+```
+
+After all checks we return 1, allowing the new Shelter to be applied.
+
+```cpp
+return 1;
+```
+
+Let's also add safety check just in case.
+
+
+```cpp
+    default:
+    {
+        break;
+    }
+    return 1; // adding this line for safety, most likely it won't be ever triggered
 ```
 
 The refresh header is complete. 
@@ -726,7 +733,7 @@ The function will run a loop to check for targets affected with the Patronize sp
 ```
 void ClearPatronizeInArea(SF_CGdSpell *_this, uint16_t spell_index)
 {
-for (uint16_t target_index = 0; target_index <= _this->SF_CGdFigure->max_used; target_index++)
+for (uint16_t target_index = 1; target_index <= _this->SF_CGdFigure->max_used; target_index++)
 ```
 We scan figures from zero to the latest. We can get the current amount of figures in use from global object (_this) with `SF_CGdFigure->max_used` property.
 
@@ -752,14 +759,14 @@ The loop is finished. Now we should stop the spell as the whole. We could do thi
 
 With that, The Interference mod is completed and ready to be used. The vanilla spells are adapted to the custom spells. They are fully operation imitating the vanilla behavior except for the refresh part (vanilla Patronize and Shelter can be stacked with each other). 
 
-The source code for this chapter can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/interference/interference.cpp).
+The source code for this chapter can be checked [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples-for-new-version/examples/interference/interference.cpp).
 
-If you would like to know how to rework the Shieldwall in a single Spell Type instead of two, feel free to delve into the section below. 
+If you would like to know how to rework the Shieldwall into a single Spell Type instead of two, feel free to delve into the section below. 
 
 
 ## BONUS: Refactoring the Shieldwall into a single spell
 
-You have noticed that the Patronize spell is an area spell, though it's implemented as a single spell instead of two interrelated spells. This is the way the most of vanilla AoE spells are made. This way of making AoE spells is less flexible than the implementation we used in the Chapter 2, though in the end it provides virtually the same effect. We suggest to take a look into how the Shieldwall could be alternated to work on the basis of the single Spell Type. 
+You have noticed that the Patronize spell is an area spell which it's implemented as a monolyte spell instead of two interrelated spells. This is the way the most of vanilla AoE spells are made. This way of making AoE spells is less flexible than the implementation we used in the Chapter 2, though in the end it provides virtually the same effect. We suggest to take a look into how the Shieldwall could be alternated to work on the basis of the single Spell Type. 
 
 This subsection is highly optional - feel free to skip it, if you feel that you understood the general idea behind that. However, it's important to mention that the Shieldwall refresh handler adheres to a bit more complicated logic than the Patronize one. The Shieldwall isn't refreshed when it's applied to the same target. It affects new untouched units in area instead of renewing the duration of the spell over and over the same units. Within this subsection we will explain how to transfer those nuances intact.
 
@@ -771,7 +778,7 @@ When the spell data is prepared, let's move on to the code.  The initial steps c
 
 Because we're going to use only a single Spell Type, the module initialization should register only the four handlers in total: Spell Type, Effect, Refresh and Spell End.
 
-```
+```cpp
     /*
     storing pointers to the framework methods and structures for convenience
     */
@@ -784,7 +791,7 @@ Because we're going to use only a single Spell Type, the module initialization s
 
 The Spell Type handler remains unchanged. You should link the Spell Type with the respective Spell Job (mandatory step for any Spell Type handler). You should initialize two XData keys: one for ticks counter, and another to save the bonus modifier value directly within the spell.
 
-```
+```cpp
 void __thiscall shield_wall_universal_type_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
     _this->active_spell_list[spell_index].spell_job = SHIELD_WALL_UNIVERSAL_JOB;
@@ -815,18 +822,17 @@ The Spell Effect handler will have slightly different structure than it had befo
 
 The Spell Effect handler begins like this. We get the spell pointer and update the ticks counter.
 
-```
+```cpp
 void __thiscall shield_wall_universal_effect_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
-    uint16_t source_index = _this->active_spell_list[spell_index].source.entity_index;
     uint32_t current_tick = spellAPI->getXData(_this, spell_index, SPELL_TICK_COUNT_AUX);
     spellAPI->addToXData(_this, spell_index, SPELL_TICK_COUNT_AUX, 1);
 ```
 
 That's everything we needed in general. Let's proceed to the specific things we have to perform during the ticks.
 
-```
+```cpp
     if (current_tick == 0)
         {
             SF_CGdResourceSpell spell_data;
@@ -844,7 +850,7 @@ There is a big difference between the Shieldwall working as a single spell and a
 
 To do so, we will use the function `getSpellIndexOfType`. The last parameter is the spell index which this function will always ignore, even if the spell with the given index belongs to the same Spell Type as it is searching for. It means the function will return false, if there is only one instance of Shieldwall over the spellcaster (the Shieldwall which triggered the current Spell Effect handler).
 
-```
+```cpp
         uint16_t spell_index_current = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, source_index, SHIELD_WALL_UNIVERSAL_LINE, spell_index);
 
         if (spell_index_current == 0)
@@ -854,7 +860,7 @@ To do so, we will use the function `getSpellIndexOfType`. The last parameter is 
 ```
 
 Though, if `spell_index_current` gets assigned with the value other than 0, it means there are currently more than a single instance of the Shieldwall. In this case, we should merely remove the newer instance from the spellcaster. 
-```
+```cpp
         else
             {
                 toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, source_index, spell_index);
@@ -865,7 +871,7 @@ However, we don't terminate the spell right now, because it still might be appli
 
 Let's apply visuals to show that the spell affected the area.
 
-```
+```cpp
         SF_Rectangle hit_area;
         SF_Coord cast_center;
         figureAPI->getPosition(_this->SF_CGdFigure, &cast_center, source_index);
@@ -876,12 +882,11 @@ Let's apply visuals to show that the spell affected the area.
         uint32_t unused;
         spellAPI->getTargetsRectangle(_this, &hit_area, spell_index, spell_data.params[0], &cast_center);
         spellAPI->addVisualEffect(_this, spell_index, kGdEffectSpellHitWorld, &unused, &relative_data, _this->OpaqueClass->current_step, 0x19, &hit_area);
-
 ```
 
 The visual part is done (it requires additional editing of game files to add the persistent visual effect to targets under shieldwall spell, so we skip that step here). Let's proceed to the iterator.
 
-```
+```cpp
         CGdFigureIterator figure_iterator;
         iteratorAPI->setupFigureIterator(&figure_iterator, _this);
         iteratorAPI->iteratorSetArea(&figure_iterator, &cast_center, spell_data.params[0]);
@@ -897,7 +902,7 @@ We declared an iterator, and ensured that it won't return the source figure inde
 
 The iterator loop is made in a usual way. We keep scanning for valid targets as long as iterator returns us targets in area, and as long as the spell still has the free usages. We check for whether the target which the iterator returned is valid for the spell (it belongs to the spellcaster's player, it's alive, it's targetable). If the target is valid, we trigger the refresh handler to check whether the target is unaffected with Shieldwall yet.
 
-```
+```cpp
         while (target_index != 0 && figure_count != 0)
             {
             if (((int16_t)(_this->SF_CGdFigure->figures[target_index].owner) == (int16_t)(_this->SF_CGdFigure->figures[source_index].owner)) &&
@@ -908,7 +913,7 @@ The iterator loop is made in a usual way. We keep scanning for valid targets as 
                     if (spellAPI->checkCanApply(_this, spell_index))
 ```
 If the target meets all conditions, we extend the spell to it and apply the spell logic. Because we use only a single spell to emulate Shieldwall's logic, we extend the same instance of the spell to the target, instead of starting completely new spell as we did in the Chapter 2.
-```
+```cpp
                         {
                             toolboxAPI->addSpellToFigure(_this->SF_CGdFigureToolBox, target_index, spell_index);
                             figureAPI->addBonusMultToStatistic(_this->SF_CGdFigure, ARMOR, target_index, recalc_value);
@@ -916,7 +921,7 @@ If the target meets all conditions, we extend the spell to it and apply the spel
 
 After we extended the spell and modified target's statistic, we reduce the figures count by one and move to the next target in iterator.
 
-```
+```cpp
                             figure_count--;
                         }
                 }
@@ -926,8 +931,8 @@ After we extended the spell and modified target's statistic, we reduce the figur
 
 When the iterator loop was stopped for either of reasons, we finalize the tick 0. We dispose of the iterator. Then, we stop the Spell Effect handler from being triggered until the spell duration passes.
 
-```
-            iteratorAPI->disposeFigureIterator(figure_iterator);
+```cpp
+            iteratorAPI->disposeFigureIterator(&figure_iterator);
 
             uint16_t ticks_interval = spell_data.params[3];
             _this->active_spell_list[spell_index].to_do_count = (uint16_t)((ticks_interval * 10) / 1000);
@@ -936,7 +941,7 @@ When the iterator loop was stopped for either of reasons, we finalize the tick 0
 
 The tick 1 will clear the spell from the source, and from all targets which were affected with that. In the same manner as persisent AoE vanilla spells do it, we'll have to run a loop through all figures in the map and check whether they're affected with the Shieldwall spell which spell index matches the spell index of the spell which triggered the Tick 1 of Spell Effect handler.
 
-```
+```cpp
  else
         {
             uint16_t recalc_value = spellAPI->getXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER);
@@ -944,8 +949,8 @@ The tick 1 will clear the spell from the source, and from all targets which were
 
 Because we've saved bonus percentage directly within the spell, we can access it directly instead of loading this value from game data again. We should do it before the loop, because this value is the same for all targets affected (and the spellcaster as well).
 
-```
-            for (uint16_t target_index = 0; target_index <= _this->SF_CGdFigure->max_used; target_index++)
+```cpp
+            for (uint16_t target_index = 1; target_index <= _this->SF_CGdFigure->max_used; target_index++)
                 {
                     uint16_t spell_index_current = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, target_index, SHIELD_WALL_UNIVERSAL_LINE, spell_index);
                         if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, SHIELD_WALL_UNIVERSAL_LINE))
@@ -956,7 +961,7 @@ We get the spell index of the Shieldwall over a target. We make sure to make the
 
 If `hasSpellOnIt` returns true and `getSpellIndexOfType` returns 0, the target is affected with the Shieldwall instance which spell index matches the spell index we're supposed to remove. We remove the spell from the target, and remove the bonus armor percentage from target's statistic.
 
-```
+```cpp
                                 {
                                     toolboxAPI->removeSpellFromList(_this->SF_CGdFigureToolBox, target_index, spell_index);
                                     figureAPI->addBonusMultToStatistic(_this->SF_CGdFigure, ARMOR, target_index, -recalc_value);
@@ -966,7 +971,7 @@ If `hasSpellOnIt` returns true and `getSpellIndexOfType` returns 0, the target i
 
 When the spell was removed from every affected target, we stop it.
 
-```
+```cpp
         spellAPI->removeDLLNode(_this, spell_index);
         spellAPI->setEffectDone(_this, spell_index, 0);
         }
@@ -975,14 +980,14 @@ When the spell was removed from every affected target, we stop it.
 
 As you might see, the tick 1 resembles the function `ClearPatronizeInArea` which we designed to clear the Patronize instances from targets in area. We don't encapsulate this algorithm into a separate function, because we're not planning to trigger it with other spells. We have to copy it additionally to Spell End handler only.
 
-```
+```cpp
 void __thiscall shield_wall_universal_end_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
 
     uint16_t recalc_value = spellAPI->getXData(_this, spell_index, SPELL_STAT_MUL_MODIFIER);
 
-    for (uint16_t target_index = 0; target_index <= _this->SF_CGdFigure->max_used; target_index++)
+    for (uint16_t target_index = 1; target_index <= _this->SF_CGdFigure->max_used; target_index++)
         {
             uint16_t spell_index_current = toolboxAPI->getSpellIndexOfType(_this->SF_CGdFigureToolBox, target_index, SHIELD_WALL_UNIVERSAL_LINE, spell_index);
             if (toolboxAPI->hasSpellOnIt(_this->SF_CGdFigureToolBox, target_index, SHIELD_WALL_UNIVERSAL_LINE))
@@ -1001,7 +1006,7 @@ We have to implement the Spell Refresh handler as well, because we trigger it wi
 
 The nuanced check for whether this is the first or the second instance of the Shieldwall is necessary for the spellcaster only, so we did wise when implemented it directly within the Spell Effect handler. 
 
-```
+```cpp
 int __thiscall shield_wall_universal_refresh_handler(SF_CGdSpell *_this, uint16_t spell_index)
 {
     SF_GdSpell *spell = &_this->active_spell_list[spell_index];
@@ -1021,4 +1026,4 @@ int __thiscall shield_wall_universal_refresh_handler(SF_CGdSpell *_this, uint16_
 
 The single Spell Type Shieldwall is complete. It can be compiled and used. Please note, within the scope of this chapter, it's written to use the other Spell Type value than the original Shieldwall. However, for purpose of speeding up the testing process, you could choose any value you would like to.
 
-The source code of this implementation can be downloaded [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples/examples/shield_wall/shield_wall_bonus.cpp).
+The source code of this implementation can be downloaded [here](https://github.com/muddykat-tech/Spellforce-Spell-Framework/blob/examples-for-new-version/examples/shield_wall/shield_wall_bonus.cpp).
